@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Automation Academy — ressources et exercices pour apprendre l'automatisation industrielle.">
+  <title>Automation Academy | Apprendre l'automatisation</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#accueil"><span class="brand-mark">AA</span><span>Automation Academy</span></a>
+    <button class="menu-toggle" id="menu-toggle" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
+    <nav id="main-nav">
+      <a href="#formations">Formations</a>
+      <a href="#pedagogie">Pédagogie</a>
+      <a href="#ressources">Ressources</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="accueil">
+      <div class="hero-copy">
+        <p class="eyebrow">APPRENDRE • PRATIQUER • COMPRENDRE</p>
+        <h1>Les automatismes industriels, <span>pas à pas.</span></h1>
+        <p class="lead">Un espace pédagogique consacré à l'automatisation, à la programmation des automates et à la conduite des installations.</p>
+        <a class="button" href="#formations">Découvrir les cours</a>
+      </div>
+      <div class="hero-panel" aria-label="Illustration d'un système automatisé">
+        <div class="panel-top"><span></span><span></span><span></span><b>SYSTÈME AUTOMATISÉ</b></div>
+        <div class="process">
+          <div class="process-node">CAPTEURS</div><div class="connector">→</div>
+          <div class="process-node active">API</div><div class="connector">→</div>
+          <div class="process-node">ACTIONNEURS</div>
+        </div>
+        <div class="status"><i></i> Installation en fonctionnement</div>
+        <div class="signal-bars"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      </div>
+    </section>
+
+    <section class="section" id="formations">
+      <div class="section-heading"><p class="eyebrow">PARCOURS DE FORMATION</p><h2>Les cours</h2><p>Des bases de la logique jusqu'aux installations automatisées structurées.</p></div>
+      <div class="course-grid">
+        <article class="course-card"><span class="course-level">SEMESTRE 2</span><h3>Premiers pas en automatisation</h3><p>Logique combinatoire, capteurs, actionneurs et premiers exercices de programmation.</p><a href="#ressources">Explorer le parcours →</a></article>
+        <article class="course-card"><span class="course-level">SEMESTRE 3</span><h3>Programmation API 1</h3><p>Découverte du S7-1500 et de TIA Portal, organisation du programme, OB, FC, FB et temporisations.</p><a href="#ressources">Explorer le parcours →</a></article>
+        <article class="course-card"><span class="course-level">SEMESTRE 4</span><h3>Programmation API 2</h3><p>Structuration du code, blocs de données, UDT et développement d'interfaces opérateur.</p><a href="#ressources">Explorer le parcours →</a></article>
+        <article class="course-card"><span class="course-level">SEMESTRE 5</span><h3>Automatisation avancée</h3><p>Modes de marche, GEMMA, PackML, séquences, diagnostic et conduite des installations.</p><a href="#ressources">Explorer le parcours →</a></article>
+      </div>
+    </section>
+
+    <section class="section split" id="pedagogie">
+      <div><p class="eyebrow">APPROCHE PÉDAGOGIQUE</p><h2>Comprendre avant de programmer.</h2></div>
+      <div><p>Chaque notion est abordée progressivement, puis mise en pratique dans des situations proches de l'industrie. Les exercices permettent de consolider les acquis et de développer une méthode de travail rigoureuse.</p><ul class="feature-list"><li>Des explications structurées</li><li>Des exemples concrets et progressifs</li><li>Des exercices et questionnaires</li><li>Un lien constant entre théorie et pratique</li></ul></div>
+    </section>
+
+    <section class="section resources" id="ressources">
+      <div class="section-heading"><p class="eyebrow">POUR APPRENDRE EN PRATIQUANT</p><h2>Ressources pédagogiques</h2><p>Cette première version propose un exemple de questionnaire. D'autres activités pourront être ajoutées progressivement.</p></div>
+      <div class="quiz-card">
+        <div><span class="course-level">QUESTIONNAIRE • EXEMPLE</span><h3>Quel est le rôle principal d'un API ?</h3><p>Choisis la réponse qui décrit le mieux sa fonction dans une installation automatisée.</p></div>
+        <div class="answers">
+          <button class="answer" data-correct="false">A — Alimenter directement les moteurs</button>
+          <button class="answer" data-correct="true">B — Traiter les informations et commander le procédé</button>
+          <button class="answer" data-correct="false">C — Remplacer tous les capteurs</button>
+          <p id="quiz-feedback" class="feedback" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><a class="brand" href="#accueil"><span class="brand-mark">AA</span><span>Automation Academy</span></a><p>Une plateforme pédagogique dédiée à l'automatisation industrielle.</p><small>© <span id="year"></span> Automation Academy</small></footer>
+</body>
+</html>
