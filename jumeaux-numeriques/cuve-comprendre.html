@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Comment se comporte le niveau d'une cuve avec une vanne d'entrée et une vanne de sortie : bilan, intégrateur, Torricelli, équilibre, constante de temps, simulation en SCL et dans SIMIT.">
+<meta name="theme-color" content="#111518">
+<title>Le niveau d'une cuve · Automation Academy</title>
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script src="../assets/js/site.js" defer></script>
+</head>
+<body>
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="../"><span class="brand-mark">AA</span>Automation Academy</a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav">
+      <a href="../">Tous les outils</a>
+      <a href="./" aria-current="page">Jumeaux numériques</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="crumbs"><a href="../">Accueil</a> / <a href="./">Jumeaux numériques</a> / Le niveau d'une cuve</p>
+  <header class="page-head">
+    <p class="kicker">Aide · environ 20 minutes</p>
+    <h1>Le niveau d'une cuve : comment et pourquoi</h1>
+    <p>Une cuve, une vanne d'entrée, une vanne de sortie. Comment le niveau évolue-t-il, pourquoi, et comment le simuler dans un jumeau numérique ?</p>
+  </header>
+
+  <div class="doc">
+    <aside class="toc">
+      <details open>
+        <summary>Sommaire</summary>
+        <strong>Sommaire</strong>
+        <ol>
+          <li><a href="#situation">La situation</a></li>
+          <li><a href="#bilan">L'idée de base : le bilan</a></li>
+          <li><a href="#pompe">Cas 1 : sortie imposée</a></li>
+          <li><a href="#gravite">Cas 2 : sortie libre</a></li>
+          <li><a href="#tau">Constante de temps</a></li>
+          <li><a href="#simuler">Simuler pas à pas</a></li>
+          <li><a href="#scl">Dans TIA Portal : pistes</a></li>
+          <li><a href="#simit">Dans SIMIT : pistes</a></li>
+          <li><a href="#pieges">Erreurs fréquentes</a></li>
+          <li><a href="#quiz">Teste-toi</a></li>
+        </ol>
+      </details>
+    </aside>
+
+    <article class="article">
+      <section id="situation">
+        <h2>1. La situation</h2>
+        <figure>
+          <svg viewBox="0 0 560 270" role="img" aria-label="Cuve avec vanne d'entrée -QM1 en haut, vanne de sortie -QM2 en bas et capteur de niveau -BL1">
+            <g font-family="IBM Plex Mono,monospace" font-size="14" fill="var(--ink)">
+              <path d="M30 40H250V70" fill="none" stroke="var(--ink)" stroke-width="4"/>
+              <path d="M120 28l20 12-20 12zM160 28l-20 12 20 12z" fill="var(--panel)" stroke="var(--ink)" stroke-width="2"/>
+              <path d="M140 40V18M130 18h20" stroke="var(--ink)" stroke-width="2"/>
+              <text x="122" y="12">-QM1</text><text x="30" y="30" fill="var(--accent)">Qe →</text>
+              <path d="M200 70V240H340V70" fill="none" stroke="var(--ink)" stroke-width="4"/>
+              <rect x="202" y="140" width="136" height="98" fill="var(--accent)" opacity=".35"/>
+              <path d="M202 140H338" stroke="var(--accent)" stroke-width="2"/>
+              <path d="M355 140V238" stroke="var(--ink)" stroke-width="1.5"/><path d="M350 140h10M350 238h10" stroke="var(--ink)" stroke-width="1.5"/>
+              <text x="364" y="194">h</text>
+              <text x="216" y="190" fill="var(--ink2)">section A</text>
+              <circle cx="240" cy="100" r="14" fill="var(--panel)" stroke="var(--ink)" stroke-width="2"/><text x="232" y="105" font-size="11">LT</text>
+              <text x="140" y="104">-BL1</text>
+              <path d="M340 226H520" stroke="var(--ink)" stroke-width="4"/>
+              <path d="M410 214l20 12-20 12zM450 214l-20 12 20 12z" fill="var(--panel)" stroke="var(--ink)" stroke-width="2"/>
+              <path d="M430 226V204M420 204h20" stroke="var(--ink)" stroke-width="2"/>
+              <text x="412" y="198">-QM2</text><text x="470" y="256" fill="var(--accent)">Qs →</text>
+            </g>
+          </svg>
+        </figure>
+        <ul>
+          <li><b>Qe</b> : débit d'entrée (L/s), réglé par la vanne <code>-QM1</code>.</li>
+          <li><b>Qs</b> : débit de sortie (L/s), réglé par la vanne <code>-QM2</code>.</li>
+          <li><b>h</b> : niveau (m), mesuré par le capteur <code>-BL1</code> ; <b>A</b> : section de la cuve (m²). Le volume vaut V = A · h.</li>
+        </ul>
+        <p>Exemple utilisé dans toute la page et dans le <a href="simulateur-cuve.html">simulateur</a> : cuve de 200 L, hauteur 1 m, donc A = 0,2 m² (200 L par mètre de hauteur).</p>
+      </section>
+
+      <section id="bilan">
+        <h2>2. L'idée de base : le bilan</h2>
+        <p class="lead-box">Ce qui s'accumule dans la cuve, c'est ce qui entre moins ce qui sort. C'est tout.</p>
+        <p>Comme un porte-monnaie : l'argent qu'il contient augmente de ce que tu reçois moins ce que tu dépenses. Le liquide ne disparaît pas et ne se crée pas (conservation de la matière ; un liquide est pratiquement incompressible).</p>
+        <p>Pendant un petit temps Δt :</p>
+        <div class="formula">ΔV = (Qe − Qs) · Δt</div>
+        <p>Et comme V = A · h, le niveau varie de Δh = ΔV / A. En faisant Δt très petit, on obtient l'équation de la cuve :</p>
+        <div class="formula">dh/dt = (Qe − Qs) / A<small>La vitesse de montée du niveau est proportionnelle à la différence des débits.</small></div>
+        <ul>
+          <li>Qe &gt; Qs : le niveau <b>monte</b>.</li>
+          <li>Qe &lt; Qs : le niveau <b>descend</b>.</li>
+          <li>Qe = Qs : le niveau <b>ne bouge pas</b> (équilibre).</li>
+        </ul>
+        <div class="note"><b>Pourquoi c'est un intégrateur</b>Le niveau n'est pas fixé par les débits : il est la <b>somme accumulée</b> (l'intégrale) de leur différence depuis le début. Une cuve « se souvient » de tout ce qui est entré et sorti. C'est pour cela qu'en automation on dit qu'une cuve est un <b>système intégrateur</b>.</div>
+        <p>Toute la suite dépend d'une seule question : <b>le débit de sortie dépend-il du niveau ?</b></p>
+      </section>
+
+      <section id="pompe">
+        <h2>3. Cas 1 : sortie imposée (pompe)</h2>
+        <p>Si une pompe soutire un débit fixe, Qs ne dépend pas du niveau. Alors (Qe − Qs) est constant, donc la vitesse du niveau aussi : <b>le niveau évolue en ligne droite</b>.</p>
+        <div class="formula">h(t) = h₀ + (Qe − Qs) / A · t</div>
+        <p class="where">Exemple : Qe = 0,5 L/s, Qs = 0,3 L/s, A = 200 L/m → dh/dt = 0,2 / 200 = 0,001 m/s = 1 mm/s. De vide à plein (1 m) : 1000 s, environ 17 min.</p>
+        <svg class="mini" id="g-pompe" viewBox="0 0 560 220" role="img" aria-label="Le niveau monte en ligne droite jusqu'au débordement, ou descend en ligne droite jusqu'au vide"></svg>
+        <div class="note"><b>Conséquence</b>Avec une sortie imposée, <b>il n'y a pas d'équilibre naturel</b>. La moindre différence entre Qe et Qs finit par vider ou faire déborder la cuve. Il faut donc une <b>régulation de niveau</b> (l'automate ajuste une vanne ou la pompe selon le niveau mesuré).</div>
+      </section>
+
+      <section id="gravite">
+        <h2>4. Cas 2 : sortie libre par gravité</h2>
+        <p>Si le liquide s'écoule tout seul par la vanne du bas, il sort d'autant plus vite que la cuve est pleine. Pourquoi ? La pression au fond vaut p = ρ · g · h : plus il y a de liquide au-dessus, plus il pousse fort.</p>
+        <p>La loi de <b>Torricelli</b> donne la vitesse de sortie d'un liquide par un orifice : v = √(2 · g · h). Le débit vaut donc :</p>
+        <div class="formula">Qs = k · y · √h<small>y : ouverture de la vanne (0 à 1) ; k regroupe la taille de l'orifice et √(2g). Dans l'exemple, k = 1,2 L/s pour h = 1 m, vanne grande ouverte.</small></div>
+        <p>L'équation de la cuve devient :</p>
+        <div class="formula">dh/dt = (Qe − k · y · √h) / A</div>
+        <h3>Le niveau trouve son équilibre tout seul</h3>
+        <p>Si le niveau monte, Qs augmente, donc il monte moins vite… jusqu'à ce que Qs = Qe. On dit que la cuve est <b>autorégulante</b>. Le niveau d'équilibre vaut :</p>
+        <div class="formula">Qe = k · y · √h_éq &nbsp;⇒&nbsp; h_éq = (Qe / (k · y))²</div>
+        <p class="where">Exemple : vanne de sortie à 50 % (k · y = 0,6), Qe = 0,3 L/s → h_éq = (0,3 / 0,6)² = 0,25 m.</p>
+        <svg class="mini" id="g-gravite" viewBox="0 0 560 220" role="img" aria-label="Le niveau monte vite puis de plus en plus lentement vers le niveau d'équilibre"></svg>
+        <div class="note"><b>Piège : le carré</b>À cause de la racine, l'équilibre varie avec le <b>carré</b> du débit. Doubler Qe (0,3 → 0,6 L/s) fait passer h_éq de 0,25 m à <b>1,00 m</b> : quatre fois plus haut, et la cuve est pleine. Fermer la vanne de sortie de moitié a le même effet.</div>
+      </section>
+
+      <section id="tau">
+        <h2>5. Combien de temps pour se stabiliser ? La constante de temps</h2>
+        <p>Pour faire des calculs simples, on remplace souvent la racine par une droite : Qs ≈ h / R (R : « résistance » de la vanne). L'équation devient celle d'un <b>système du premier ordre</b> :</p>
+        <div class="formula">A · R · dh/dt + h = R · Qe &nbsp;⇒&nbsp; τ = A · R</div>
+        <p>La constante de temps τ dit à quelle vitesse le niveau rejoint l'équilibre :</p>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>Temps écoulé</th><th>τ</th><th>2τ</th><th>3τ</th><th>5τ</th></tr></thead>
+          <tbody><tr><td>Part du chemin parcouru</td><td>63 %</td><td>86 %</td><td>95 %</td><td>99 %</td></tr></tbody>
+        </table></div>
+        <svg class="mini" id="g-tau" viewBox="0 0 560 220" role="img" aria-label="Réponse du premier ordre : 63 pour cent à une constante de temps, 95 pour cent à trois constantes de temps"></svg>
+        <h3>Et pour la vraie cuve (avec la racine) ?</h3>
+        <p>Autour du point d'équilibre, la pente de Qs = k · y · √h vaut Qs / (2h). On en tire une constante de temps approchée :</p>
+        <div class="formula">τ ≈ 2 · V_éq / Qe<small>V_éq : volume à l'équilibre. Valable pour de petites variations autour de l'équilibre.</small></div>
+        <p class="where">Exemple : h_éq = 0,25 m → V_éq = 50 L ; Qe = 0,3 L/s → τ ≈ 2 · 50 / 0,3 ≈ 333 s, soit environ 5,5 min. Le niveau est quasiment stable après 3τ ≈ 17 min.</p>
+        <p><b>Pourquoi le facteur 2 ?</b> Quand le niveau monte, Qs n'augmente qu'avec la racine, donc moins vite que le niveau. Le « frein » est deux fois plus faible qu'avec une droite, et la cuve met deux fois plus de temps à se stabiliser.</p>
+      </section>
+
+      <section id="simuler">
+        <h2>6. Simuler pas à pas : la méthode d'Euler</h2>
+        <p>Un ordinateur ne sait pas résoudre une équation différentielle « d'un coup ». Il avance par petits pas de temps Δt, en appliquant le bilan à chaque pas :</p>
+        <div class="formula">h_nouveau = h_ancien + Δt · (Qe − Qs) / A</div>
+        <ol class="steps">
+          <li>Calculer Qe à partir de l'ouverture de la vanne d'entrée.</li>
+          <li>Calculer Qs avec le niveau <b>actuel</b> (débit imposé, ou k · y · √h).</li>
+          <li>Ajouter Δt · (Qe − Qs) / A au niveau.</li>
+          <li>Limiter le niveau entre 0 et la hauteur de la cuve (vide, débordement).</li>
+          <li>Recommencer au pas suivant.</li>
+        </ol>
+        <h3>Quel pas de temps choisir ?</h3>
+        <p>Il faut <b>Δt nettement plus petit que la constante de temps</b>, par exemple Δt ≤ τ / 10. Avec un pas trop grand, la simulation « saute » au-delà de l'équilibre : le niveau oscille, ou devient absurde. Essaie-le dans le <a href="simulateur-cuve.html">simulateur</a>, réglage « Pas de calcul ».</p>
+        <p class="small muted">Pour une cuve (τ de quelques minutes), un pas de 0,1 s est très largement suffisant.</p>
+      </section>
+
+      <section id="scl">
+        <h2>7. Dans TIA Portal (SCL) : des pistes</h2>
+        <p>Le même calcul peut se faire dans un bloc fonctionnel. Quelques pistes :</p>
+        <ul>
+          <li>Le calcul doit tourner à <b>intervalle fixe</b>, car Δt fait partie de la formule. Dans quel OB l'appeler ? (Indice : pas l'OB1, dont le temps de cycle varie.)</li>
+          <li>Le niveau doit être <b>mémorisé d'un appel à l'autre</b> : quelle zone de variables du FB choisir ?</li>
+          <li>Instructions utiles : <code>SQRT</code> pour la racine, <code>LIMIT</code> pour borner le niveau.</li>
+          <li>Garde des unités cohérentes : L, s, m.</li>
+        </ul>
+<pre>// Squelette : à compléter
+#Qe := ...;                              // débit d'entrée selon l'ouverture de la vanne
+#Qs := ...;                              // débit de sortie : imposé ou Torricelli ?
+#h  := #h + #dt * (#Qe - #Qs) / #A;      // bilan, méthode d'Euler
+#h  := ...;                              // ni négatif, ni au-dessus du bord</pre>
+        <p class="small muted">Dans une vraie mise en service virtuelle, ce modèle se trouve plutôt dans SIMIT, et l'automate ne contient que le programme de commande.</p>
+      </section>
+
+      <section id="simit">
+        <h2>8. Dans SIMIT : des pistes pour le réaliser</h2>
+        <p>Dans SIMIT, on ne programme pas la boucle d'Euler : on <b>relie des composants</b> de la bibliothèque, et SIMIT les calcule à chaque tranche de temps. À toi de construire le modèle ; voici une démarche et une boîte à outils.</p>
+        <h3>Démarche</h3>
+        <ol class="steps">
+          <li><b>Écris l'équation</b> de ta cuve sur papier (section 2) et repère la grandeur qui <b>s'accumule</b>.</li>
+          <li><b>Liste les signaux</b> : qu'est-ce qui vient de l'automate (commandes de vannes) ? Qu'est-ce qui part vers l'automate (niveau, détecteurs) ? En quelles unités ?</li>
+          <li><b>Commence simple</b> : un débit d'entrée et un débit de sortie <b>constants</b>. Vérifie que le niveau monte ou descend en ligne droite.</li>
+          <li><b>Ajoute les vannes</b> : le débit dépend de leur ouverture.</li>
+          <li><b>Ajoute la sortie libre</b> : le débit de sortie dépend du niveau. Où vas-tu chercher le niveau ?</li>
+          <li><b>Ajoute les limites</b> : cuve vide, débordement, détecteurs de niveau.</li>
+          <li><b>Vérifie avec des valeurs calculées</b> (voir plus bas).</li>
+        </ol>
+        <h3>Boîte à outils</h3>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>Composant</th><th>Ce qu'il fait</th></tr></thead>
+          <tbody>
+            <tr><td><b>INT</b></td><td>Intégrateur : y = (1/T) · ∫x dt, avec une limite haute UL et une limite basse LL.</td></tr>
+            <tr><td><b>ADD</b>, <b>SUB</b>, <b>MUL</b>, <b>DIV</b></td><td>Les quatre opérations sur des valeurs analogiques.</td></tr>
+            <tr><td><b>Selection</b></td><td>Choisit entre deux valeurs selon un signal binaire.</td></tr>
+            <tr><td><b>DriveV4</b></td><td>Vanne (ou entraînement) réglante : position Y de 0 à 100 %, avec un temps de course.</td></tr>
+            <tr><td><b>Raw2Phys</b>, <b>Phys2Raw</b></td><td>Conversion entre valeur brute de l'automate (0…27 648) et grandeur physique.</td></tr>
+            <tr><td><b>Compare</b></td><td>Compare deux valeurs analogiques et donne un signal binaire.</td></tr>
+            <tr><td><b>Limiter</b></td><td>Borne une valeur entre un minimum et un maximum.</td></tr>
+            <tr><td><b>PTn</b></td><td>Retard du premier ordre (n = 1) : une autre façon, plus simple, de modéliser la cuve.</td></tr>
+            <tr><td>Racine carrée</td><td>Cherche-la dans les fonctions mathématiques de la bibliothèque (aide de SIMIT : touche F1).</td></tr>
+          </tbody>
+        </table></div>
+        <p class="small muted">Tu n'as pas besoin de tous ces composants. Choisis ceux qui traduisent ton équation.</p>
+        <h3>Indices</h3>
+        <details class="note"><summary><b>Indice 1</b> : quel composant joue le rôle de la cuve ?</summary><p>La cuve accumule la différence des débits. Quel composant accumule une valeur au cours du temps ? Que mets-tu à son entrée ?</p></details>
+        <details class="note"><summary><b>Indice 2</b> : comment avoir le niveau en % ?</summary><p>Combien de litres faut-il ajouter pour monter de 1 % ? Compare avec la formule de INT : y augmente de 1 quand ∫x dt vaut T.</p></details>
+        <details class="note"><summary><b>Indice 3</b> : le niveau ne se stabilise jamais</summary><p>Avec une sortie libre, le débit de sortie dépend du niveau. Ton calcul de Qs reçoit-il le niveau ? Il faut une boucle de retour.</p></details>
+        <details class="note"><summary><b>Indice 4</b> : l'automate lit une valeur bizarre</summary><p>Contrôle les limites brutes de la conversion vers l'automate : la limite basse par défaut n'est pas forcément 0. Et la mise à l'échelle ne doit être faite qu'une fois.</p></details>
+        <h3>Vérifie ton modèle</h3>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>Essai (cuve 200 L, 1 m)</th><th>Résultat attendu</th></tr></thead>
+          <tbody>
+            <tr><td>Sortie fermée, Qe = 0,5 L/s, départ vide</td><td>Le niveau monte de 0,25 % par seconde : plein en 400 s.</td></tr>
+            <tr><td>Entrée fermée, pompe Qs = 0,4 L/s, départ plein</td><td>Vide en 500 s, et le niveau s'arrête à 0.</td></tr>
+            <tr><td>Sortie libre à 50 % (k · y = 0,6), Qe = 0,3 L/s</td><td>Équilibre à 25 % (0,25 m), atteint à 95 % en environ 15 min (départ cuve vide).</td></tr>
+            <tr><td>Même essai, Qe doublé à 0,6 L/s</td><td>Le niveau monte jusqu'au bord (100 %).</td></tr>
+          </tbody>
+        </table></div>
+        <p>Compare tes courbes avec celles du <a href="simulateur-cuve.html">simulateur de cuve</a>, réglé de la même façon.</p>
+      </section>
+
+      <section id="pieges">
+        <h2>9. Erreurs fréquentes</h2>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>Ce que tu observes</th><th>Cause probable</th></tr></thead>
+          <tbody>
+            <tr><td>Le niveau devient négatif ou dépasse 100 %.</td><td>Les limites vide et plein ne sont pas prises en compte.</td></tr>
+            <tr><td>Le niveau bouge 60 fois trop vite ou trop lentement.</td><td>Unités mélangées : L/min et L/s, ou m³ et L. Tout mettre en L et en s.</td></tr>
+            <tr><td>Le niveau monte toujours, ne se stabilise jamais.</td><td>Qs ne dépend pas du niveau (débit imposé) : c'est normal, il faut une régulation.</td></tr>
+            <tr><td>La pompe vide la cuve « en dessous de zéro ».</td><td>Mettre Qs = 0 quand la cuve est vide.</td></tr>
+            <tr><td>La simulation oscille ou explose.</td><td>Pas de calcul trop grand par rapport à τ.</td></tr>
+            <tr><td>L'automate lit un niveau absurde.</td><td>Limites de la conversion brute mal réglées, ou mise à l'échelle faite deux fois.</td></tr>
+          </tbody>
+        </table></div>
+      </section>
+
+      <section id="quiz">
+        <h2>10. Teste-toi</h2>
+        <div class="quiz">
+          <div class="q" data-ok="1" data-yes="Juste : Qe − Qs = 0,1 L/s, soit 0,1 / 200 = 0,0005 m/s = 0,5 mm/s." data-no="Non : calcule (Qe − Qs) / A, en L et en s.">
+            <p>Pompe en sortie : Qe = 0,4 L/s, Qs = 0,3 L/s, A = 200 L/m. À quelle vitesse le niveau monte-t-il ?</p>
+            <div class="opts"><button>0,1 mm/s</button><button>0,5 mm/s</button><button>2 mm/s</button></div>
+            <p class="fb" aria-live="polite"></p>
+          </div>
+          <div class="q" data-ok="2" data-yes="Juste : h_éq varie avec le carré de Qe, donc 3² = 9 fois plus haut." data-no="Non : regarde la formule de h_éq, section 4.">
+            <p>Sortie libre. On triple le débit d'entrée. Le niveau d'équilibre est multiplié par…</p>
+            <div class="opts"><button>3</button><button>√3</button><button>9</button></div>
+            <p class="fb" aria-live="polite"></p>
+          </div>
+          <div class="q" data-ok="0" data-yes="Juste : 3τ, c'est 95 % du chemin." data-no="Non : relis le tableau de la section 5.">
+            <p>Une cuve a τ = 4 min. Après combien de temps le niveau a-t-il fait 95 % du chemin vers l'équilibre ?</p>
+            <div class="opts"><button>12 min</button><button>4 min</button><button>20 min</button></div>
+            <p class="fb" aria-live="polite"></p>
+          </div>
+          <div class="q" data-ok="1" data-yes="Juste : le niveau est l'intégrale de Qe − Qs." data-no="Non : quel composant accumule une différence au cours du temps ?">
+            <p>Dans SIMIT, quel composant transforme la différence des débits en niveau ?</p>
+            <div class="opts"><button>Limiter</button><button>INT</button><button>Phys2Raw</button></div>
+            <p class="fb" aria-live="polite"></p>
+          </div>
+        </div>
+      </section>
+
+      <div class="next">
+        <a class="btn primary" href="simulateur-cuve.html">Essayer le simulateur de cuve →</a>
+        <a class="btn" href="./">Retour au thème</a>
+      </div>
+    </article>
+  </div>
+</main>
+
+<footer class="foot"><div class="wrap"><span>© <span data-year></span> Automation Academy</span><a href="../">Tous les outils</a></div></footer>
+
+<script>
+/* Petits graphiques calculés (même modèle que le simulateur). */
+(function () {
+  var MONO = 'font-family="IBM Plex Mono,monospace" font-size="13" fill="var(--muted)"';
+  function axes(w, h, xl, yl) {
+    return '<path d="M50 14V' + (h - 34) + 'H' + (w - 14) + '" stroke="var(--ink)" stroke-width="1.5" fill="none"/>' +
+      '<text x="' + (w - 14) + '" y="' + (h - 12) + '" text-anchor="end" ' + MONO + '>' + xl + '</text>' +
+      '<text x="56" y="22" ' + MONO + '>' + yl + '</text>';
+  }
+  function courbe(f, t1, hmax, w, h, couleur, dash) {
+    var d = '';
+    for (var i = 0; i <= 200; i++) {
+      var t = t1 * i / 200, v = Math.max(0, Math.min(hmax, f(t)));
+      d += (i ? 'L' : 'M') + (50 + t / t1 * (w - 70)).toFixed(1) + ' ' + (h - 34 - v / hmax * (h - 60)).toFixed(1);
+    }
+    return '<path d="' + d + '" fill="none" stroke="' + couleur + '" stroke-width="2.5"' + (dash ? ' stroke-dasharray="6 4"' : '') + '/>';
+  }
+  var W = 560, H = 220;
+  // Cas 1 : rampes
+  var g1 = axes(W, H, 'temps (s)', 'h (m)');
+  g1 += courbe(function (t) { return 0.2 + 0.001 * t; }, 1200, 1.1, W, H, 'var(--accent)');
+  g1 += courbe(function (t) { return 0.8 - 0.0006 * t; }, 1200, 1.1, W, H, 'var(--ink2)', true);
+  var yb = H - 34 - 1 / 1.1 * (H - 60);
+  g1 += '<path d="M50 ' + yb + 'H' + (W - 14) + '" stroke="var(--ko)" stroke-dasharray="3 3"/><text x="' + (W - 16) + '" y="' + (yb - 6) + '" text-anchor="end" ' + MONO + '>bord : 1 m</text>';
+  g1 += '<text x="300" y="70" font-family="IBM Plex Sans,sans-serif" font-size="13" fill="var(--accent)">Qe &gt; Qs : monte, puis déborde</text>';
+  g1 += '<text x="300" y="160" font-family="IBM Plex Sans,sans-serif" font-size="13" fill="var(--ink2)">Qe &lt; Qs : descend</text>';
+  document.getElementById('g-pompe').innerHTML = g1;
+  // Cas 2 : Torricelli, intégration fine
+  function torr(qe, ky, t1) {
+    var pts = [], h = 0, dt = 0.5;
+    for (var t = 0; t <= t1; t += dt) { pts.push(h); h = Math.max(0, h + dt * (qe - ky * Math.sqrt(h)) / 200); }
+    return function (t) { return pts[Math.min(pts.length - 1, Math.round(t / dt))]; };
+  }
+  var g2 = axes(W, H, 'temps (s)', 'h (m)');
+  var heq = 0.25, yeq = H - 34 - heq / 0.4 * (H - 60);
+  g2 += '<path d="M50 ' + yeq + 'H' + (W - 14) + '" stroke="var(--ok)" stroke-dasharray="5 4"/><text x="' + (W - 16) + '" y="' + (yeq - 6) + '" text-anchor="end" ' + MONO + '>h_éq = 0,25 m</text>';
+  g2 += courbe(torr(0.3, 0.6, 1800), 1800, 0.4, W, H, 'var(--accent)');
+  g2 += '<text x="70" y="' + (H - 50) + '" font-family="IBM Plex Sans,sans-serif" font-size="13" fill="var(--ink2)">départ : cuve vide</text>';
+  document.getElementById('g-gravite').innerHTML = g2;
+  // Premier ordre
+  var g3 = axes(W, H, 'temps', 'h / h_éq');
+  g3 += courbe(function (t) { return 1 - Math.exp(-t); }, 5.5, 1.1, W, H, 'var(--accent)');
+  [1, 3].forEach(function (k) {
+    var x = 50 + k / 5.5 * (W - 70), v = 1 - Math.exp(-k), y = H - 34 - v / 1.1 * (H - 60);
+    g3 += '<path d="M' + x + ' ' + (H - 34) + 'V' + y + 'H50" stroke="var(--ink2)" stroke-dasharray="4 4" fill="none"/>' +
+      '<text x="' + x + '" y="' + (H - 16) + '" text-anchor="middle" ' + MONO + '>' + k + 'τ</text>' +
+      '<text x="46" y="' + (y + 4) + '" text-anchor="end" ' + MONO + '>' + (k === 1 ? '63 %' : '95 %') + '</text>';
+  });
+  document.getElementById('g-tau').innerHTML = g3;
+})();
+</script>
+</body>
+</html>

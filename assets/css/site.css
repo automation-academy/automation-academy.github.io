@@ -110,7 +110,7 @@ a.tcard:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.08);
 .toc a:hover,.toc a.on{color:var(--accent);border-left-color:var(--accent)}
 .toc details summary{display:none}
 @media (max-width:900px){
-  .doc{grid-template-columns:1fr;gap:12px}
+  .doc{grid-template-columns:minmax(0,1fr);gap:12px}
   .toc{position:static}
   .toc details{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
   .toc details summary{display:block;cursor:pointer;font-weight:600}
@@ -183,3 +183,18 @@ label.f{display:grid;gap:4px;font-size:14px;color:var(--ink2)}
 .foot .wrap{padding-top:18px;padding-bottom:28px;font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;gap:8px 20px}
 .foot a{color:var(--muted)}
 .noscript{padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+
+/* ---------- Formules et petits graphiques ---------- */
+[hidden]{display:none!important}
+.formula{font:500 17px/1.6 var(--mono);background:var(--soft);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:0 8px 8px 0;padding:10px 16px;margin:12px 0;overflow-x:auto;white-space:nowrap}
+.formula small{display:block;font:13px/1.5 var(--sans);color:var(--muted);white-space:normal}
+.where{font-size:14px;color:var(--ink2);margin:-4px 0 12px}
+.mini{display:block;width:100%;max-width:560px;height:auto;background:var(--panel);border:1px solid var(--line);border-radius:8px}
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:700px){.cols2{grid-template-columns:1fr}}
+details.note{margin:8px 0}
+details.note summary{cursor:pointer}
+details.note summary b:first-child{display:inline;font:inherit;text-transform:none;letter-spacing:0;color:var(--ink)}
+details.note p{margin:8px 0 0}
+.article>*{min-width:0}
+.article figure svg{display:block;width:100%;height:auto}
