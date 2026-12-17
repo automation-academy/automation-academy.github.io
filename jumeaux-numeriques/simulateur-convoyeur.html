@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Simulateur d'un convoyeur avec éjecteur : forçage des sorties, cycle automatique, défauts à diagnostiquer.">
+<meta name="theme-color" content="#111518">
+<title>Simulateur : convoyeur avec éjecteur · Automation Academy</title>
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script src="../assets/js/site.js" defer></script>
+<style>
+@media (max-width:1000px){.mach-card{order:-1}}
+.machine{display:block;width:100%;height:auto;background:var(--panel);border-radius:8px}
+.io{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.sig{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--panel);font-size:14px;min-height:46px}
+.sig .led{width:16px;height:16px;border-radius:50%;border:2px solid var(--muted);flex:none}
+.sig.on .led{background:var(--ok);border-color:var(--ok);box-shadow:0 0 0 3px var(--ok-soft)}
+.sig small{display:block;color:var(--muted);font:500 11px var(--mono)}
+button.sig{cursor:pointer;text-align:left;color:var(--ink);font:inherit}
+button.sig:disabled{cursor:default;opacity:1}
+button.sig:not(:disabled):hover{border-color:var(--ink)}
+button.sig.on .led{background:var(--accent);border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.grafcet{display:grid;gap:0;font-size:14px}
+.gs{display:grid;grid-template-columns:40px 1fr;align-items:center;gap:10px}
+.gs .n{width:40px;height:34px;border:2px solid var(--ink);display:grid;place-items:center;font:600 15px var(--mono);background:var(--panel)}
+.gs.init .n{outline:2px solid var(--ink);outline-offset:3px}
+.gs.on .n{background:var(--accent);color:var(--accent-ink)}
+.gt{display:grid;grid-template-columns:40px 1fr;gap:10px;align-items:center;min-height:30px;color:var(--ink2);font:500 12px var(--mono)}
+.gt span:first-child{justify-self:center;width:2px;height:30px;background:var(--ink);position:relative}
+.gt span:first-child::after{content:"";position:absolute;left:-8px;top:13px;width:18px;height:3px;background:var(--ink)}
+.alarm{border:1px solid var(--ko);background:var(--ko-soft);color:var(--ko);border-radius:8px;padding:10px 14px;font-weight:600}
+.alarm[hidden]{display:none}
+.chrono{display:block;width:100%;height:auto;background:var(--panel)}
+.diag label{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.diag input{margin-top:4px;width:18px;height:18px;accent-color:var(--accent)}
+.result{margin-top:10px;padding:10px 14px;border-radius:8px}
+.result.ok{background:var(--ok-soft);border:1px solid var(--ok)}
+.result.ko{background:var(--ko-soft);border:1px solid var(--ko)}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.status-line{font:500 12px var(--mono);color:var(--muted)}
+details.adv summary{cursor:pointer;font-weight:600}
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="../"><span class="brand-mark">AA</span>Automation Academy</a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav">
+      <a href="../">Tous les outils</a>
+      <a href="./" aria-current="page">Jumeaux numériques</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap stack">
+  <p class="crumbs"><a href="../">Accueil</a> / <a href="./">Jumeaux numériques</a> / Simulateur du convoyeur</p>
+  <header class="page-head" style="padding-top:0">
+    <p class="kicker">Outil</p>
+    <h1>Simulateur : convoyeur avec éjecteur</h1>
+    <p>Un petit jumeau numérique. En <b>manuel</b>, c'est toi l'automate : tu forces les sorties et tu regardes les capteurs. En <b>automatique</b>, un programme tourne ; active un défaut mystère et trouve la panne.</p>
+  </header>
+
+  <div class="grid2">
+    <section class="card stack" aria-labelledby="h-cmd">
+      <h2 id="h-cmd" style="margin:0">Commande</h2>
+      <div class="seg" role="group" aria-label="Mode de marche">
+        <button id="m-man" aria-pressed="true">Manuel (forçage)</button>
+        <button id="m-auto" aria-pressed="false">Automatique</button>
+      </div>
+      <div class="toolbar">
+        <button class="btn" id="b-piece">Poser une pièce</button>
+        <button class="btn" id="b-retirer">Retirer la pièce</button>
+      </div>
+      <div id="auto-cmd" class="toolbar" hidden>
+        <button class="btn primary" id="b-start">Départ cycle</button>
+        <button class="btn" id="b-stop">Arrêt</button>
+        <button class="btn" id="b-ack">Acquitter</button>
+      </div>
+      <div>
+        <p class="small muted" style="margin:0 0 6px" id="q-help">Sorties de l'automate : touche pour forcer à 1 ou à 0.</p>
+        <div class="io">
+          <button class="sig" id="q0"><span class="led"></span><span>Moteur tapis<small>%Q0.0 · -MA1</small></span></button>
+          <button class="sig" id="q1"><span class="led"></span><span>Vérin éjecteur<small>%Q0.1 · -MM1</small></span></button>
+        </div>
+      </div>
+      <div>
+        <p class="small muted" style="margin:0 0 6px">Entrées de l'automate (ce que le programme lit) :</p>
+        <div class="io" id="inputs"></div>
+      </div>
+      <p class="status-line" id="compteur">Pièces éjectées : 0</p>
+    </section>
+
+    <section class="card stack mach-card" aria-labelledby="h-mach">
+      <h2 id="h-mach" style="margin:0">Machine virtuelle <span class="muted small">(vue de dessus)</span></h2>
+      <svg id="mach" class="machine" viewBox="4 0 584 292" role="img" aria-label="Convoyeur vu de dessus"></svg>
+      <p id="alarm" class="alarm" role="alert" hidden></p>
+    </section>
+  </div>
+
+  <div class="grid2">
+    <section class="card" aria-labelledby="h-graf">
+      <h2 id="h-graf">Programme automatique</h2>
+      <div class="grafcet" id="grafcet"></div>
+      <p class="status-line" id="steptime"></p>
+      <details class="adv">
+        <summary>Voir le programme en SCL</summary>
+<pre>// Programme du cycle (FB "Convoyeur"), écrit en SCL.
+// #Etape : INT ; #Tempo : TON_TIME (surveillance)
+CASE #Etape OF
+  0: // Attente d'une pièce, vérin rentré
+     IF "BG1_Piece" AND "BG3_Rentre" AND #Depart THEN
+       #Etape := 1;
+     END_IF;
+  1: // Transport
+     IF "BG2_Fin" THEN #Etape := 2; END_IF;
+  2: // Éjection
+     IF "BG4_Sorti" THEN #Etape := 3; END_IF;
+  3: // Retour du vérin
+     IF "BG3_Rentre" THEN #Etape := 0; END_IF;
+END_CASE;
+
+"MA1_Moteur" := (#Etape = 1) AND NOT #Defaut;
+"MM1_Ejecteur" := (#Etape = 2) AND NOT #Defaut;
+
+// Surveillance : chaque étape a un temps maximum
+#Tempo(IN := #Etape &lt;&gt; 0, PT := T#6S);
+IF #Tempo.Q THEN #Defaut := TRUE; END_IF;</pre>
+        <p class="small muted">Version simplifiée : dans le simulateur, les temps maximums sont de 6 s pour le transport et de 4 s pour le vérin, et l'étape 0 surveille aussi la position du vérin.</p>
+      </details>
+    </section>
+
+    <section class="card" aria-labelledby="h-chrono">
+      <div class="toolbar" style="justify-content:space-between">
+        <h2 id="h-chrono" style="margin:0">Chronogramme <span class="muted small">(15 dernières secondes)</span></h2>
+        <button class="btn" id="b-freeze" aria-pressed="false">Figer</button>
+      </div>
+      <svg id="chrono" class="chrono" viewBox="0 0 600 248" role="img" aria-label="Chronogramme des entrées et sorties"></svg>
+      <p class="small muted" style="margin:6px 0 0">Les entrées montrées sont celles que l'automate lit. Avec un défaut, elles peuvent différer de la réalité : compare avec la machine.</p>
+    </section>
+  </div>
+
+  <section class="card diag" aria-labelledby="h-diag">
+    <h2 id="h-diag">Défaut mystère</h2>
+    <p style="margin-top:0">Active un défaut caché, passe en automatique, lance des cycles et observe. Puis choisis ta réponse.</p>
+    <div class="toolbar" style="margin-bottom:8px">
+      <button class="btn primary" id="b-myst">Activer un défaut mystère</button>
+      <button class="btn" id="b-clear">Supprimer le défaut</button>
+      <span class="status-line" id="myst-state">Aucun défaut actif.</span>
+    </div>
+    <fieldset id="choices" style="border:0;padding:0;margin:0" disabled>
+      <legend class="sr">Ton diagnostic</legend>
+    </fieldset>
+    <div class="toolbar" style="margin-top:10px"><button class="btn" id="b-check" disabled>Vérifier mon diagnostic</button></div>
+    <div id="verdict" aria-live="polite"></div>
+  </section>
+
+  <noscript><p class="noscript">Ce simulateur demande JavaScript.</p></noscript>
+</main>
+
+<footer class="foot"><div class="wrap"><span>© <span data-year></span> Automation Academy</span><a href="comprendre.html">Comprendre les jumeaux numériques</a></div></footer>
+
+<script>
+(function () {
+  'use strict';
+  /* ---------- Défauts possibles ---------- */
+  var FAUTES = {
+    bg2: { nom: 'Le capteur de fin de tapis -BG2 est défectueux (reste à 0).',
+      expl: 'La pièce arrive bien au bout du tapis (on la voit), mais %I0.1 ne passe jamais à 1. Le programme reste à l\u2019étape 1 jusqu\u2019au temps maximum.' },
+    moteur: { nom: 'Le moteur -MA1 ne tourne pas (disjoncteur -QA1 déclenché).',
+      expl: 'La sortie %Q0.0 est bien à 1, mais la pièce ne bouge pas. L\u2019automate commande, la machine ne suit pas : le défaut est côté puissance, pas dans le programme.' },
+    inverse: { nom: 'Les fils de -BG3 (rentré) et -BG4 (sorti) sont inversés.',
+      expl: 'Au repos, le vérin est rentré mais l\u2019automate lit %I0.3 = 1 et %I0.2 = 0. Il croit le vérin sorti et refuse de démarrer.' },
+    lent: { nom: 'Le vérin -MM1 est beaucoup trop lent (étrangleur trop fermé).',
+      expl: 'Le vérin finit par sortir, mais après plus de 4 s : la surveillance de l\u2019étape 2 déclenche le défaut avant.' },
+    aucun: { nom: 'Il n\u2019y a aucun défaut, le programme fonctionne.', expl: '' }
+  };
+  var ORDRE = ['bg2', 'moteur', 'inverse', 'lent', 'aucun'];
+
+  /* ---------- État ---------- */
+  var S = {
+    mode: 'man', piece: null, verin: 0, q0: false, q1: false,
+    etape: 0, tEtape: 0, tAttente: 0, marche: false, alarme: '', faute: '', ejectees: 0
+  };
+  var LIM = { 1: 6, 2: 4, 3: 4 };
+  var hist = [], fige = false, tEch = 0, acc = {};
+
+  /* ---------- Géométrie (unités du dessin) ---------- */
+  var G = { X0: 50, L: 430, beltY: 70, beltH: 70, xBG1: 0.08, xBG2: 0.945, xV: 0.90, course: 170 };
+
+  /* ---------- Capteurs : réalité puis ce que lit l'automate ---------- */
+  function capteursReels() {
+    var p = S.piece;
+    return {
+      bg1: !!p && p.x < 0.14 && p.y < 20,
+      bg2: !!p && p.x >= 0.89 && p.y < 20,      // le bord avant de la pièce coupe le faisceau
+      bg3: S.verin < 0.05,
+      bg4: S.verin > 0.95
+    };
+  }
+  function entrees() {
+    var r = capteursReels(), e = { bg1: r.bg1, bg2: r.bg2, bg3: r.bg3, bg4: r.bg4 };
+    if (S.faute === 'bg2') e.bg2 = false;
+    if (S.faute === 'inverse') { e.bg3 = r.bg4; e.bg4 = r.bg3; }
+    return e;
+  }
+
+  /* ---------- Programme automatique (comme dans l'API) ---------- */
+  function cycleAPI(dt, e) {
+    if (S.mode !== 'auto') return;
+    if (S.alarme) { S.q0 = false; S.q1 = false; return; }
+    var avant = S.etape;
+    switch (S.etape) {
+      case 0:
+        if (e.bg1 && !e.bg3) { S.tAttente += dt; if (S.tAttente > 3) defaut('Vérin -MM1 pas en position rentrée (-BG3 = 0) : départ impossible.'); }
+        else S.tAttente = 0;
+        if (S.marche && e.bg1 && e.bg3) S.etape = 1;
+        break;
+      case 1: if (e.bg2) S.etape = 2; break;
+      case 2: if (e.bg4) S.etape = 3; break;
+      case 3: if (e.bg3) S.etape = 0; break;
+    }
+    if (S.etape !== avant) S.tEtape = 0; else S.tEtape += dt;
+    if (LIM[S.etape] && S.tEtape > LIM[S.etape]) {
+      defaut({ 1: 'Temps dépassé à l\u2019étape 1 : la pièce n\u2019est pas arrivée à -BG2.', 2: 'Temps dépassé à l\u2019étape 2 : le vérin n\u2019est pas sorti (-BG4).', 3: 'Temps dépassé à l\u2019étape 3 : le vérin n\u2019est pas rentré (-BG3).' }[S.etape]);
+    }
+    S.q0 = S.etape === 1 && !S.alarme;
+    S.q1 = S.etape === 2 && !S.alarme;
+  }
+  function defaut(msg) { S.alarme = msg; S.q0 = false; S.q1 = false; S.marche = false; }
+
+  /* ---------- Physique de la machine ---------- */
+  function physique(dt) {
+    var vV = S.faute === 'lent' ? 1 / 10 : 1 / 0.8;
+    S.verin += (S.q1 ? 1 : -1) * vV * dt;
+    S.verin = Math.max(0, Math.min(1, S.verin));
+    var p = S.piece;
+    if (!p) return;
+    if (S.q0 && S.faute !== 'moteur' && p.y < 3) p.x = Math.min(G.xV, p.x + 0.25 * dt);
+    if (p.x >= 0.85) {
+      var plaque = 60 + S.verin * G.course;          // bas de la plaque de poussée
+      var haut = G.beltY + 12;                       // haut de la pièce au repos
+      if (plaque - haut > p.y) p.y = plaque - haut;  // la plaque pousse la pièce vers le bac
+      if (p.y >= 140) { S.piece = null; S.ejectees++; }
+    }
+  }
+
+  /* ---------- Dessin de la machine ---------- */
+  var mach = document.getElementById('mach');
+  var MONO = 'font-family="IBM Plex Mono,monospace"';
+  function dessinerMachine(e, r) {
+    var X0 = G.X0, L = G.L, beltY = G.beltY, beltH = G.beltH, s = '';
+    var tourne = S.q0 && S.faute !== 'moteur';
+    s += '<defs><pattern id="belt" width="24" height="70" patternUnits="userSpaceOnUse"><rect width="24" height="70" fill="var(--soft)"/><path d="M0 0V70" stroke="var(--line)" stroke-width="2"/></pattern></defs>';
+    // Tapis et moteur
+    s += '<rect x="' + X0 + '" y="' + beltY + '" width="' + L + '" height="' + beltH + '" rx="8" fill="url(#belt)" stroke="var(--ink)" stroke-width="2"/>';
+    s += '<rect x="' + (X0 - 34) + '" y="' + (beltY + 18) + '" width="30" height="34" rx="4" fill="' + (tourne ? 'var(--accent)' : 'var(--panel)') + '" stroke="var(--ink)" stroke-width="2"/>';
+    s += '<text x="' + (X0 - 19) + '" y="' + (beltY + 40) + '" text-anchor="middle" ' + MONO + ' font-size="14" fill="' + (tourne ? 'var(--accent-ink)' : 'var(--ink)') + '">M</text>';
+    s += '<text x="' + (X0 - 34) + '" y="' + (beltY + beltH + 22) + '" ' + MONO + ' font-size="14" fill="var(--ink2)">-MA1 %Q0.0 : ' + (S.q0 ? (tourne ? 'tourne' : 'commandé, ne tourne pas') : 'arrêt') + '</text>';
+    // Bac d'éjection
+    var vx = X0 + L * G.xV, bx = vx - 45, bw = 90;
+    s += '<rect x="' + bx + '" y="212" width="' + bw + '" height="74" rx="4" fill="none" stroke="var(--ink)" stroke-width="2" stroke-dasharray="6 4"/>';
+    s += '<text x="' + (bx - 8) + '" y="270" text-anchor="end" font-family="IBM Plex Sans,sans-serif" font-size="14" fill="var(--muted)">bac : ' + S.ejectees + '</text>';
+    // Barrières lumineuses
+    function capteur(xr, nom, reel, lu, bas) {
+      var x = X0 + L * xr, yb = bas ? beltY + beltH + 8 : beltY - 20, yt = bas ? beltY + beltH + 34 : beltY - 28;
+      var t = '<path d="M' + x + ' ' + (beltY - 2) + 'V' + (beltY + beltH + 2) + '" stroke="' + (reel ? 'var(--ok)' : 'var(--line)') + '" stroke-width="2" stroke-dasharray="5 4"/>';
+      t += '<rect x="' + (x - 9) + '" y="' + yb + '" width="18" height="12" rx="3" fill="' + (lu ? 'var(--ok)' : 'var(--panel)') + '" stroke="' + (lu ? 'var(--ok)' : 'var(--muted)') + '" stroke-width="2"/>';
+      t += '<text x="' + (x + 6) + '" y="' + yt + '" text-anchor="end" ' + MONO + ' font-size="14" fill="var(--ink)">' + nom + '</text>';
+      return t;
+    }
+    s += capteur(G.xBG1, '-BG1 %I0.0', r.bg1, e.bg1);
+    s += capteur(G.xBG2, '-BG2 %I0.1', r.bg2, e.bg2, true);
+    // Vérin au-dessus de la fin du tapis : il pousse la pièce vers le bac
+    var cylTop = 4, cylH = 40, plaqueY = 52 + S.verin * G.course;
+    s += '<rect x="' + (vx - 18) + '" y="' + cylTop + '" width="36" height="' + cylH + '" rx="4" fill="' + (S.q1 ? 'var(--accent)' : 'var(--panel)') + '" stroke="var(--ink)" stroke-width="2"/>';
+    s += '<rect x="' + (vx - 4) + '" y="' + (cylTop + cylH) + '" width="8" height="' + (plaqueY - cylTop - cylH) + '" fill="var(--ink)"/>';
+    s += '<rect x="' + (vx - 28) + '" y="' + plaqueY + '" width="56" height="8" rx="2" fill="var(--ink)"/>';
+    s += '<text x="' + (vx - 24) + '" y="' + (cylTop + 14) + '" text-anchor="end" ' + MONO + ' font-size="14" fill="var(--ink)">-MM1 %Q0.1</text>';
+    function fc(y, nom, lu) {
+      return '<circle cx="' + (vx + 28) + '" cy="' + y + '" r="6" fill="' + (lu ? 'var(--ok)' : 'var(--panel)') + '" stroke="var(--ink)" stroke-width="1.5"/>' +
+        '<text x="' + (vx + 40) + '" y="' + (y + 4) + '" ' + MONO + ' font-size="13" fill="var(--ink)">' + nom + '</text>';
+    }
+    s += fc(cylTop + 9, '-BG3 %I0.2', e.bg3);
+    s += fc(cylTop + cylH - 8, '-BG4 %I0.3', e.bg4);
+    // Pièce
+    if (S.piece) {
+      var px = X0 + S.piece.x * L - 23, py = beltY + 12 + S.piece.y;
+      s += '<rect x="' + px + '" y="' + py + '" width="46" height="46" rx="4" fill="var(--warn)" stroke="var(--ink)" stroke-width="2"/>';
+    }
+    mach.innerHTML = s;
+    mach.setAttribute('aria-label', 'Convoyeur vu de dessus. ' + (S.piece ? 'Une pièce est sur le tapis.' : 'Pas de pièce.') + ' Moteur ' + (S.q0 ? 'commandé' : 'arrêté') + ', vérin ' + (S.verin > 0.95 ? 'sorti' : S.verin < 0.05 ? 'rentré' : 'en mouvement') + '.');
+  }
+
+  /* ---------- Entrées, sorties, GRAFCET ---------- */
+  var inputsEl = document.getElementById('inputs');
+  var LISTE_E = [['bg1', 'Pièce en début', '%I0.0 · -BG1'], ['bg2', 'Pièce en fin', '%I0.1 · -BG2'], ['bg3', 'Vérin rentré', '%I0.2 · -BG3'], ['bg4', 'Vérin sorti', '%I0.3 · -BG4']];
+  inputsEl.innerHTML = LISTE_E.map(function (x) { return '<div class="sig" id="in-' + x[0] + '"><span class="led"></span><span>' + x[1] + '<small>' + x[2] + '</small></span></div>'; }).join('');
+  var q0b = document.getElementById('q0'), q1b = document.getElementById('q1');
+  var graf = document.getElementById('grafcet');
+  var ETAPES = [['0', 'Attente'], ['1', 'Transport · -MA1'], ['2', 'Éjection · -MM1'], ['3', 'Retour vérin']];
+  var TRANS = ['Départ · -BG1 · -BG3', '-BG2', '-BG4', '-BG3'];
+  function majInterface(e) {
+    LISTE_E.forEach(function (x) { document.getElementById('in-' + x[0]).classList.toggle('on', e[x[0]]); });
+    q0b.classList.toggle('on', S.q0); q1b.classList.toggle('on', S.q1);
+    q0b.setAttribute('aria-pressed', String(S.q0)); q1b.setAttribute('aria-pressed', String(S.q1));
+    var al = document.getElementById('alarm');
+    al.hidden = !S.alarme; al.textContent = S.alarme ? 'Défaut : ' + S.alarme : '';
+    var h = '';
+    ETAPES.forEach(function (et, i) {
+      h += '<div class="gs' + (i === 0 ? ' init' : '') + (S.mode === 'auto' && S.etape === i ? ' on' : '') + '"><span class="n">' + et[0] + '</span><span>' + et[1] + '</span></div>';
+      h += '<div class="gt"><span></span><span>' + TRANS[i] + '</span></div>';
+    });
+    if (graf.dataset.h !== h) { graf.innerHTML = h; graf.dataset.h = h; }
+    document.getElementById('steptime').textContent = S.mode === 'auto'
+      ? 'Étape active : ' + S.etape + ' · depuis ' + S.tEtape.toFixed(1).replace('.', ',') + ' s' + (LIM[S.etape] ? ' (max ' + LIM[S.etape] + ' s)' : '') + (S.marche ? ' · cycle en marche' : '')
+      : 'Programme à l\u2019arrêt : mode manuel.';
+    document.getElementById('compteur').textContent = 'Pièces éjectées : ' + S.ejectees;
+    document.getElementById('b-piece').disabled = !!S.piece;
+    document.getElementById('b-retirer').disabled = !S.piece;
+  }
+
+  /* ---------- Chronogramme ---------- */
+  var chrono = document.getElementById('chrono');
+  var PISTES = [['bg1', '-BG1'], ['bg2', '-BG2'], ['bg3', '-BG3'], ['bg4', '-BG4'], ['q0', '-MA1'], ['q1', '-MM1']];
+  var N = 150;
+  function dessinerChrono() {
+    var x0 = 62, w = 526, h = 36, s = '';
+    for (var k = 0; k <= 15; k += 5) {
+      var gx = x0 + w - k / 15 * w;
+      s += '<path d="M' + gx + ' 4V' + (PISTES.length * h + 6) + '" stroke="var(--grid)"/><text x="' + gx + '" y="' + (PISTES.length * h + 22) + '" text-anchor="' + (k ? 'middle' : 'end') + '" font-family="IBM Plex Mono,monospace" font-size="13" fill="var(--muted)">' + (k ? '−' + k + ' s' : '0 s') + '</text>';
+    }
+    PISTES.forEach(function (p, i) {
+      var y = 6 + i * h, base = y + h - 8, haut = y + 8;
+      var sortie = p[0][0] === 'q', d = '';
+      s += '<text x="4" y="' + (base - 6) + '" font-family="IBM Plex Mono,monospace" font-size="14" fill="var(--ink)">' + p[1] + '</text>';
+      s += '<path d="M' + x0 + ' ' + base + 'H' + (x0 + w) + '" stroke="var(--line)"/>';
+      hist.forEach(function (pt, j) {
+        var x = x0 + w - (hist.length - 1 - j) / (N - 1) * w;
+        var yy = pt[p[0]] ? haut : base;
+        if (!j) d = 'M' + x + ' ' + yy;
+        else { if (pt[p[0]] !== hist[j - 1][p[0]]) d += 'L' + x + ' ' + (hist[j - 1][p[0]] ? haut : base); d += 'L' + x + ' ' + yy; }
+      });
+      if (d) {
+        var x1 = x0 + w - (hist.length - 1) / (N - 1) * w;
+        s += '<path d="' + d + 'L' + (x0 + w) + ' ' + base + 'L' + x1 + ' ' + base + 'Z" fill="' + (sortie ? 'var(--accent-soft)' : 'var(--soft)') + '" stroke="none"/>';
+        s += '<path d="' + d + '" fill="none" stroke="' + (sortie ? 'var(--accent)' : 'var(--ink)') + '" stroke-width="2"/>';
+      }
+    });
+    chrono.innerHTML = s;
+  }
+
+  /* ---------- Boucle ---------- */
+  var tPrec = null;
+  function boucle(t) {
+    if (tPrec === null) tPrec = t;
+    var dt = Math.min(0.1, (t - tPrec) / 1000); tPrec = t;
+    var e = entrees();
+    cycleAPI(dt, e);
+    physique(dt);
+    e = entrees();
+    var r = capteursReels();
+    dessinerMachine(e, r);
+    majInterface(e);
+    // Échantillon toutes les 0,1 s : un signal vu à 1 pendant l'intervalle compte comme 1 (impulsions courtes visibles)
+    var cur = { bg1: e.bg1, bg2: e.bg2, bg3: e.bg3, bg4: e.bg4, q0: S.q0, q1: S.q1 };
+    PISTES.forEach(function (k) { acc[k[0]] = acc[k[0]] || cur[k[0]]; });
+    tEch += dt;
+    if (tEch >= 0.1) {
+      tEch = 0;
+      var ech = acc; acc = {};
+      if (!fige) {
+        hist.push(ech);
+        if (hist.length > N) hist.shift();
+        dessinerChrono();
+      }
+    }
+    requestAnimationFrame(boucle);
+  }
+
+  /* ---------- Commandes ---------- */
+  function mode(m) {
+    S.mode = m; S.q0 = false; S.q1 = false; S.etape = 0; S.tEtape = 0; S.marche = false; S.alarme = '';
+    document.getElementById('m-man').setAttribute('aria-pressed', String(m === 'man'));
+    document.getElementById('m-auto').setAttribute('aria-pressed', String(m === 'auto'));
+    document.getElementById('auto-cmd').hidden = m !== 'auto';
+    q0b.disabled = q1b.disabled = m === 'auto';
+    document.getElementById('q-help').textContent = m === 'auto'
+      ? 'Sorties de l\u2019automate : commandées par le programme.'
+      : 'Sorties de l\u2019automate : touche pour forcer à 1 ou à 0.';
+  }
+  document.getElementById('m-man').onclick = function () { mode('man'); };
+  document.getElementById('m-auto').onclick = function () { mode('auto'); };
+  q0b.onclick = function () { if (S.mode === 'man') S.q0 = !S.q0; };
+  q1b.onclick = function () { if (S.mode === 'man') S.q1 = !S.q1; };
+  document.getElementById('b-piece').onclick = function () { if (!S.piece) S.piece = { x: 0.06, y: 0 }; };
+  document.getElementById('b-retirer').onclick = function () { S.piece = null; };
+  document.getElementById('b-start').onclick = function () { if (!S.alarme) S.marche = true; };
+  document.getElementById('b-stop').onclick = function () { S.marche = false; };
+  document.getElementById('b-ack').onclick = function () { S.alarme = ''; S.etape = 0; S.tEtape = 0; S.tAttente = 0; };
+  var bFreeze = document.getElementById('b-freeze');
+  bFreeze.onclick = function () { fige = !fige; bFreeze.textContent = fige ? 'Reprendre' : 'Figer'; bFreeze.setAttribute('aria-pressed', String(fige)); };
+
+  /* ---------- Défaut mystère ---------- */
+  var choices = document.getElementById('choices'), verdict = document.getElementById('verdict');
+  choices.innerHTML += ORDRE.map(function (k) { return '<label><input type="radio" name="diag" value="' + k + '"><span>' + FAUTES[k].nom + '</span></label>'; }).join('');
+  var mystere = '';
+  document.getElementById('b-myst').onclick = function () {
+    mystere = ORDRE[Math.floor(Math.random() * ORDRE.length)];
+    S.faute = mystere === 'aucun' ? '' : mystere;
+    choices.disabled = false; document.getElementById('b-check').disabled = false;
+    choices.querySelectorAll('input').forEach(function (i) { i.checked = false; });
+    verdict.innerHTML = '';
+    document.getElementById('myst-state').textContent = 'Un défaut mystère est actif (ou peut-être aucun…).';
+  };
+  document.getElementById('b-clear').onclick = function () {
+    S.faute = ''; mystere = ''; choices.disabled = true; document.getElementById('b-check').disabled = true;
+    verdict.innerHTML = ''; document.getElementById('myst-state').textContent = 'Aucun défaut actif.';
+  };
+  document.getElementById('b-check').onclick = function () {
+    var c = choices.querySelector('input:checked');
+    if (!c) { verdict.innerHTML = '<p class="result ko">Choisis d\u2019abord une réponse.</p>'; return; }
+    if (c.value === mystere) {
+      verdict.innerHTML = '<div class="result ok"><b>Bien vu !</b> ' + (FAUTES[mystere].expl || 'Le cycle fonctionne normalement : il n\u2019y avait rien à trouver.') + '</div>';
+    } else {
+      verdict.innerHTML = '<div class="result ko"><b>Ce n\u2019est pas ça.</b> Relance un cycle et compare : ce que fait la machine (dessin), ce que lit l\u2019automate (chronogramme) et l\u2019étape où le programme s\u2019arrête.</div>';
+    }
+  };
+
+  mode('man');
+  requestAnimationFrame(boucle);
+})();
+</script>
+</body>
+</html>
