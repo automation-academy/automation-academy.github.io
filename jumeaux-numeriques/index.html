@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Jumeaux numériques : aides et outils pour comprendre et pratiquer la mise en service virtuelle.">
+<meta name="theme-color" content="#111518">
+<title>Jumeaux numériques · Automation Academy</title>
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script src="../assets/js/site.js" defer></script>
+<script src="../assets/js/catalogue.js" defer></script>
+</head>
+<body>
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="../"><span class="brand-mark">AA</span>Automation Academy</a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav">
+      <a href="../">Tous les outils</a>
+      <a href="./" aria-current="page">Jumeaux numériques</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="crumbs"><a href="../">Accueil</a> / Jumeaux numériques</p>
+  <header class="page-head">
+    <p class="kicker">Thème 1</p>
+    <h1>Jumeaux numériques</h1>
+    <p>Un jumeau numérique est une copie virtuelle d'une machine qui réagit comme la vraie. Il permet de tester un programme d'automate avant de toucher l'installation : c'est la mise en service virtuelle.</p>
+  </header>
+
+  <div class="section-title"><h2>Par où commencer ?</h2></div>
+  <ol class="steps card" style="padding:18px 20px">
+    <li><b>Lire l'aide</b> <a href="comprendre.html">Comprendre les jumeaux numériques</a> : le vocabulaire, la chaîne TIA Portal, PLCSIM Advanced, SIMIT, et la méthode.</li>
+    <li><b>Jouer l'automate</b> dans le <a href="simulateur-convoyeur.html">simulateur du convoyeur</a> : force les sorties à la main et regarde les capteurs répondre.</li>
+    <li><b>Lancer le cycle</b> automatique, puis activer un défaut caché et le diagnostiquer avec le chronogramme.</li>
+    <li><b>Vérifier tes signaux analogiques</b> avec la <a href="mise-a-echelle.html">mise à l'échelle</a> avant de les relier au modèle.</li>
+  </ol>
+
+  <div class="section-title"><h2>Aides et outils du thème</h2></div>
+  <div class="cards" id="cards"></div>
+  <noscript>
+    <ul class="noscript">
+      <li><a href="comprendre.html">Comprendre les jumeaux numériques</a></li>
+      <li><a href="simulateur-convoyeur.html">Simulateur : convoyeur avec éjecteur</a></li>
+      <li><a href="mise-a-echelle.html">Mise à l'échelle analogique</a></li>
+    </ul>
+  </noscript>
+</main>
+
+<footer class="foot"><div class="wrap"><span>© <span data-year></span> Automation Academy</span><a href="../">Tous les outils</a></div></footer>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var list = (window.AA_CATALOGUE || []).filter(function (c) { return c.theme === 'jumeaux' && !c.bientot; });
+  document.getElementById('cards').innerHTML = list.map(function (c) {
+    return '<a class="tcard" href="' + c.url.replace('jumeaux-numeriques/', '') + '"><span class="thumb">' + c.thumb + '</span><span class="body"><h3>' + c.titre + '</h3><p>' + c.resume + '</p><span class="tags"><span class="tag ' + c.type + '">' + (c.type === 'aide' ? 'Aide' : 'Outil') + '</span></span></span></a>';
+  }).join('');
+});
+</script>
+</body>
+</html>

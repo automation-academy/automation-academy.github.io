@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Comprendre les jumeaux numériques et la mise en service virtuelle avec TIA Portal, PLCSIM Advanced et SIMIT.">
+<meta name="theme-color" content="#111518">
+<title>Comprendre les jumeaux numériques · Automation Academy</title>
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script src="../assets/js/site.js" defer></script>
+</head>
+<body>
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="../"><span class="brand-mark">AA</span>Automation Academy</a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav">
+      <a href="../">Tous les outils</a>
+      <a href="./" aria-current="page">Jumeaux numériques</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="crumbs"><a href="../">Accueil</a> / <a href="./">Jumeaux numériques</a> / Comprendre</p>
+  <header class="page-head">
+    <p class="kicker">Aide · environ 15 minutes</p>
+    <h1>Comprendre les jumeaux numériques</h1>
+    <p>Ce qu'est un jumeau numérique, à quoi il sert en automation, et comment on s'en sert pour tester un programme d'automate sans risque.</p>
+  </header>
+
+  <div class="doc">
+    <aside class="toc">
+      <details open>
+        <summary>Sommaire</summary>
+        <strong>Sommaire</strong>
+        <ol>
+          <li><a href="#essentiel">L'essentiel</a></li>
+          <li><a href="#niveaux">Modèle, ombre, jumeau</a></li>
+          <li><a href="#pourquoi">Pourquoi en automation ?</a></li>
+          <li><a href="#chaine">La chaîne de simulation</a></li>
+          <li><a href="#signaux">Qui voit quoi ?</a></li>
+          <li><a href="#methode">Méthode pas à pas</a></li>
+          <li><a href="#pieges">Erreurs fréquentes</a></li>
+          <li><a href="#quiz">Teste-toi</a></li>
+          <li><a href="#glossaire">Glossaire</a></li>
+        </ol>
+      </details>
+    </aside>
+
+    <article class="article">
+      <section id="essentiel">
+        <h2>1. L'essentiel</h2>
+        <p class="lead-box">Un <b>jumeau numérique</b> est un modèle informatique d'une installation réelle, relié à elle, qui se comporte comme elle : mêmes capteurs, mêmes actionneurs, mêmes temps de réaction.</p>
+        <p>En automation, on l'utilise surtout pour <b>tester le programme de l'automate (API) sur une machine virtuelle</b> avant de le charger dans la vraie. L'automate ne fait pas la différence : il lit des entrées et écrit des sorties, que la machine soit réelle ou simulée.</p>
+        <div class="note"><b>À retenir</b>Le programme testé sur le jumeau est <b>le même</b> que celui qui ira sur la machine. On ne change que l'endroit où arrivent ses entrées et ses sorties.</div>
+      </section>
+
+      <section id="niveaux">
+        <h2>2. Modèle, ombre, jumeau : trois niveaux</h2>
+        <p>On confond souvent ces trois mots. La différence tient au <b>sens des échanges de données</b> entre l'objet réel et sa copie numérique.</p>
+        <div class="levels">
+          <div class="level"><h3>Modèle numérique</h3><p class="small">Aucun échange automatique. On recopie les données à la main.<br><span class="muted">Ex. : un plan 3D, une simulation sur PC sans lien avec la machine.</span></p></div>
+          <div class="level"><h3>Ombre numérique</h3><p class="small">La machine réelle envoie ses données à la copie, automatiquement, dans <b>un seul sens</b>.<br><span class="muted">Ex. : un tableau de bord qui affiche l'état de la ligne en direct.</span></p></div>
+          <div class="level hi"><h3>Jumeau numérique</h3><p class="small">Échanges automatiques <b>dans les deux sens</b> : la copie peut aussi agir sur la machine (réglage, optimisation).<br><span class="muted">Ex. : un modèle qui ajuste les consignes de la vraie ligne.</span></p></div>
+        </div>
+        <figure>
+          <svg viewBox="0 0 640 150" role="img" aria-label="Trois niveaux : modèle sans flèche automatique, ombre avec une flèche du réel vers le numérique, jumeau avec deux flèches dans les deux sens">
+            <defs><marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="var(--ink)"/></marker></defs>
+            <g font-family="IBM Plex Sans,sans-serif" font-size="13" fill="var(--ink)" text-anchor="middle">
+              <g><rect x="10" y="20" width="80" height="40" rx="6" fill="var(--panel)" stroke="var(--ink)"/><text x="50" y="45">Réel</text>
+                 <rect x="10" y="95" width="80" height="40" rx="6" fill="var(--soft)" stroke="var(--ink)"/><text x="50" y="120">Numérique</text>
+                 <path d="M50 62v30" stroke="var(--muted)" stroke-dasharray="4 4"/><text x="150" y="82" fill="var(--muted)" font-size="12">à la main</text></g>
+              <g transform="translate(220 0)"><rect x="10" y="20" width="80" height="40" rx="6" fill="var(--panel)" stroke="var(--ink)"/><text x="50" y="45">Réel</text>
+                 <rect x="10" y="95" width="80" height="40" rx="6" fill="var(--soft)" stroke="var(--ink)"/><text x="50" y="120">Numérique</text>
+                 <path d="M50 62v30" stroke="var(--ink)" stroke-width="2" marker-end="url(#ar)"/><text x="150" y="82" fill="var(--muted)" font-size="12">auto, 1 sens</text></g>
+              <g transform="translate(440 0)"><rect x="10" y="20" width="80" height="40" rx="6" fill="var(--panel)" stroke="var(--ink)"/><text x="50" y="45">Réel</text>
+                 <rect x="10" y="95" width="80" height="40" rx="6" fill="var(--accent-soft)" stroke="var(--accent)"/><text x="50" y="120">Numérique</text>
+                 <path d="M40 62v30" stroke="var(--ink)" stroke-width="2" marker-end="url(#ar)"/><path d="M60 93v-30" stroke="var(--accent)" stroke-width="2" marker-end="url(#ar)"/><text x="150" y="82" fill="var(--muted)" font-size="12">auto, 2 sens</text></g>
+            </g>
+          </svg>
+          <figcaption>En classe, on dit souvent « jumeau numérique » pour toute simulation de machine. Ce n'est pas faux dans l'usage, mais le vrai jumeau échange dans les deux sens.</figcaption>
+        </figure>
+      </section>
+
+      <section id="pourquoi">
+        <h2>3. Pourquoi en automation ?</h2>
+        <p>La <b>mise en service virtuelle</b> consiste à tester le programme sur le jumeau avant la mise en service réelle. Avantages :</p>
+        <ul>
+          <li><b>Sans risque</b> : une erreur de programme ne casse rien et ne blesse personne. Un vérin qui sort au mauvais moment, c'est juste un rectangle à l'écran.</li>
+          <li><b>Plus tôt</b> : on programme et on teste pendant que la machine est encore en construction.</li>
+          <li><b>Les défauts</b> : on peut simuler un capteur défectueux, un câble coupé, un moteur bloqué, et vérifier que le programme réagit correctement. Sur une vraie machine, c'est difficile ou dangereux.</li>
+          <li><b>La formation</b> : chacun peut s'entraîner sur « sa » machine, même à la maison.</li>
+        </ul>
+        <div class="note"><b>Limite</b>Le jumeau n'est jamais parfait : frottements, rebonds de contacts, temps de réponse réels… Après la mise en service virtuelle, il reste toujours des essais sur la vraie installation, mais il y en a beaucoup moins.</div>
+      </section>
+
+      <section id="chaine">
+        <h2>4. La chaîne de simulation</h2>
+        <p>Avec un automate Siemens, la chaîne la plus courante comporte trois logiciels :</p>
+        <figure>
+          <svg viewBox="0 0 640 190" role="img" aria-label="TIA Portal charge le programme dans PLCSIM Advanced ; PLCSIM Advanced envoie les sorties à SIMIT et reçoit les entrées de SIMIT">
+            <defs><marker id="ar2" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="var(--ink)"/></marker></defs>
+            <g font-family="IBM Plex Sans,sans-serif" text-anchor="middle" fill="var(--ink)">
+              <rect x="10" y="50" width="170" height="80" rx="8" fill="var(--panel)" stroke="var(--ink)" stroke-width="2"/>
+              <text x="95" y="84" font-size="16" font-weight="600">TIA Portal</text><text x="95" y="106" font-size="12" fill="var(--ink2)">écrire le programme</text>
+              <rect x="235" y="50" width="170" height="80" rx="8" fill="var(--accent)" stroke="var(--ink)" stroke-width="2"/>
+              <text x="320" y="84" font-size="16" font-weight="600" fill="var(--accent-ink)">PLCSIM Advanced</text><text x="320" y="106" font-size="12" fill="var(--accent-ink)">l'automate virtuel</text>
+              <rect x="460" y="50" width="170" height="80" rx="8" fill="var(--panel)" stroke="var(--ink)" stroke-width="2"/>
+              <text x="545" y="84" font-size="16" font-weight="600">SIMIT</text><text x="545" y="106" font-size="12" fill="var(--ink2)">la machine virtuelle</text>
+              <path d="M182 90h50" stroke="var(--ink)" stroke-width="2" marker-end="url(#ar2)"/>
+              <text x="207" y="40" font-size="11" fill="var(--muted)">charger</text>
+              <path d="M407 78h50" stroke="var(--ink)" stroke-width="2" marker-end="url(#ar2)"/>
+              <path d="M458 104h-50" stroke="var(--ink)" stroke-width="2" marker-end="url(#ar2)"/>
+              <text x="432" y="68" font-size="11" font-family="IBM Plex Mono,monospace" fill="var(--muted)">sorties %Q</text>
+              <text x="432" y="124" font-size="11" font-family="IBM Plex Mono,monospace" fill="var(--muted)">entrées %I</text>
+              <text x="320" y="170" font-size="12" fill="var(--ink2)">Le couplage échange les signaux à chaque cycle</text>
+            </g>
+          </svg>
+        </figure>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>Logiciel</th><th>Rôle</th><th>Remplace…</th></tr></thead>
+          <tbody>
+            <tr><td><b>TIA Portal</b></td><td>Écrire, compiler et charger le programme, observer les variables.</td><td>Rien, c'est le même outil que sur la vraie machine.</td></tr>
+            <tr><td><b>PLCSIM Advanced</b></td><td>Exécuter le programme comme un vrai automate S7-1500, sur le PC.</td><td>L'automate réel.</td></tr>
+            <tr><td><b>SIMIT</b></td><td>Simuler la machine : capteurs, moteurs, vérins, vannes, cuves, et l'interface de visualisation.</td><td>La partie opérative : câblage, capteurs, actionneurs, mécanique.</td></tr>
+          </tbody>
+        </table></div>
+        <p class="small muted">D'autres combinaisons existent (autres marques, autres simulateurs). Le principe reste le même : un automate, réel ou virtuel, relié à un modèle de la machine.</p>
+      </section>
+
+      <section id="signaux">
+        <h2>5. Qui voit quoi ? Les signaux inversés</h2>
+        <p>C'est le point qui pose le plus de questions. <b>Une sortie de l'automate est une entrée du modèle</b>, et inversement.</p>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>Signal</th><th>Côté automate</th><th>Côté modèle (SIMIT)</th></tr></thead>
+          <tbody>
+            <tr><td>Moteur du convoyeur <code>-MA1</code></td><td>Sortie <code>%Q0.0</code> : l'API commande</td><td>Entrée : le modèle reçoit l'ordre et fait tourner le tapis</td></tr>
+            <tr><td>Capteur de présence <code>-BG1</code></td><td>Entrée <code>%I0.0</code> : l'API lit</td><td>Sortie : le modèle calcule si la pièce est devant le capteur</td></tr>
+            <tr><td>Pression <code>-BP1</code> (analogique)</td><td>Entrée <code>%IW64</code> : valeur brute 0…27 648</td><td>Sortie : le modèle convertit la pression en valeur brute</td></tr>
+          </tbody>
+        </table></div>
+        <p>Les <b>noms et adresses</b> doivent être identiques des deux côtés. Le plus sûr est de partir de la table des variables de TIA Portal et de l'importer dans le couplage SIMIT, plutôt que de tout retaper.</p>
+        <p>Pour les signaux analogiques, l'outil <a href="mise-a-echelle.html">Mise à l'échelle analogique</a> calcule la valeur brute à attendre.</p>
+      </section>
+
+      <section id="methode">
+        <h2>6. Méthode : une mise en service virtuelle pas à pas</h2>
+        <ol class="steps">
+          <li><b>Lister les entrées et sorties</b> avec leur repère (<code>-BG1</code>, <code>-MA1</code>), leur adresse et leur type (BOOL, INT). C'est la base commune entre le programme et le modèle.</li>
+          <li><b>Charger le programme</b> dans PLCSIM Advanced depuis TIA Portal et passer l'automate virtuel en RUN.</li>
+          <li><b>Coupler SIMIT</b> à l'automate virtuel, importer les signaux, démarrer la simulation. Vérifier que le couplage est actif.</li>
+          <li><b>Tester signal par signal</b> : forcer chaque sortie dans TIA Portal (table de forçage) et regarder le modèle réagir ; actionner chaque capteur dans le modèle et regarder l'entrée changer dans TIA Portal.</li>
+          <li><b>Tester la séquence normale</b> : mode automatique, cycle complet, plusieurs pièces à la suite.</li>
+          <li><b>Tester les défauts</b> : capteur bloqué, actionneur trop lent, arrêt d'urgence en plein cycle. Le programme doit s'arrêter proprement et signaler le défaut.</li>
+          <li><b>Noter les résultats</b> : ce qui marche, ce qui a été corrigé, ce qui reste à vérifier sur la vraie machine.</li>
+        </ol>
+        <p>Tu peux t'entraîner aux étapes 4 à 6 dans le <a href="simulateur-convoyeur.html">simulateur du convoyeur</a>.</p>
+      </section>
+
+      <section id="pieges">
+        <h2>7. Erreurs fréquentes</h2>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>Ce que tu observes</th><th>Cause probable</th></tr></thead>
+          <tbody>
+            <tr><td>Rien ne bouge dans le modèle, aucune entrée ne change.</td><td>Automate virtuel en STOP, simulation SIMIT pas démarrée, ou couplage inactif.</td></tr>
+            <tr><td>Un seul actionneur ne réagit pas.</td><td>Adresse ou nom différent entre le programme et le modèle.</td></tr>
+            <tr><td>Le vérin sort quand on demande qu'il rentre.</td><td>Signaux inversés dans le modèle ou dans le programme (capteurs ou distributeur).</td></tr>
+            <tr><td>Une valeur analogique est absurde (32 767, négative…).</td><td>Mauvaise mise à l'échelle, ou type de signal faux (0…10 V au lieu de 4…20 mA).</td></tr>
+            <tr><td>Tout marche en simulation mais pas sur la machine.</td><td>Le modèle est trop idéal : temps de réponse, rebonds, câblage réel. Compare le modèle à la réalité.</td></tr>
+          </tbody>
+        </table></div>
+      </section>
+
+      <section id="quiz">
+        <h2>8. Teste-toi</h2>
+        <div class="quiz">
+          <div class="q" data-ok="2" data-yes="Juste : les deux sens d'échange automatique font le jumeau." data-no="Pas tout à fait : regarde le sens des échanges dans la section 2.">
+            <p>Qu'est-ce qui distingue un jumeau numérique d'une ombre numérique ?</p>
+            <div class="opts"><button>Le jumeau est en 3D</button><button>Le jumeau est plus précis</button><button>Le jumeau échange les données dans les deux sens</button></div>
+            <p class="fb" aria-live="polite"></p>
+          </div>
+          <div class="q" data-ok="1" data-yes="Juste : PLCSIM Advanced exécute le programme comme un vrai S7-1500." data-no="Non : relis le tableau de la section 4.">
+            <p>Quel logiciel remplace l'automate réel ?</p>
+            <div class="opts"><button>SIMIT</button><button>PLCSIM Advanced</button><button>TIA Portal</button></div>
+            <p class="fb" aria-live="polite"></p>
+          </div>
+          <div class="q" data-ok="0" data-yes="Juste : ce que l'automate commande, le modèle le reçoit." data-no="Non : une sortie de l'automate arrive en entrée du modèle.">
+            <p>Le moteur <code>-MA1</code> est sur la sortie <code>%Q0.0</code> de l'automate. Pour le modèle SIMIT, c'est…</p>
+            <div class="opts"><button>une entrée</button><button>une sortie</button><button>une mémoire interne</button></div>
+            <p class="fb" aria-live="polite"></p>
+          </div>
+          <div class="q" data-ok="2" data-yes="Juste : on vérifie d'abord chaque signal, sinon on ne sait pas d'où vient une erreur de séquence." data-no="Non : commence par le plus simple.">
+            <p>Dans une mise en service virtuelle, que teste-t-on en premier ?</p>
+            <div class="opts"><button>Le cycle automatique complet</button><button>Les défauts</button><button>Chaque signal, un par un</button></div>
+            <p class="fb" aria-live="polite"></p>
+          </div>
+        </div>
+      </section>
+
+      <section id="glossaire">
+        <h2>9. Glossaire</h2>
+        <dl class="glossary">
+          <dt>API</dt><dd>Automate programmable industriel (en anglais PLC).</dd>
+          <dt>Couplage</dt><dd>Liaison qui échange les entrées et sorties entre l'automate virtuel et le modèle.</dd>
+          <dt>Forçage</dt><dd>Imposer la valeur d'une variable depuis TIA Portal, pour tester sans le programme.</dd>
+          <dt>Mise en service virtuelle</dt><dd>Tester le programme sur un jumeau avant la mise en service réelle (en allemand VIBN, en anglais virtual commissioning).</dd>
+          <dt>Modèle</dt><dd>Description informatique du comportement d'une machine.</dd>
+          <dt>Partie opérative</dt><dd>La partie physique de la machine : mécanique, capteurs, actionneurs.</dd>
+          <dt>Valeur brute</dt><dd>Nombre entier lu par l'automate sur une entrée analogique (0…27 648 pour la plage nominale).</dd>
+        </dl>
+      </section>
+
+      <div class="next">
+        <a class="btn primary" href="simulateur-convoyeur.html">Essayer le simulateur →</a>
+        <a class="btn" href="./">Retour au thème</a>
+      </div>
+    </article>
+  </div>
+</main>
+
+<footer class="foot"><div class="wrap"><span>© <span data-year></span> Automation Academy</span><a href="../">Tous les outils</a></div></footer>
+</body>
+</html>
