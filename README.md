@@ -27,6 +27,8 @@ jumeaux-numeriques/
 2. Ajouter un bloc dans `assets/js/catalogue.js` (titre, résumé, lien, type, thème, mots-clés, vignette).
 3. Pour un nouveau thème, l'ajouter aussi à `AA_THEMES` dans le même fichier.
 
+Après une modification de `site.css`, `site.js` ou `catalogue.js`, changer le numéro `?v=…` dans les pages HTML (sinon les navigateurs gardent l'ancienne version en cache jusqu'à 10 minutes).
+
 La couleur d'accent se change à un seul endroit : `--accent` dans `assets/css/site.css`.
 
 ## Publication avec GitHub Pages
