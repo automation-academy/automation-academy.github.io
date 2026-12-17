@@ -2,7 +2,7 @@
 
 Site statique d'aides et d'outils interactifs pour les apprentis automaticiens. Premier thème : les jumeaux numériques.
 
-Adresse (GitHub Pages) : https://jjfournier.github.io/automation-academy/
+Adresse (GitHub Pages) : https://automation-academy.github.io/
 
 ## Structure
 
