@@ -17,6 +17,8 @@ jumeaux-numeriques/
   comprendre.html                  Aide : modèle, ombre, jumeau ; TIA Portal, PLCSIM Advanced, SIMIT ; méthode
   simulateur-convoyeur.html        Outil : convoyeur avec éjecteur (forçage, cycle, chronogramme, défaut mystère)
   mise-a-echelle.html              Outil : valeur brute 0…27 648 <-> grandeur physique, code SCL
+  cuve-comprendre.html             Aide : niveau d'une cuve (bilan, Torricelli, équilibre, τ), pistes SCL et SIMIT
+  simulateur-cuve.html             Outil : cuve avec vanne d'entrée et de sortie, pas de calcul réglable
 ```
 
 ## Ajouter une page

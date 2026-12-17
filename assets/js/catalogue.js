@@ -2,11 +2,7 @@
    Pour ajouter une page : copier un bloc, changer les champs, et dessiner une petite vignette SVG (320×180).
    type : "aide" (page d'explication) ou "outil" (page interactive). bientot: true = carte grisée, sans lien. */
 window.AA_THEMES = [
-  { id: 'jumeaux', nom: 'Jumeaux numériques', url: 'jumeaux-numeriques/' },
-  { id: 'grafcet', nom: 'GRAFCET', bientot: true },
-  { id: 'logique', nom: 'Logique combinatoire', bientot: true },
-  { id: 'pneu', nom: 'Électropneumatique', bientot: true },
-  { id: 'api', nom: 'Programmation API', bientot: true }
+  { id: 'jumeaux', nom: 'Jumeaux numériques', url: 'jumeaux-numeriques/' }
 ];
 
 (function () {
@@ -48,7 +44,13 @@ window.AA_THEMES = [
       '<text x="184" y="168" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="11" fill="var(--ink2)">16 588</text>' +
       '<text x="46" y="74" font-family="IBM Plex Mono,monospace" font-size="11" fill="var(--ink2)">3,0 bar</text>' +
       '<text x="290" y="168" text-anchor="end" font-family="IBM Plex Mono,monospace" font-size="11" fill="var(--muted)">27 648</text>'),
-    soon: S('<text x="160" y="98" text-anchor="middle" font-family="IBM Plex Sans Condensed,sans-serif" font-size="22" fill="var(--muted)">Bientôt</text>')
+    cuve: S(
+      '<path d="M110 40V150H210V40" fill="none" stroke="var(--ink)" stroke-width="3"/>' +
+      '<rect x="112" y="88" width="96" height="60" fill="var(--accent)" opacity=".75"/>' +
+      '<path d="M40 30H150V48" fill="none" stroke="var(--ink)" stroke-width="3"/><path d="M76 22l12 8-12 8zM100 22l-12 8 12 8z" fill="var(--panel)" stroke="var(--ink)" stroke-width="2"/>' +
+      '<path d="M210 140H290" stroke="var(--ink)" stroke-width="3"/><path d="M236 132l12 8-12 8zM260 132l-12 8 12 8z" fill="var(--panel)" stroke="var(--ink)" stroke-width="2"/>' +
+      '<path d="M228 104q20-40 56-52" fill="none" stroke="var(--accent)" stroke-width="2.5"/>' +
+      '<text x="30" y="60" font-family="IBM Plex Mono,monospace" font-size="12" fill="var(--ink2)">Qe</text><text x="262" y="168" font-family="IBM Plex Mono,monospace" font-size="12" fill="var(--ink2)">Qs</text><text x="160" y="122" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="13" fill="var(--accent-ink)">h</text>'),
   };
 
   window.AA_CATALOGUE = [
@@ -70,8 +72,17 @@ window.AA_THEMES = [
       url: 'jumeaux-numeriques/mise-a-echelle.html', type: 'outil', theme: 'jumeaux',
       motsCles: 'analogique mise à l\'échelle norm_x scale_x 27648 4-20 mA 0-10 V capteur pression niveau simit', thumb: thumbs.analog
     },
-    { titre: 'GRAFCET pas à pas', resume: 'Étapes, transitions, actions : lire et construire un GRAFCET.', theme: 'grafcet', type: 'aide', bientot: true, thumb: thumbs.soon },
-    { titre: 'Tables de vérité et Karnaugh', resume: 'Simplifier une équation logique et vérifier le résultat.', theme: 'logique', type: 'outil', bientot: true, thumb: thumbs.soon },
-    { titre: 'Diagramme des phases', resume: 'Lire et tracer les mouvements d\u2019une séquence de vérins.', theme: 'pneu', type: 'outil', bientot: true, thumb: thumbs.soon }
+    {
+      titre: 'Le niveau d\u2019une cuve : comment et pourquoi',
+      resume: 'Bilan entrée − sortie, intégrateur, écoulement libre (Torricelli), niveau d\u2019équilibre, constante de temps ; et comment le simuler en SCL et dans SIMIT.',
+      url: 'jumeaux-numeriques/cuve-comprendre.html', type: 'aide', theme: 'jumeaux',
+      motsCles: 'cuve réservoir niveau débit vanne bilan intégrateur torricelli racine équilibre constante de temps premier ordre euler int simit scl', thumb: thumbs.cuve
+    },
+    {
+      titre: 'Simulateur de cuve',
+      resume: 'Règle les vannes d\u2019entrée et de sortie, choisis le type de sortie et regarde le niveau monter, se stabiliser ou déborder.',
+      url: 'jumeaux-numeriques/simulateur-cuve.html', type: 'outil', theme: 'jumeaux',
+      motsCles: 'cuve simulateur niveau vanne débit équilibre pompe gravité pas de calcul euler', thumb: thumbs.cuve
+    }
   ];
 })();

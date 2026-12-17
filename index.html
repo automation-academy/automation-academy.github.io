@@ -28,7 +28,7 @@
   <section class="hero">
     <p class="kicker">Comprendre · Programmer · Tester</p>
     <h1>Des outils pour apprendre <span>l'automation</span>, à ton rythme.</h1>
-    <p>Des pages d'aide courtes et des outils interactifs, en complément des cours. Tout fonctionne dans le navigateur, aussi sur le téléphone.</p>
+    <p>Des pages d'aide courtes et des outils interactifs, en complément des cours. Premier thème : les jumeaux numériques. Tout fonctionne dans le navigateur, aussi sur le téléphone.</p>
   </section>
 
   <div class="tools-bar">
@@ -51,7 +51,7 @@
 
   <section class="section-title" id="a-propos"><h2>À propos</h2></section>
   <div class="card">
-    <p style="margin-top:0">Automation Academy rassemble des aides et des outils pour les apprentis automaticiens : comprendre une notion, vérifier un calcul, s'entraîner à diagnostiquer. Le premier thème est celui des <a href="jumeaux-numeriques/">jumeaux numériques</a> ; d'autres suivront.</p>
+    <p style="margin-top:0">Automation Academy rassemble des aides et des outils pour les apprentis automaticiens : comprendre une notion, vérifier un calcul, s'entraîner à diagnostiquer. Le thème actuel est celui des <a href="jumeaux-numeriques/">jumeaux numériques</a>.</p>
     <p class="muted small" style="margin-bottom:0">Les outils ne collectent aucune donnée : rien n'est enregistré, rien n'est envoyé.</p>
   </div>
 </main>
@@ -69,6 +69,7 @@ document.addEventListener('DOMContentLoaded', function () {
   function norm(s) { return (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
+  if (themes.length < 2) themesEl.hidden = true;
   themesEl.innerHTML = '<button class="chip" data-theme="" aria-pressed="true">Tous les thèmes</button>' +
     themes.map(function (t) { return '<button class="chip" data-theme="' + t.id + '" aria-pressed="false">' + esc(t.nom) + (t.bientot ? ' · bientôt' : '') + '</button>'; }).join('');
 
