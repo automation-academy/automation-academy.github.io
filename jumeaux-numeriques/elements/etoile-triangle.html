@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="On démarre le moteur en étoile pour diviser le courant par trois, puis on passe en triangle. Étoile et triangle ensemble : court-circuit.">
+<meta name="theme-color" content="#111518">
+<title>Le démarrage étoile-triangle : pourquoi et comment · Automation Academy</title>
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<script src="../../assets/js/site.js" defer></script>
+</head>
+<body>
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="../../"><span class="brand-mark">AA</span>Automation Academy</a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav">
+      <a href="../../">Tous les outils</a>
+      <a href="../" aria-current="page">Jumeaux numériques</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="crumbs"><a href="../../">Accueil</a> / <a href="../">Jumeaux numériques</a> / <a href="../projets/brasserie.html">Brasserie</a> / Moulin à malt, démarrage étoile-triangle</p>
+  <header class="page-head">
+    <p class="kicker">Élément · -QA1, -QA2, -QA3, -FC1, -BS1</p>
+    <h1>Le démarrage étoile-triangle : pourquoi et comment</h1>
+    <p>On démarre le moteur en étoile pour diviser le courant par trois, puis on passe en triangle. Étoile et triangle ensemble : court-circuit.</p>
+  </header>
+  <div class="doc"><aside class="toc"><details open><summary>Sommaire</summary><strong>Sommaire</strong><ol><li><a href="#principe">Le principe</a></li><li><a href="#projet">Dans la brasserie</a></li><li><a href="#api">Ce que voit l&#x27;API</a></li><li><a href="#fonctions">Fonctions SIMIT</a></li><li><a href="#demarche">Démarche dans SIMIT</a></li><li><a href="#verifier">Vérifier son modèle</a></li><li><a href="#erreurs">Erreurs fréquentes</a></li></ol></details></aside><article class="article">
+<section id="principe"><h2>1. Le principe</h2><p>Un moteur asynchrone qui démarre directement absorbe 6 à 8 fois son courant nominal. Pour un gros moteur, cette pointe fait chuter la tension du réseau. Le démarrage étoile-triangle la réduit.</p>
+<p>En <b>étoile</b>, chaque enroulement reçoit la tension simple U/√3 au lieu de U. Le courant de ligne et le couple sont divisés par <b>3</b> :</p>
+<div class="formula">I<sub>étoile</sub> = I<sub>triangle</sub> / 3<br>C<sub>étoile</sub> = C<sub>triangle</sub> / 3<small>Le moteur démarre doucement, puis passe en triangle quand il a presque atteint sa vitesse.</small></div>
+<p>Trois contacteurs : <b>KL</b> (ligne, toujours fermé en marche), <b>KY</b> (étoile, au démarrage) et <b>KD</b> (triangle, en marche normale). KY et KD ne doivent <b>jamais</b> être fermés ensemble : ce serait un court-circuit entre phases. On laisse donc une courte pause entre l'ouverture de KY et la fermeture de KD.</p>
+<p>Chaque contacteur renvoie son état à l'API par un contact auxiliaire. Si le retour ne suit pas l'ordre, le contacteur est collé ou ne s'est pas fermé. Le relais thermique protège le moteur contre la surcharge.</p></section>
+<section id="projet"><h2>2. Dans la brasserie</h2>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Élément</th><th>Valeur</th></tr></thead><tbody><tr><td>Retours des contacteurs</td><td>0,15 s après l&#x27;ordre</td></tr><tr><td>Rotation -BS1</td><td>0,5 s après la mise sous tension, arrêt 3 s après la coupure</td></tr><tr><td>Phase étoile (programme)</td><td>5 s</td></tr><tr><td>Pause étoile → triangle (programme)</td><td>500 ms</td></tr><tr><td>Surveillance des retours (programme)</td><td>2 s</td></tr><tr><td>Défauts simulés</td><td>moteur (-FC1), retour absent ou collé, court-circuit mémorisé</td></tr></tbody></table></div>
+<p class="small muted">Diagramme SIMIT : 03_Moulin · Mandat 3. Valeurs pédagogiques : l'enseignant peut les changer.</p></section>
+<section id="api"><h2>3. Ce que voit l'API</h2><p>L'API commande <code>-QA1</code> KL (%Q0.3), <code>-QA2</code> KY (%Q0.4), <code>-QA3</code> KD (%Q0.5). Il reçoit les trois retours (%I2.5 à %I2.7), la disponibilité <code>-FC1</code> (%I2.3) et la rotation <code>-BS1</code> (%I2.4).</p></section>
+<section id="fonctions"><h2>4. Fonctions SIMIT et pourquoi</h2>
+<p>Les fonctions qui modélisent cet élément dans SIMIT. Touche un nom pour ouvrir sa fiche d'aide.</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Fonction</th><th>Pourquoi ici</th></tr></thead><tbody><tr><td><a class="fchip tps" href="../fonctions/delay.html">Delay</a></td><td>le retour d&#x27;un contacteur suit l&#x27;ordre après 0,15 s ; le moulin tourne 0,5 s après la mise sous tension et s&#x27;arrête 3 s après la coupure.</td></tr><tr><td><a class="fchip log" href="../fonctions/and.html">AND</a></td><td>étoile ET triangle commandés ensemble = court-circuit ; ligne ET (étoile OU triangle) = moteur sous tension.</td></tr><tr><td><a class="fchip log" href="../fonctions/or.html">OR</a></td><td>sous tension en étoile OU en triangle ; retour forcé par un défaut « contacteur collé ».</td></tr><tr><td><a class="fchip tps" href="../fonctions/rs-ff.html">RS_FF</a></td><td>garder le court-circuit en mémoire jusqu&#x27;au réarmement, même si l&#x27;ordre disparaît.</td></tr><tr><td><a class="fchip log" href="../fonctions/not.html">NOT</a></td><td>le défaut moteur devient le signal « disponible » (1 = pas de défaut).</td></tr></tbody></table></div></section>
+<section id="demarche"><h2>5. Démarche dans SIMIT</h2>
+<p>Pas de schéma tout fait : construis le modèle toi-même, étape par étape.</p>
+<ol class="steps"><li>Dessine les trois contacteurs et leurs retours : qu&#x27;est-ce qui retarde un retour ?</li><li>Écris la condition « moteur sous tension » avec KL, KY et KD.</li><li>Fais tourner le moulin avec un retard au démarrage et à l&#x27;arrêt.</li><li>Détecte le court-circuit et garde-le en mémoire.</li><li>Ajoute les défauts du pupitre de test un par un.</li></ol>
+<h3>Indices</h3>
+<details class="note"><summary><b>Indice 1</b> : Le court-circuit disparaît tout seul</summary><p>Un événement grave doit rester visible après sa cause. Quel composant mémorise un signal ?</p></details><details class="note"><summary><b>Indice 2</b> : Le retour suit l&#x27;ordre instantanément</summary><p>Un contacteur réel met du temps à se fermer. Quel composant retarde la montée ET la descente d&#x27;un signal ?</p></details></section>
+<section id="verifier"><h2>6. Vérifier son modèle</h2>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Essai</th><th>Résultat attendu</th></tr></thead><tbody><tr><td>Ordre KL + KY</td><td>retours KL et KY à 1 après 0,15 s ; -BS1 à 1 après 0,5 s.</td></tr><tr><td>Passage en triangle avec 500 ms de pause</td><td>-BS1 reste à 1, aucun court-circuit.</td></tr><tr><td>KY et KD commandés ensemble</td><td>court-circuit mémorisé jusqu&#x27;au réarmement.</td></tr><tr><td>Coupure de KL</td><td>-BS1 retombe 3 s plus tard.</td></tr></tbody></table></div></section>
+<section id="erreurs"><h2>7. Erreurs fréquentes</h2>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Ce que tu observes</th><th>Cause probable</th></tr></thead><tbody><tr><td>Le moulin ne tourne pas en triangle.</td><td>La condition de mise sous tension ne prend que l&#x27;étoile.</td></tr><tr><td>Un court-circuit apparaît à chaque passage en triangle.</td><td>Normal si le programme n&#x27;attend pas l&#x27;ouverture de KY : c&#x27;est le défaut que le modèle doit révéler.</td></tr></tbody></table></div></section><section><h2>Pour continuer</h2><div class="next"><a class="btn" href="../projets/brasserie.html">← Retour à la brasserie</a><a class="btn" href="transfert-masse.html">Élément suivant : Big bag et trémie de concassé →</a></div></section>
+  </article></div>
+</main>
+
+<footer class="foot"><div class="wrap"><span>© <span data-year></span> Automation Academy</span><a href="../../">Tous les outils</a></div></footer>
+</body>
+</html>

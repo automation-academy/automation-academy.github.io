@@ -198,3 +198,25 @@ details.note summary b:first-child{display:inline;font:inherit;text-transform:no
 details.note p{margin:8px 0 0}
 .article>*{min-width:0}
 .article figure svg{display:block;width:100%;height:auto}
+
+/* Projets, éléments et fonctions SIMIT */
+.fchip{display:inline-block;font:500 13px/1.2 var(--mono);padding:4px 8px;border-radius:6px;border:1px solid currentColor;text-decoration:none;white-space:nowrap;margin:2px 4px 2px 0;--c:var(--accent);color:var(--c);background:var(--panel)}
+a.fchip:hover{background:var(--c);color:var(--panel)}
+.fchip.calc{--c:#1f5fd1}.fchip.cmp{--c:#7a3fc4}.fchip.log{--c:#1d7a48}.fchip.tps{--c:#b24a00}.fchip.ui{--c:#0e7490}.fchip.lien{--c:#5f6a72}
+@media (prefers-color-scheme:dark){.fchip.calc{--c:#6fa6f5}.fchip.cmp{--c:#b48cf0}.fchip.log{--c:#4cc38a}.fchip.tps{--c:#f0904a}.fchip.ui{--c:#4cc0d6}.fchip.lien{--c:#93a0a8}}
+.ecards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.ecard{position:relative;display:grid;gap:6px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px 12px 52px;color:var(--ink);text-decoration:none}
+.ecard:hover{border-color:var(--accent)}
+.ecard .n{position:absolute;left:14px;top:14px;width:28px;height:28px;border-radius:6px;background:var(--accent);color:var(--accent-ink);font:600 15px/28px var(--cond);text-align:center}
+.ecard b{font:600 19px/1.2 var(--cond)}
+.ecard .rep{font:500 12px var(--mono);color:var(--muted)}
+.ecard .sci{font-size:14px;color:var(--ink2);border-left:3px solid var(--warn);padding-left:8px}
+.ecard .fl{display:flex;flex-wrap:wrap}
+.ecard .fl .fchip{font-size:11.5px;padding:2px 6px}
+.flist{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.flist li{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
+.flist span{color:var(--ink2);font-size:15px}
+.sym{margin:0 0 10px;display:inline-block;background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px}
+.sym img{display:block;max-height:120px;width:auto}
+.ui{font-family:var(--mono);font-size:.9em;background:var(--soft);padding:0 4px;border-radius:4px}
+.note.ok{border-color:var(--ok);background:var(--ok-soft)}

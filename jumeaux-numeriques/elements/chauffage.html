@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="La température monte avec l&#x27;énergie apportée et baisse avec les pertes et l&#x27;eau froide. Un thermostat compare la température à un seuil.">
+<meta name="theme-color" content="#111518">
+<title>Chauffer de l&#x27;eau : apport et pertes de chaleur · Automation Academy</title>
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<script src="../../assets/js/site.js" defer></script>
+</head>
+<body>
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="../../"><span class="brand-mark">AA</span>Automation Academy</a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav">
+      <a href="../../">Tous les outils</a>
+      <a href="../" aria-current="page">Jumeaux numériques</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="crumbs"><a href="../../">Accueil</a> / <a href="../">Jumeaux numériques</a> / <a href="../projets/brasserie.html">Brasserie</a> / Chauffage et thermostats</p>
+  <header class="page-head">
+    <p class="kicker">Élément · -QA4, -BT1, -BT2</p>
+    <h1>Chauffer de l&#x27;eau : apport et pertes de chaleur</h1>
+    <p>La température monte avec l&#x27;énergie apportée et baisse avec les pertes et l&#x27;eau froide. Un thermostat compare la température à un seuil.</p>
+  </header>
+  <div class="doc"><aside class="toc"><details open><summary>Sommaire</summary><strong>Sommaire</strong><ol><li><a href="#principe">Le principe</a></li><li><a href="#projet">Dans la brasserie</a></li><li><a href="#api">Ce que voit l&#x27;API</a></li><li><a href="#fonctions">Fonctions SIMIT</a></li><li><a href="#demarche">Démarche dans SIMIT</a></li><li><a href="#verifier">Vérifier son modèle</a></li><li><a href="#erreurs">Erreurs fréquentes</a></li></ol></details></aside><article class="article">
+<section id="principe"><h2>1. Le principe</h2><p>Pour chauffer une masse d'eau m de ΔT degrés, il faut une énergie <b>Q = m · c · ΔT</b>, avec c = 4,18 kJ/(kg·K) pour l'eau. Une résistance de puissance P apporte cette énergie à vitesse constante :</p>
+<div class="formula">dT/dt = (P − P<sub>pertes</sub>) / (m · c)<small>T : température (°C) · P : puissance (kW) · m : masse d'eau (kg) · c : chaleur massique (kJ/(kg·K))</small></div>
+<p>La température est donc, elle aussi, un <b>bilan</b> intégré dans le temps : apport moins pertes. Plus il y a d'eau, plus elle monte lentement. Quand on ajoute de l'eau froide, le mélange refroidit.</p>
+<p>Ordre de grandeur réel : 1 000 L chauffés par 30 kW montent d'environ 0,007 °C/s, soit 0,4 °C par minute. Le modèle de la brasserie va 40 fois plus vite pour que les essais durent quelques minutes.</p>
+<p>Une résistance qui chauffe sans eau grille en quelques secondes : c'est la <b>chauffe à sec</b>. Un thermostat TOR compare la température à un seuil, comme un détecteur de niveau.</p></section>
+<section id="projet"><h2>2. Dans la brasserie</h2>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Élément</th><th>Valeur</th></tr></thead><tbody><tr><td>Chauffage -QA4</td><td>+0,3 °C/s, seulement au-dessus de 100 L</td></tr><tr><td>Eau froide qui entre</td><td>−0,2 °C/s</td></tr><tr><td>Pertes</td><td>−0,01 °C/s</td></tr><tr><td>-BT1 thermostat bas</td><td>1 à partir de 72 °C</td></tr><tr><td>-BT2 thermostat haut</td><td>1 à partir de 78 °C</td></tr><tr><td>Événements</td><td>chauffe à sec, surchauffe</td></tr></tbody></table></div>
+<p class="small muted">Diagramme SIMIT : 02_CuveEau · Mandat 2. Valeurs pédagogiques : l'enseignant peut les changer.</p></section>
+<section id="api"><h2>3. Ce que voit l'API</h2><p>L'API commande le contacteur <code>-QA4</code> (%Q0.1) et reçoit deux thermostats : <code>-BT1</code> (%I2.0) et <code>-BT2</code> (%I2.1). Il maintient l'eau entre 72 et 78 °C, et ne doit jamais chauffer sans eau (<code>-BL1</code>).</p></section>
+<section id="fonctions"><h2>4. Fonctions SIMIT et pourquoi</h2>
+<p>Les fonctions qui modélisent cet élément dans SIMIT. Touche un nom pour ouvrir sa fiche d'aide.</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Fonction</th><th>Pourquoi ici</th></tr></thead><tbody><tr><td><a class="fchip cmp" href="../fonctions/selection.html">Selection</a></td><td>transforme l&#x27;ordre de chauffe en vitesse de montée : 0 ou 0,3 °C/s ; de même pour l&#x27;eau froide.</td></tr><tr><td><a class="fchip log" href="../fonctions/and.html">AND</a></td><td>la chauffe n&#x27;agit que si le contacteur est commandé ET qu&#x27;il y a assez d&#x27;eau.</td></tr><tr><td><a class="fchip calc" href="../fonctions/sub.html">SUB</a></td><td>apport de chaleur moins pertes et refroidissement.</td></tr><tr><td><a class="fchip calc" href="../fonctions/int.html">INT</a></td><td>cumule ce bilan : sa sortie est la température.</td></tr><tr><td><a class="fchip cmp" href="../fonctions/compare.html">Compare</a></td><td>thermostats -BT1 et -BT2.</td></tr><tr><td><a class="fchip ui" href="../fonctions/digital-display.html">Digital display</a></td><td>lire la température exacte pendant l&#x27;essai.</td></tr></tbody></table></div></section>
+<section id="demarche"><h2>5. Démarche dans SIMIT</h2>
+<p>Pas de schéma tout fait : construis le modèle toi-même, étape par étape.</p>
+<ol class="steps"><li>Écris le bilan : ce qui fait monter, ce qui fait descendre la température.</li><li>Commence par la chauffe seule : la température doit monter en ligne droite.</li><li>Ajoute les pertes, puis le refroidissement par l&#x27;eau froide.</li><li>Ajoute la condition « assez d&#x27;eau » : sans eau, la chauffe ne doit rien faire.</li><li>Ajoute les deux thermostats et vérifie les temps calculés.</li></ol>
+<h3>Indices</h3>
+<details class="note"><summary><b>Indice 1</b> : La température ne s&#x27;arrête jamais de monter</summary><p>C&#x27;est normal tant que l&#x27;API chauffe : c&#x27;est le thermostat et le programme qui arrêtent la chauffe, pas le modèle.</p></details><details class="note"><summary><b>Indice 2</b> : Comment exprimer « au-dessus de 100 L » ?</summary><p>Le volume existe déjà dans le modèle de la cuve. Quel composant transforme « volume &gt; 100 » en signal binaire ?</p></details></section>
+<section id="verifier"><h2>6. Vérifier son modèle</h2>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Essai</th><th>Résultat attendu</th></tr></thead><tbody><tr><td>Cuve à 500 L, eau à 20 °C, chauffe seule</td><td>-BT1 à 1 après environ 180 s (montée nette 0,29 °C/s).</td></tr><tr><td>Même essai jusqu&#x27;à -BT2</td><td>6 °C de plus : environ 21 s après -BT1.</td></tr><tr><td>Chauffe commandée, cuve sous 100 L</td><td>la température ne monte pas.</td></tr></tbody></table></div></section>
+<section id="erreurs"><h2>7. Erreurs fréquentes</h2>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Ce que tu observes</th><th>Cause probable</th></tr></thead><tbody><tr><td>La température monte même cuve vide.</td><td>Condition de niveau oubliée devant la chauffe.</td></tr><tr><td>Les thermostats basculent sans arrêt.</td><td>Normal sans hystérésis dans le programme : l&#x27;API doit utiliser les deux seuils.</td></tr><tr><td>La température descend sous la température de l&#x27;eau froide.</td><td>Limite basse de l&#x27;INT à régler.</td></tr></tbody></table></div></section><section><h2>Pour continuer</h2><div class="next"><a class="btn" href="../projets/brasserie.html">← Retour à la brasserie</a><a class="btn" href="vanne-tor.html">Élément suivant : Vannes TOR d&#x27;eau et de soutirage →</a></div></section>
+  </article></div>
+</main>
+
+<footer class="foot"><div class="wrap"><span>© <span data-year></span> Automation Academy</span><a href="../../">Tous les outils</a></div></footer>
+</body>
+</html>

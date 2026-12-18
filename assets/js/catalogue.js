@@ -51,6 +51,12 @@ window.AA_THEMES = [
       '<path d="M210 140H290" stroke="var(--ink)" stroke-width="3"/><path d="M236 132l12 8-12 8zM260 132l-12 8 12 8z" fill="var(--panel)" stroke="var(--ink)" stroke-width="2"/>' +
       '<path d="M228 104q20-40 56-52" fill="none" stroke="var(--accent)" stroke-width="2.5"/>' +
       '<text x="30" y="60" font-family="IBM Plex Mono,monospace" font-size="12" fill="var(--ink2)">Qe</text><text x="262" y="168" font-family="IBM Plex Mono,monospace" font-size="12" fill="var(--ink2)">Qs</text><text x="160" y="122" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="13" fill="var(--accent-ink)">h</text>'),
+    brasserie: S(
+      '<path d="M40 50V140H110V50" fill="none" stroke="var(--ink)" stroke-width="3"/><rect x="42" y="80" width="66" height="58" fill="var(--accent)" opacity=".75"/>' +
+      '<circle cx="165" cy="95" r="24" fill="var(--panel)" stroke="var(--ink)" stroke-width="3"/><text x="165" y="100" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="13" fill="var(--ink)">Y/Δ</text>' +
+      '<rect x="220" y="96" width="30" height="44" rx="5" fill="var(--panel)" stroke="var(--ink)" stroke-width="3"/><rect x="262" y="96" width="30" height="44" rx="5" fill="var(--accent)" stroke="var(--ink)" stroke-width="3"/>' +
+      '<path d="M210 148H300" stroke="var(--ink)" stroke-width="3"/>' +
+      '<text x="75" y="40" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="11" fill="var(--ink2)">-BL1…3</text><text x="256" y="84" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="11" fill="var(--ink2)">20 L</text>'),
   };
 
   window.AA_CATALOGUE = [
@@ -83,6 +89,18 @@ window.AA_THEMES = [
       resume: 'Règle les vannes d\u2019entrée et de sortie, choisis le type de sortie et regarde le niveau monter, se stabiliser ou déborder.',
       url: 'jumeaux-numeriques/simulateur-cuve.html', type: 'outil', theme: 'jumeaux',
       motsCles: 'cuve simulateur niveau vanne débit équilibre pompe gravité pas de calcul euler', thumb: thumbs.cuve
+    },
+    {
+      titre: 'Projet : la brasserie',
+      resume: 'Les éléments de la brasserie un par un : la physique de chaque équipement et les fonctions SIMIT pour le modéliser.',
+      url: 'jumeaux-numeriques/projets/brasserie.html', type: 'aide', theme: 'jumeaux',
+      motsCles: 'brasserie mandat cuve eau chaude thermostat étoile triangle moulin malt trémie débitmètre impulsions fût chambre froide 7 segments bcd simit', thumb: thumbs.brasserie
+    },
+    {
+      titre: 'Fonctions SIMIT',
+      resume: 'Une fiche par fonction : rôle, entrées et sorties, paramètres, un essai simple et où elle sert dans les projets.',
+      url: 'jumeaux-numeriques/fonctions/index.html', type: 'aide', theme: 'jumeaux',
+      motsCles: 'simit fonction composant int selection compare delay pulse counter rs_ff and or not pushbutton switch binary display connector glossaire', thumb: thumbs.comprendre
     }
   ];
 })();

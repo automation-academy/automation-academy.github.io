@@ -1,0 +1,10 @@
+// Configuration Cloudflare Workers : site statique servi depuis la racine du dépôt.
+// Le bloc "previews" permet les aperçus des pull requests (commande « wrangler preview »).
+{
+  "name": "automation-academy",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "."
+  },
+  "previews": {}
+}

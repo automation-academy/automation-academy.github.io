@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Le débitmètre envoie une impulsion par quantité fixe de liquide. L&#x27;API compte les impulsions pour connaître le volume.">
+<meta name="theme-color" content="#111518">
+<title>Mesurer un volume par impulsions · Automation Academy</title>
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<script src="../../assets/js/site.js" defer></script>
+</head>
+<body>
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="../../"><span class="brand-mark">AA</span>Automation Academy</a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav">
+      <a href="../../">Tous les outils</a>
+      <a href="../" aria-current="page">Jumeaux numériques</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="crumbs"><a href="../../">Accueil</a> / <a href="../">Jumeaux numériques</a> / <a href="../projets/brasserie.html">Brasserie</a> / Cuve de garde, soutirage et débitmètre</p>
+  <header class="page-head">
+    <p class="kicker">Élément · -QM3, -BL6, -BF1</p>
+    <h1>Mesurer un volume par impulsions</h1>
+    <p>Le débitmètre envoie une impulsion par quantité fixe de liquide. L&#x27;API compte les impulsions pour connaître le volume.</p>
+  </header>
+  <div class="doc"><aside class="toc"><details open><summary>Sommaire</summary><strong>Sommaire</strong><ol><li><a href="#principe">Le principe</a></li><li><a href="#projet">Dans la brasserie</a></li><li><a href="#api">Ce que voit l&#x27;API</a></li><li><a href="#fonctions">Fonctions SIMIT</a></li><li><a href="#demarche">Démarche dans SIMIT</a></li><li><a href="#verifier">Vérifier son modèle</a></li><li><a href="#erreurs">Erreurs fréquentes</a></li></ol></details></aside><article class="article">
+<section id="principe"><h2>1. Le principe</h2><p>Un débitmètre à impulsions (à turbine, à engrenages…) donne une <b>impulsion par quantité fixe</b> de liquide, par exemple une impulsion par 0,5 L. Il ne donne pas le volume : c'est l'API qui compte.</p>
+<div class="formula">V = n · V<sub>imp</sub><br>f = Q / V<sub>imp</sub><small>n : nombre d'impulsions · V<sub>imp</sub> : volume par impulsion (L) · f : fréquence des impulsions (Hz) · Q : débit (L/s)</small></div>
+<p>À 2 L/s avec 0,5 L par impulsion, il arrive 4 impulsions par seconde. Chaque impulsion doit durer plus longtemps que le cycle de l'API, sinon il en manque. Et l'API doit compter les <b>fronts</b>, pas les états.</p>
+<p>Le liquide qui sort de la cuve de garde va dans le fût s'il y en a un, sinon il est perdu.</p></section>
+<section id="projet"><h2>2. Dans la brasserie</h2>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Élément</th><th>Valeur</th></tr></thead><tbody><tr><td>Débit de soutirage</td><td>2 L/s</td></tr><tr><td>Débitmètre -BF1</td><td>1 impulsion de 0,1 s par 0,5 L</td></tr><tr><td>Fût</td><td>20 L = 40 impulsions = 10 s</td></tr><tr><td>Cuve de garde -BL6</td><td>non vide tant qu&#x27;il reste de la bière</td></tr><tr><td>Défaut simulé</td><td>débitmètre absent : aucune impulsion</td></tr><tr><td>Événements</td><td>fût qui déborde, bière perdue</td></tr></tbody></table></div>
+<p class="small muted">Diagramme SIMIT : 04_Soutirage · Mandat 4. Valeurs pédagogiques : l'enseignant peut les changer.</p></section>
+<section id="api"><h2>3. Ce que voit l'API</h2><p>L'API commande la vanne <code>-QM3</code> (%Q0.6) et reçoit <code>-BL6</code> (%I3.2) et les impulsions <code>-BF1</code> (%I3.4). Il compte 40 impulsions pour un fût.</p></section>
+<section id="fonctions"><h2>4. Fonctions SIMIT et pourquoi</h2>
+<p>Les fonctions qui modélisent cet élément dans SIMIT. Touche un nom pour ouvrir sa fiche d'aide.</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Fonction</th><th>Pourquoi ici</th></tr></thead><tbody><tr><td><a class="fchip calc" href="../fonctions/int.html">INT</a></td><td>cumule le volume écoulé depuis la dernière impulsion, et le volume de la cuve de garde.</td></tr><tr><td><a class="fchip cmp" href="../fonctions/compare.html">Compare</a></td><td>le palier de 0,5 L est atteint.</td></tr><tr><td><a class="fchip tps" href="../fonctions/pulse.html">Pulse</a></td><td>donne une impulsion de 0,1 s vers l&#x27;API à chaque palier.</td></tr><tr><td><a class="fchip calc" href="../fonctions/counter.html">Counter</a></td><td>total soutiré, en nombre d&#x27;impulsions ou en litres.</td></tr><tr><td><a class="fchip log" href="../fonctions/and.html">AND</a></td><td>la bière coule seulement si la vanne est ouverte ET la cuve de garde non vide.</td></tr></tbody></table></div></section>
+<section id="demarche"><h2>5. Démarche dans SIMIT</h2>
+<p>Pas de schéma tout fait : construis le modèle toi-même, étape par étape.</p>
+<ol class="steps"><li>Calcule le débit qui sort de la cuve de garde.</li><li>Cumule ce débit : à chaque palier de 0,5 L, il faut une impulsion.</li><li>Après l&#x27;impulsion, le cumul repart de 0 : quelle entrée de l&#x27;intégrateur le permet ?</li><li>Le volume du fût augmente seulement s&#x27;il y a un fût au poste.</li><li>Ajoute le défaut « débitmètre absent ».</li></ol>
+<h3>Indices</h3>
+<details class="note"><summary><b>Indice 1</b> : L&#x27;API compte trop d&#x27;impulsions</summary><p>Compte-t-il les fronts montants ou les cycles où le signal vaut 1 ?</p></details><details class="note"><summary><b>Indice 2</b> : Une seule impulsion, puis plus rien</summary><p>Le cumul doit revenir à 0 après chaque palier.</p></details></section>
+<section id="verifier"><h2>6. Vérifier son modèle</h2>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Essai</th><th>Résultat attendu</th></tr></thead><tbody><tr><td>Fût en place, vanne ouverte 10 s</td><td>40 impulsions, fût plein (20 L).</td></tr><tr><td>Vanne ouverte sans fût</td><td>les impulsions arrivent, la bière est perdue.</td></tr><tr><td>Défaut débitmètre absent</td><td>le fût se remplit, aucune impulsion : le programme doit le détecter.</td></tr></tbody></table></div></section>
+<section id="erreurs"><h2>7. Erreurs fréquentes</h2>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Ce que tu observes</th><th>Cause probable</th></tr></thead><tbody><tr><td>Impulsions trop courtes, l&#x27;API en perd.</td><td>Durée d&#x27;impulsion inférieure au cycle de l&#x27;API.</td></tr><tr><td>Le compteur dérive au fil des fûts.</td><td>Le cumul n&#x27;est pas remis à zéro exactement au palier.</td></tr></tbody></table></div></section><section><h2>Pour continuer</h2><div class="next"><a class="btn" href="../projets/brasserie.html">← Retour à la brasserie</a><a class="btn" href="objets-stock.html">Élément suivant : Fûts, vérin d&#x27;évacuation et chambre froide →</a></div></section>
+  </article></div>
+</main>
+
+<footer class="foot"><div class="wrap"><span>© <span data-year></span> Automation Academy</span><a href="../../">Tous les outils</a></div></footer>
+</body>
+</html>
