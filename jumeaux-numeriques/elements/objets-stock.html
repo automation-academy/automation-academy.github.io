@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Pour l&#x27;API, un fût n&#x27;existe que par les détecteurs qu&#x27;il franchit. Un trajet prend du temps ; un stock se compte.">
+<meta name="theme-color" content="#111518">
+<title>Des objets qui passent : détecteurs, trajet et stock · Automation Academy</title>
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<script src="../../assets/js/site.js" defer></script>
+</head>
+<body>
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="../../"><span class="brand-mark">AA</span>Automation Academy</a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav">
+      <a href="../../">Tous les outils</a>
+      <a href="../" aria-current="page">Jumeaux numériques</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="crumbs"><a href="../../">Accueil</a> / <a href="../">Jumeaux numériques</a> / <a href="../projets/brasserie.html">Brasserie</a> / Fûts, vérin d&#x27;évacuation et chambre froide</p>
+  <header class="page-head">
+    <p class="kicker">Élément · -QM4, -BG1, -BG2, -BG3</p>
+    <h1>Des objets qui passent : détecteurs, trajet et stock</h1>
+    <p>Pour l&#x27;API, un fût n&#x27;existe que par les détecteurs qu&#x27;il franchit. Un trajet prend du temps ; un stock se compte.</p>
+  </header>
+  <div class="doc"><aside class="toc"><details open><summary>Sommaire</summary><strong>Sommaire</strong><ol><li><a href="#principe">Le principe</a></li><li><a href="#projet">Dans la brasserie</a></li><li><a href="#api">Ce que voit l&#x27;API</a></li><li><a href="#fonctions">Fonctions SIMIT</a></li><li><a href="#demarche">Démarche dans SIMIT</a></li><li><a href="#verifier">Vérifier son modèle</a></li><li><a href="#erreurs">Erreurs fréquentes</a></li></ol></details></aside><article class="article">
+<section id="principe"><h2>1. Le principe</h2><p>Des pièces, des véhicules ou des fûts se déplacent. L'API ne les voit pas : il ne connaît que les <b>détecteurs</b> qu'ils actionnent au passage, et il en déduit leur nombre.</p>
+<p>Un objet qui passe devant un détecteur donne une <b>impulsion</b>, dont la durée dépend de la vitesse et de la longueur de l'objet :</p>
+<div class="formula">t<sub>impulsion</sub> =<br>(longueur + zone du détecteur) / vitesse<small>Un fût de 0,4 m à 0,4 m/s masque le détecteur environ 1 s.</small></div>
+<p>Le trajet entre deux postes prend un temps <b>t = distance / vitesse</b>. Le nombre d'objets dans une zone est un <b>stock</b> : +1 à chaque entrée, −1 à chaque sortie, jamais plus que la capacité.</p></section>
+<section id="projet"><h2>2. Dans la brasserie</h2>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Élément</th><th>Valeur</th></tr></thead><tbody><tr><td>Vérin d&#x27;évacuation -QM4</td><td>sort 2 s au front de l&#x27;ordre</td></tr><tr><td>Poste de soutirage -BG1</td><td>vide pendant 5 s après l&#x27;évacuation</td></tr><tr><td>Trajet jusqu&#x27;à la chambre froide</td><td>4 s</td></tr><tr><td>Détecteurs -BG2 entrée, -BG3 sortie</td><td>impulsion de 1 s par fût</td></tr><tr><td>Chambre froide</td><td>24 fûts</td></tr><tr><td>Défauts simulés</td><td>détecteur bloqué, impulsion d&#x27;entrée de 3 s</td></tr></tbody></table></div>
+<p class="small muted">Diagramme SIMIT : 05_Futs_ChambreFroide · Mandat 4. Valeurs pédagogiques : l'enseignant peut les changer.</p></section>
+<section id="api"><h2>3. Ce que voit l'API</h2><p>L'API commande <code>-QM4</code> (%Q0.7, impulsion d'au moins 0,5 s). Il reçoit <code>-BG1</code> fût en place (%I3.3), <code>-BG2</code> entrée (%I3.5) et <code>-BG3</code> sortie (%I3.6). Il compte lui-même le stock.</p></section>
+<section id="fonctions"><h2>4. Fonctions SIMIT et pourquoi</h2>
+<p>Les fonctions qui modélisent cet élément dans SIMIT. Touche un nom pour ouvrir sa fiche d'aide.</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Fonction</th><th>Pourquoi ici</th></tr></thead><tbody><tr><td><a class="fchip tps" href="../fonctions/pulse.html">Pulse</a></td><td>sortie du vérin pendant 2 s ; passage du fût devant -BG2 ou -BG3 pendant 1 s.</td></tr><tr><td><a class="fchip tps" href="../fonctions/delay.html">Delay</a></td><td>temps de trajet jusqu&#x27;à la chambre froide.</td></tr><tr><td><a class="fchip calc" href="../fonctions/counter.html">Counter</a></td><td>stock de la chambre froide : + à l&#x27;entrée, − à la livraison, limité à 24.</td></tr><tr><td><a class="fchip cmp" href="../fonctions/compare-i.html">Compare_I</a></td><td>stock non vide (livraison possible), chambre pleine.</td></tr><tr><td><a class="fchip log" href="../fonctions/not.html">NOT</a></td><td>le poste est vide pendant l&#x27;évacuation.</td></tr></tbody></table></div></section>
+<section id="demarche"><h2>5. Démarche dans SIMIT</h2>
+<p>Pas de schéma tout fait : construis le modèle toi-même, étape par étape.</p>
+<ol class="steps"><li>Découpe le trajet d&#x27;un fût : au poste, évacué, sur le convoyeur, dans la chambre.</li><li>Pour chaque étape, choisis : impulsion de durée fixe ou retard ?</li><li>Compte les fûts dans la chambre froide.</li><li>Ajoute la livraison (pupitre de test) et les défauts des détecteurs.</li></ol>
+<h3>Indices</h3>
+<details class="note"><summary><b>Indice 1</b> : Le stock augmente de plusieurs fûts d&#x27;un coup</summary><p>Le compteur réagit aux fronts ; vérifie que l&#x27;impulsion d&#x27;entrée n&#x27;est pas répétée.</p></details><details class="note"><summary><b>Indice 2</b> : Pourquoi le défaut « impulsion de 3 s » ?</summary><p>Pour vérifier que le programme compte les fronts et pas la durée du signal.</p></details></section>
+<section id="verifier"><h2>6. Vérifier son modèle</h2>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Essai</th><th>Résultat attendu</th></tr></thead><tbody><tr><td>Ordre -QM4 avec un fût plein au poste</td><td>-BG1 à 0 pendant 5 s ; à l&#x27;arrivée en chambre froide (trajet de 4 s), impulsion -BG2 de 1 s ; stock + 1.</td></tr><tr><td>Livraison avec stock à 0</td><td>aucune impulsion -BG3.</td></tr><tr><td>Stock à 24, nouveau fût évacué</td><td>événement chambre surchargée.</td></tr></tbody></table></div></section>
+<section id="erreurs"><h2>7. Erreurs fréquentes</h2>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Ce que tu observes</th><th>Cause probable</th></tr></thead><tbody><tr><td>Le fût apparaît dans la chambre sans délai.</td><td>Le trajet n&#x27;a pas de retard.</td></tr><tr><td>Le stock devient négatif.</td><td>Limite basse du compteur.</td></tr></tbody></table></div></section><section><h2>Pour continuer</h2><div class="next"><a class="btn" href="../projets/brasserie.html">← Retour à la brasserie</a><a class="btn" href="pupitre-7-segments.html">Élément suivant : Pupitre, BCD et afficheur 7 segments →</a><a class="btn" href="../simulateur-convoyeur.html">Simulateur : convoyeur avec éjecteur</a></div></section>
+  </article></div>
+</main>
+
+<footer class="foot"><div class="wrap"><span>© <span data-year></span> Automation Academy</span><a href="../../">Tous les outils</a></div></footer>
+</body>
+</html>

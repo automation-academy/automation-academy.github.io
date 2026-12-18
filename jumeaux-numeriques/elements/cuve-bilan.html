@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Ce qui entre moins ce qui sort : le volume ne fait que cumuler cette différence. Les détecteurs de niveau comparent ce volume à un seuil.">
+<meta name="theme-color" content="#111518">
+<title>Remplir une cuve : le bilan des débits · Automation Academy</title>
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<script src="../../assets/js/site.js" defer></script>
+</head>
+<body>
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="../../"><span class="brand-mark">AA</span>Automation Academy</a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav">
+      <a href="../../">Tous les outils</a>
+      <a href="../" aria-current="page">Jumeaux numériques</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="crumbs"><a href="../../">Accueil</a> / <a href="../">Jumeaux numériques</a> / <a href="../projets/brasserie.html">Brasserie</a> / Cuve d&#x27;eau chaude 1 000 L</p>
+  <header class="page-head">
+    <p class="kicker">Élément · -QM1, -BL1, -BL2, -BL3</p>
+    <h1>Remplir une cuve : le bilan des débits</h1>
+    <p>Ce qui entre moins ce qui sort : le volume ne fait que cumuler cette différence. Les détecteurs de niveau comparent ce volume à un seuil.</p>
+  </header>
+  <div class="doc"><aside class="toc"><details open><summary>Sommaire</summary><strong>Sommaire</strong><ol><li><a href="#principe">Le principe</a></li><li><a href="#projet">Dans la brasserie</a></li><li><a href="#api">Ce que voit l&#x27;API</a></li><li><a href="#fonctions">Fonctions SIMIT</a></li><li><a href="#demarche">Démarche dans SIMIT</a></li><li><a href="#verifier">Vérifier son modèle</a></li><li><a href="#erreurs">Erreurs fréquentes</a></li></ol></details></aside><article class="article">
+<section id="principe"><h2>1. Le principe</h2><p>Le contenu d'une cuve change selon la différence entre ce qui entre et ce qui sort : c'est un <b>bilan</b>. Tant que le débit d'entrée dépasse le débit de sortie, le volume monte ; dans le cas contraire, il descend.</p>
+<div class="formula">dV/dt = Q<sub>entrée</sub> − Q<sub>sortie</sub><small>V : volume (L) · Q : débits (L/s). Le volume est l'intégrale du débit net.</small></div>
+<p>Avec des débits constants, le volume évolue en ligne droite : <b>V(t) = V<sub>0</sub> + (Q<sub>e</sub> − Q<sub>s</sub>) · t</b>. La cuve ne peut pas descendre sous « vide » ni dépasser « plein » : ce sont deux <b>butées</b>. Au-delà de plein, l'eau déborde.</p>
+<p>Un détecteur de niveau TOR ne mesure rien : il dit seulement si le liquide est au-dessus ou au-dessous de lui. C'est une <b>comparaison</b> entre le volume et un seuil.</p></section>
+<section id="projet"><h2>2. Dans la brasserie</h2>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Élément</th><th>Valeur</th></tr></thead><tbody><tr><td>Capacité</td><td>1 000 L</td></tr><tr><td>Vanne d&#x27;eau froide -QM1</td><td>5 L/s quand elle est ouverte</td></tr><tr><td>Prélèvement (pupitre de test)</td><td>4 L/s</td></tr><tr><td>-BL1 niveau bas</td><td>1 à partir de 200 L</td></tr><tr><td>-BL2 niveau haut</td><td>1 à partir de 800 L</td></tr><tr><td>-BL3 niveau très haut</td><td>1 à partir de 950 L</td></tr><tr><td>Événement</td><td>débordement au-delà de 1 000 L</td></tr></tbody></table></div>
+<p class="small muted">Diagramme SIMIT : 02_CuveEau · Mandat 2. Valeurs pédagogiques : l'enseignant peut les changer.</p></section>
+<section id="api"><h2>3. Ce que voit l'API</h2><p>L'API commande la vanne <code>-QM1</code> (%Q0.0) et reçoit trois détecteurs : <code>-BL1</code> (%I1.5), <code>-BL2</code> (%I1.6), <code>-BL3</code> (%I1.7). Il ne connaît jamais le volume exact : il sait seulement entre quels seuils se trouve l'eau.</p></section>
+<section id="fonctions"><h2>4. Fonctions SIMIT et pourquoi</h2>
+<p>Les fonctions qui modélisent cet élément dans SIMIT. Touche un nom pour ouvrir sa fiche d'aide.</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Fonction</th><th>Pourquoi ici</th></tr></thead><tbody><tr><td><a class="fchip cmp" href="../fonctions/selection.html">Selection</a></td><td>transforme l&#x27;ordre de la vanne (0 ou 1) en débit : 0 ou 5 L/s.</td></tr><tr><td><a class="fchip calc" href="../fonctions/sub.html">SUB</a></td><td>calcule le débit net : remplissage moins prélèvement.</td></tr><tr><td><a class="fchip calc" href="../fonctions/int.html">INT</a></td><td>cumule le débit net : sa sortie est le volume. Ses limites LL = 0 et UL = 1 000 sont les butées vide et plein.</td></tr><tr><td><a class="fchip cmp" href="../fonctions/compare.html">Compare</a></td><td>un comparateur par détecteur : volume ≥ 200, ≥ 800, ≥ 950 L.</td></tr><tr><td><a class="fchip ui" href="../fonctions/bar-graph-display.html">Bar graph display</a></td><td>montrer le niveau sur la vue, comme un tube de niveau.</td></tr></tbody></table></div></section>
+<section id="demarche"><h2>5. Démarche dans SIMIT</h2>
+<p>Pas de schéma tout fait : construis le modèle toi-même, étape par étape.</p>
+<ol class="steps"><li>Écris le bilan de la cuve sur papier et repère la grandeur qui s&#x27;accumule.</li><li>Liste les signaux : ordre de la vanne (venant de l&#x27;API), détecteurs (vers l&#x27;API), prélèvement (pupitre de test).</li><li>Commence avec un débit constant à l&#x27;entrée de l&#x27;INT : le volume doit monter en ligne droite.</li><li>Ajoute la vanne, puis le prélèvement : le débit net peut devenir négatif.</li><li>Règle les butées de l&#x27;INT, puis ajoute les trois détecteurs.</li><li>Vérifie avec les valeurs calculées ci-dessous.</li></ol>
+<h3>Indices</h3>
+<details class="note"><summary><b>Indice 1</b> : Quel composant joue le rôle de la cuve ?</summary><p>Cherche le composant qui accumule une valeur au cours du temps. Avec T = 1 s, quelle unité a sa sortie si son entrée est en L/s ?</p></details><details class="note"><summary><b>Indice 2</b> : Le volume dépasse 1 000 L</summary><p>Les butées vide et plein ne sont pas réglées. Regarde les limites du composant qui accumule.</p></details></section>
+<section id="verifier"><h2>6. Vérifier son modèle</h2>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Essai</th><th>Résultat attendu</th></tr></thead><tbody><tr><td>Cuve vide, vanne ouverte, sans prélèvement</td><td>-BL1 à 1 après 40 s, -BL2 après 160 s, -BL3 après 190 s, plein après 200 s.</td></tr><tr><td>Même essai avec le prélèvement</td><td>débit net 1 L/s : -BL1 à 1 après 200 s.</td></tr><tr><td>Cuve à 500 L, vanne fermée, prélèvement</td><td>-BL1 retombe à 0 après 75 s.</td></tr></tbody></table></div></section>
+<section id="erreurs"><h2>7. Erreurs fréquentes</h2>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Ce que tu observes</th><th>Cause probable</th></tr></thead><tbody><tr><td>Le volume dépasse 1 000 L ou devient négatif.</td><td>Limites de l&#x27;INT pas réglées.</td></tr><tr><td>Le volume monte 60 fois trop vite.</td><td>Unités mélangées : L/min et L/s. Tout en L et en s.</td></tr><tr><td>Un détecteur clignote au seuil.</td><td>Normal si le volume oscille autour du seuil ; l&#x27;API doit en tenir compte (mémoire, priorité).</td></tr></tbody></table></div></section><section><h2>Pour continuer</h2><div class="next"><a class="btn" href="../projets/brasserie.html">← Retour à la brasserie</a><a class="btn" href="chauffage.html">Élément suivant : Chauffage et thermostats →</a><a class="btn" href="../cuve-comprendre.html">Le niveau d&#x27;une cuve : comment et pourquoi</a><a class="btn" href="../simulateur-cuve.html">Simulateur de cuve</a></div></section>
+  </article></div>
+</main>
+
+<footer class="foot"><div class="wrap"><span>© <span data-year></span> Automation Academy</span><a href="../../">Tous les outils</a></div></footer>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Fonction SIMIT INT (Intégrateur) : rôle, entrées, sorties, paramètres, essai et utilisation dans la brasserie.">
+<meta name="theme-color" content="#111518">
+<title>INT : Intégrateur · Automation Academy</title>
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<script src="../../assets/js/site.js" defer></script>
+</head>
+<body>
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="../../"><span class="brand-mark">AA</span>Automation Academy</a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav">
+      <a href="../../">Tous les outils</a>
+      <a href="../" aria-current="page">Jumeaux numériques</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="crumbs"><a href="../../">Accueil</a> / <a href="../">Jumeaux numériques</a> / <a href="index.html">Fonctions SIMIT</a> / INT</p>
+  <header class="page-head">
+    <p class="kicker">Fonction SIMIT · Calcul et bilan</p>
+    <h1>INT : Intégrateur</h1>
+    <p>Fiche d&#x27;aide pour la programmation dans SIMIT.</p>
+  </header>
+  <div class="doc"><aside class="toc"><details open><summary>Sommaire</summary><strong>Sommaire</strong><ol><li><a href="#role">À quoi sert-elle ?</a></li><li><a href="#tester">La tester seule</a></li><li><a href="#brasserie">Dans la brasserie</a></li></ol></details></aside><article class="article">
+<section id="role"><h2>À quoi sert-elle ?</h2><figure class="sym"><img src="../img/simit/int.png" alt="Symbole INT dans SIMIT"></figure><p></p><p><strong>Bibliothèque :</strong> STANDARD → AnalogExtended</p><p><strong>Rôle :</strong> intègre l'entrée dans le temps : y = (1/T) · ∫ x dt. Avec x = 1 constant, y augmente de 1 toutes les T secondes (rampe).</p><p><strong>Entrées :</strong> X (valeur à intégrer) ; T (constante de temps, &gt; 0, 1 s par défaut) ; UL / LL (limites haute et basse, 100 et 0 par défaut) ; SP (valeur de consigne) ; SET (binaire : recopie SP dans y).</p><p><strong>Sorties :</strong> y (valeur intégrée, toujours entre LL et UL) ; ULR = 1 si y ≥ UL ; LLR = 1 si y ≤ LL.</p><p><strong>Paramètre :</strong> <span class="ui">Initial_Value</span> : valeur de y au démarrage de la simulation (0 par défaut).</p><p><strong>Simulation :</strong> dans la fenêtre de commande, X et SP peuvent être modifiés pendant la simulation (si l'entrée est câblée, activer d'abord l'isolateur de signal).</p><p><strong>Exemples :</strong> le composant clé : position d'un vérin ou d'une barrière, niveau ou volume d'une cuve, température d'un bain. ULR et LLR donnent directement les fins de course.</p></section>
+<section id="tester"><h2>La tester seule</h2>
+<p>Avant de l'utiliser dans un modèle, essaie la fonction dans un diagramme vide, avec des interrupteurs et des afficheurs.</p>
+<div class="note ok"><b>Essai</b>x = 1, T = 1 s, LL = 0, UL = 100 : y monte de 1 par seconde et s&#x27;arrête à 100 ; ULR passe alors à 1. Mets SET à 1 avec SP = 20 : y saute à 20.</div></section>
+<section id="brasserie"><h2>Dans la brasserie</h2>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Élément</th><th>Rôle</th></tr></thead><tbody><tr><td><a href="../elements/cuve-bilan.html">Cuve d&#x27;eau chaude 1 000 L</a></td><td>cumule le débit net : sa sortie est le volume. Ses limites LL = 0 et UL = 1 000 sont les butées vide et plein.</td></tr><tr><td><a href="../elements/chauffage.html">Chauffage et thermostats</a></td><td>cumule ce bilan : sa sortie est la température.</td></tr><tr><td><a href="../elements/transfert-masse.html">Big bag et trémie de concassé</a></td><td>deux intégrateurs : la masse du big bag (qui diminue) et celle de la trémie (qui augmente).</td></tr><tr><td><a href="../elements/debitmetre-impulsions.html">Cuve de garde, soutirage et débitmètre</a></td><td>cumule le volume écoulé depuis la dernière impulsion, et le volume de la cuve de garde.</td></tr></tbody></table></div></section>
+<section><h2>Pour continuer</h2><div class="next"><a class="btn" href="index.html">← Toutes les fonctions</a><a class="btn" href="../projets/brasserie.html">La brasserie</a></div>
+<p class="small muted">Aide complète dans SIMIT : sélectionne le composant et appuie sur F1.</p></section>
+  </article></div>
+</main>
+
+<footer class="foot"><div class="wrap"><span>© <span data-year></span> Automation Academy</span><a href="../../">Tous les outils</a></div></footer>
+</body>
+</html>
