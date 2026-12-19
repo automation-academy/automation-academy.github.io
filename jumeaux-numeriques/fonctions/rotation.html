@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Fonction SIMIT Rotation (Animation de rotation) : rôle, entrées, sorties, paramètres, essai et utilisation dans la brasserie.">
+<meta name="theme-color" content="#111518">
+<title>Rotation : Animation de rotation · Automation Academy</title>
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<script src="../../assets/js/site.js" defer></script>
+</head>
+<body>
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="../../"><span class="brand-mark">AA</span>Automation Academy</a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav">
+      <a href="../../">Tous les outils</a>
+      <a href="../" aria-current="page">Jumeaux numériques</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="crumbs"><a href="../../">Accueil</a> / <a href="../">Jumeaux numériques</a> / <a href="index.html">Fonctions SIMIT</a> / Rotation</p>
+  <header class="page-head">
+    <p class="kicker">Fonction SIMIT · Animations de la vue</p>
+    <h1>Rotation : Animation de rotation</h1>
+    <p>Fiche d&#x27;aide pour la programmation dans SIMIT.</p>
+  </header>
+  <div class="doc"><aside class="toc"><details open><summary>Sommaire</summary><strong>Sommaire</strong><ol><li><a href="#role">À quoi sert-elle ?</a></li><li><a href="#tester">La tester seule</a></li><li><a href="#brasserie">Dans la brasserie</a></li></ol></details></aside><article class="article">
+<section id="role"><h2>À quoi sert-elle ?</h2><figure class="shot"><img src="../img/simit/rotation.png" alt="Propriétés de l'animation Rotation dans SIMIT"><figcaption>Propriétés de l'animation dans SIMIT.</figcaption></figure><div class="note"><b>Ajouter une animation</b>Dessine l'objet avec les <span class="ui">Graphic tools</span> (souvent un <span class="ui">Rectangle</span>, qui peut contenir une image PNG). Sélectionne-le, puis dans ses propriétés : <span class="ui">Animations</span> → <span class="ui">New animation</span> → choisis le type → <span class="ui">OK</span>. Dans <span class="ui">Signal</span>, cherche le signal avec le bouton jumelles ou glisse-le depuis la task card <span class="ui">Signals</span>.</div><p><strong>Rôle :</strong> fait tourner un objet graphique proportionnellement à un signal.</p>
+<p><strong>Propriétés :</strong> <span class="ui">Signal</span> ; <span class="ui">Start value</span>, <span class="ui">End value</span> ; <span class="ui">Direction of rotation</span> (<span class="ui">Clockwise</span> / <span class="ui">Counter-clockwise</span>) ; <span class="ui">Rotation angle</span> : angle atteint à <span class="ui">End value</span> ; <span class="ui">Center of rotation (relative)</span> X / Y en %.</p>
+<p><strong>Exemples :</strong> roue, hélice, table tournante, aiguille dessinée.</p>
+<p><strong>Attention :</strong> le centre de rotation se donne en <b>%</b> de l'objet : 50 / 50 = le milieu. 0,5 / 0,5 le fait tourner autour d'un coin.</p></section>
+
+<section id="tester"><h2>La tester seule</h2>
+<p>Avant de l'utiliser dans un modèle, essaie la fonction dans un diagramme vide, avec des interrupteurs et des afficheurs.</p>
+<div class="note ok"><b>Essai</b>Rectangle allongé (une aiguille) ; signal = un Slider de 0 à 100 ; Rotation angle 180, centre 50 / 50 : le curseur fait tourner l&#x27;aiguille d&#x27;un demi-tour.</div></section>
+<section id="brasserie"><h2>Dans la brasserie</h2>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Élément</th><th>Rôle</th></tr></thead><tbody><tr><td><a href="../elements/etoile-triangle.html">Moulin à malt, démarrage étoile-triangle</a></td><td>Roue du moulin qui tourne : un angle qui augmente pendant la rotation (INT, remis à 0 à 360)</td></tr></tbody></table></div></section>
+<section><h2>Pour continuer</h2><div class="next"><a class="btn" href="index.html">← Toutes les fonctions</a><a class="btn" href="../projets/brasserie.html">La brasserie</a></div>
+<p class="small muted">Aide complète dans SIMIT : sélectionne le composant et appuie sur F1.</p></section>
+  </article></div>
+</main>
+
+<footer class="foot"><div class="wrap"><span>© <span data-year></span> Automation Academy</span><a href="../../">Tous les outils</a></div></footer>
+
+</body>
+</html>

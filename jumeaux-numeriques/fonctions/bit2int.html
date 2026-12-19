@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Fonction SIMIT Bit2Int (Regrouper des bits en un entier) : rôle, entrées, sorties, paramètres, essai et utilisation dans la brasserie.">
+<meta name="theme-color" content="#111518">
+<title>Bit2Int : Regrouper des bits en un entier · Automation Academy</title>
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<script src="../../assets/js/site.js" defer></script>
+</head>
+<body>
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="../../"><span class="brand-mark">AA</span>Automation Academy</a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav">
+      <a href="../../">Tous les outils</a>
+      <a href="../" aria-current="page">Jumeaux numériques</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="crumbs"><a href="../../">Accueil</a> / <a href="../">Jumeaux numériques</a> / <a href="index.html">Fonctions SIMIT</a> / Bit2Int</p>
+  <header class="page-head">
+    <p class="kicker">Fonction SIMIT · Bibliothèques complémentaires</p>
+    <h1>Bit2Int : Regrouper des bits en un entier</h1>
+    <p>Fiche d&#x27;aide pour la programmation dans SIMIT.</p>
+  </header>
+  <div class="doc"><aside class="toc"><details open><summary>Sommaire</summary><strong>Sommaire</strong><ol><li><a href="#role">À quoi sert-elle ?</a></li><li><a href="#tester">La tester seule</a></li><li><a href="#brasserie">Dans la brasserie</a></li></ol></details></aside><article class="article">
+<section id="role"><h2>À quoi sert-elle ?</h2><p><strong>Rôle :</strong> regroupe 8 signaux binaires (bits) en un seul entier. Il fait partie de l'<span class="ui">Auxiliary Library</span> (sous <span class="ui">Project components</span>).</p>
+<p><strong>Pourquoi ici ?</strong> L'API commande un afficheur 7 segments avec 7 sorties TOR, une par segment. Le <a href="segment-display.html">SegmentDisplay</a> attend, lui, un seul entier. Le <span class="ui">Bit2Int</span> fait le pont : 7 bits de segments + 1 bit de signe → un entier.</p>
+<p><strong>Le truc :</strong> avec le paramètre <span class="ui">signed</span> = True, le bit 7 est le bit de signe. S'il vaut 1, l'entier est négatif, et un entier négatif dit au <span class="ui">SegmentDisplay</span> : « allume exactement les segments dont le bit vaut 1 ».</p>
+<p><strong>Rappel binaire :</strong> chaque bit a un poids (1, 2, 4, 8…). Bits 0 et 1 à 1, les autres à 0 : valeur 1 + 2 = 3. Voir aussi le code BCD sur la page du <a href="../elements/pupitre-7-segments.html">pupitre</a>.</p></section>
+
+<section id="tester"><h2>La tester seule</h2>
+<p>Avant de l'utiliser dans un modèle, essaie la fonction dans un diagramme vide, avec des interrupteurs et des afficheurs.</p>
+<div class="note ok"><b>Essai</b>Relie trois Switch aux bits 0, 1 et 2 et la sortie à un Digital display, avec signed = False. Ferme les trois : la valeur vaut 1 + 2 + 4 = 7. Passe signed à True et ajoute un Switch sur le bit 7 : la valeur devient négative quand il est fermé.</div></section>
+<section id="brasserie"><h2>Dans la brasserie</h2>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Élément</th><th>Rôle</th></tr></thead><tbody><tr><td><a href="../elements/pupitre-7-segments.html">Pupitre, BCD et afficheur 7 segments</a></td><td>regroupe les 7 sorties de segments d&#x27;un chiffre (et un bit de signe) en un entier.</td></tr></tbody></table></div></section>
+<section><h2>Pour continuer</h2><div class="next"><a class="btn" href="index.html">← Toutes les fonctions</a><a class="btn" href="../projets/brasserie.html">La brasserie</a></div>
+<p class="small muted">Aide complète dans SIMIT : sélectionne le composant et appuie sur F1.</p></section>
+  </article></div>
+</main>
+
+<footer class="foot"><div class="wrap"><span>© <span data-year></span> Automation Academy</span><a href="../../">Tous les outils</a></div></footer>
+
+</body>
+</html>

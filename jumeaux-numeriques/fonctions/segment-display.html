@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Fonction SIMIT SegmentDisplay (Afficheur 7 segments) : rôle, entrées, sorties, paramètres, essai et utilisation dans la brasserie.">
+<meta name="theme-color" content="#111518">
+<title>SegmentDisplay : Afficheur 7 segments · Automation Academy</title>
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<script src="../../assets/js/site.js" defer></script>
+</head>
+<body>
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="../../"><span class="brand-mark">AA</span>Automation Academy</a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav">
+      <a href="../../">Tous les outils</a>
+      <a href="../" aria-current="page">Jumeaux numériques</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="crumbs"><a href="../../">Accueil</a> / <a href="../">Jumeaux numériques</a> / <a href="index.html">Fonctions SIMIT</a> / SegmentDisplay</p>
+  <header class="page-head">
+    <p class="kicker">Fonction SIMIT · Bibliothèques complémentaires</p>
+    <h1>SegmentDisplay : Afficheur 7 segments</h1>
+    <p>Fiche d&#x27;aide pour la programmation dans SIMIT.</p>
+  </header>
+  <div class="doc"><aside class="toc"><details open><summary>Sommaire</summary><strong>Sommaire</strong><ol><li><a href="#role">À quoi sert-elle ?</a></li><li><a href="#tester">La tester seule</a></li><li><a href="#brasserie">Dans la brasserie</a></li></ol></details></aside><article class="article">
+<section id="role"><h2>À quoi sert-elle ?</h2><p><strong>Rôle :</strong> affiche un chiffre sur un afficheur 7 segments, comme sur le pupitre. Il fait partie de l'<span class="ui">Auxiliary Library</span> (sous <span class="ui">Project components</span>).</p>
+<p><strong>Entrée :</strong> <span class="ui">in</span>, un entier (INT).</p>
+<p><strong>Deux façons de l'utiliser :</strong></p>
+<ul><li>une valeur positive ou nulle est affichée comme un nombre (en décimal ou en hexadécimal, selon les paramètres <span class="ui">digitDiv</span> et <span class="ui">hex</span>) ;</li>
+<li>une valeur <b>négative</b> commande directement les segments : chaque bit b0 à b6 allume un segment. L'ordre des bits (quel bit pour a, b, c…) est donné dans l'aide F1 du composant.</li></ul>
+<p><strong>Dans nos installations :</strong> c'est l'API qui décide quels segments allumer (le décodage se fait dans le programme). SIMIT ne décode rien : il montre seulement les segments que l'API allume. On utilise donc la deuxième façon, avec un <a href="bit2int.html">Bit2Int</a> devant l'afficheur.</p></section>
+
+<section id="tester"><h2>La tester seule</h2>
+<p>Avant de l'utiliser dans un modèle, essaie la fonction dans un diagramme vide, avec des interrupteurs et des afficheurs.</p>
+<div class="note ok"><b>Essai</b>Relie un Digital input (valeur saisie) à l&#x27;entrée in. Tape 7 : l&#x27;afficheur montre 7. Tape maintenant une valeur négative et regarde quels segments s&#x27;allument : compare avec l&#x27;ordre des bits dans l&#x27;aide F1.</div></section>
+<section id="brasserie"><h2>Dans la brasserie</h2>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Élément</th><th>Rôle</th></tr></thead><tbody><tr><td><a href="../elements/pupitre-7-segments.html">Pupitre, BCD et afficheur 7 segments</a></td><td>dessine le chiffre : un afficheur par chiffre, segments commandés directement par les bits.</td></tr><tr><td><a href="../elements/pupitre-7-segments.html">Pupitre, BCD et afficheur 7 segments</a></td><td>Chiffre des unités, chiffre des dizaines : la sortie du Bit2Int de chaque chiffre (7 sorties -PG de l&#x27;API + bit 7 à 1)</td></tr></tbody></table></div></section>
+<section><h2>Pour continuer</h2><div class="next"><a class="btn" href="index.html">← Toutes les fonctions</a><a class="btn" href="../projets/brasserie.html">La brasserie</a></div>
+<p class="small muted">Aide complète dans SIMIT : sélectionne le composant et appuie sur F1.</p></section>
+  </article></div>
+</main>
+
+<footer class="foot"><div class="wrap"><span>© <span data-year></span> Automation Academy</span><a href="../../">Tous les outils</a></div></footer>
+
+</body>
+</html>
