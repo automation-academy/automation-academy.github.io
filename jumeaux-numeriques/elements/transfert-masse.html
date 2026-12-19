@@ -31,7 +31,7 @@
   </header>
   <div class="doc"><aside class="toc"><details open><summary>Sommaire</summary><strong>Sommaire</strong><ol><li><a href="#principe">Le principe</a></li><li><a href="#projet">Dans la brasserie</a></li><li><a href="#api">Ce que voit l&#x27;API</a></li><li><a href="#fonctions">Fonctions SIMIT</a></li><li><a href="#demarche">Démarche dans SIMIT</a></li><li><a href="#verifier">Vérifier son modèle</a></li><li><a href="#erreurs">Erreurs fréquentes</a></li></ol></details></aside><article class="article">
 <section id="principe"><h2>1. Le principe</h2><p>Un produit en vrac (grain, malt, granulés) s'écoule avec un <b>débit massique</b> en kg/s. La masse se conserve : ce qui quitte le big bag arrive dans la trémie.</p>
-<div class="formula">dm<sub>big bag</sub>/dt = −q<br>dm<sub>trémie</sub>/dt = +q (avec retard)<small>q : débit massique (kg/s). Durée pour vider : t = m / q.</small></div>
+<div class="formula">dm<sub>big bag</sub>/dt = −q<br>dm<sub>trémie</sub>/dt = +q (avec retard)<small>q : débit massique (kg/s). Durée pour vider : t = m / q.</small><small class="mlink">Tu ne connais pas les dérivées ? <a href="../derivee.html">La dérivée</a> · <a href="../integrale.html">L'intégrale</a></small></div>
 <p>Entre la sortie et l'arrivée, le produit met un certain temps à tomber ou à être transporté : c'est un <b>retard pur</b>. Pendant ce temps, rien n'arrive, puis tout arrive avec le même débit. Quand on arrête l'écoulement, il reste du produit en chemin, qui continue d'arriver.</p>
 <p>C'est pour cela qu'on vide le moulin quelques secondes après avoir fermé la trappe.</p></section>
 <section id="projet"><h2>2. Dans la brasserie</h2>

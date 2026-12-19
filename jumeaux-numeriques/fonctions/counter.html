@@ -31,6 +31,7 @@
   </header>
   <div class="doc"><aside class="toc"><details open><summary>Sommaire</summary><strong>Sommaire</strong><ol><li><a href="#role">À quoi sert-elle ?</a></li><li><a href="#tester">La tester seule</a></li><li><a href="#brasserie">Dans la brasserie</a></li></ol></details></aside><article class="article">
 <section id="role"><h2>À quoi sert-elle ?</h2><figure class="sym"><img src="../img/simit/counter.png" alt="Symbole Counter dans SIMIT"></figure><p></p><p><strong>Bibliothèque :</strong> STANDARD → BinaryExtended</p><p><strong>Rôle :</strong> compte les changements d'un signal binaire : chaque front montant sur + ajoute <span class="ui">Increment</span> à y ; chaque front montant sur − retire <span class="ui">Decrement</span>. La valeur reste entre LL et UL.</p><p><strong>Entrées :</strong> + et − (binaires) ; UL / LL (limites haute et basse, 100 et 0 par défaut ; LL doit être inférieur à UL) ; SP (valeur de chargement) ; SET (binaire : y prend la valeur SP).</p><p><strong>Sorties :</strong> y (valeur de comptage) ; ULR = 1 si y ≥ UL ; LLR = 1 si y ≤ LL.</p><p><strong>Paramètres :</strong> <span class="ui">Increment</span> et <span class="ui">Decrement</span> (1.0, modifiables en simulation) ; <span class="ui">Initial_Value</span> (valeur au démarrage de la simulation) ; <span class="ui">TriggerUp</span> / <span class="ui">TriggerDown</span> (<span class="ui">Rising edge</span> par défaut).</p><p><strong>Exemples :</strong> nombre de pièces produites, de véhicules dans un parking, de passagers à bord, de fûts dans la chambre froide.</p></section>
+
 <section id="tester"><h2>La tester seule</h2>
 <p>Avant de l'utiliser dans un modèle, essaie la fonction dans un diagramme vide, avec des interrupteurs et des afficheurs.</p>
 <div class="note ok"><b>Essai</b>Relie un Pushbutton à l&#x27;entrée + : chaque clic ajoute 1. Relie un deuxième bouton à − : chaque clic retire 1. Avec UL = 3, un quatrième clic sur + ne change plus rien et ULR = 1.</div></section>
@@ -42,5 +43,6 @@
 </main>
 
 <footer class="foot"><div class="wrap"><span>© <span data-year></span> Automation Academy</span><a href="../../">Tous les outils</a></div></footer>
+
 </body>
 </html>

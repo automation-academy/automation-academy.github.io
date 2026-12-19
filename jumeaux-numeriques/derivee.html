@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="La dérivée expliquée simplement : à quelle vitesse une grandeur change, avec l&#x27;exemple de la cuve de la brasserie.">
+<meta name="theme-color" content="#111518">
+<title>La dérivée · Automation Academy</title>
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script src="../assets/js/site.js" defer></script>
+</head>
+<body>
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="../"><span class="brand-mark">AA</span>Automation Academy</a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav">
+      <a href="../">Tous les outils</a>
+      <a href="./" aria-current="page">Jumeaux numériques</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="crumbs"><a href="../">Accueil</a> / <a href="./">Jumeaux numériques</a> / La dérivée : à quelle vitesse ça change ?</p>
+  <header class="page-head">
+    <p class="kicker">Maths pour les jumeaux · environ 15 minutes</p>
+    <h1>La dérivée : à quelle vitesse ça change ?</h1>
+    <p>Pour lire les équations comme dV/dt = Qe − Qs, sans avoir jamais vu de dérivée.</p>
+  </header>
+  <div class="doc"><aside class="toc"><details open><summary>Sommaire</summary><strong>Sommaire</strong><ol><li><a href="#idee">L&#x27;idée</a></li><li><a href="#exemple">Exemple : la cuve qui se remplit</a></li><li><a href="#pente">Sur un graphique : la pente</a></li><li><a href="#signe">Monter, descendre, rester</a></li><li><a href="#notation">Lire dV/dt</a></li><li><a href="#jouer">À toi de jouer</a></li><li><a href="#simit">Dans nos modèles</a></li><li><a href="#quiz">Teste-toi</a></li></ol></details></aside><article class="article">
+
+<section id="idee"><h2>1. L'idée en une phrase</h2>
+<p class="lead-box">La dérivée répond à la question : <b>à quelle vitesse ça change ?</b></p>
+<p>Tu la connais déjà sans le savoir. Le compteur de vitesse d'un scooter affiche 45 km/h : il dit à quelle vitesse les kilomètres parcourus augmentent. Ta batterie de téléphone perd 1 % toutes les 3 minutes : c'est la vitesse à laquelle la charge baisse.</p>
+<p>Dans les deux cas, on regarde <b>de combien une grandeur change</b> et <b>en combien de temps</b>. On divise l'un par l'autre : c'est la dérivée.</p>
+</section>
+
+<section id="exemple"><h2>2. Exemple : la cuve qui se remplit</h2>
+<p>La cuve d'eau chaude de la brasserie est vide. On ouvre la vanne et on note le volume toutes les 10 secondes :</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Temps</th><th>Volume</th><th>Changement en 10 s</th></tr></thead><tbody>
+<tr><td>0 s</td><td>0 L</td><td>–</td></tr>
+<tr><td>10 s</td><td>50 L</td><td>+50 L</td></tr>
+<tr><td>20 s</td><td>100 L</td><td>+50 L</td></tr>
+<tr><td>30 s</td><td>150 L</td><td>+50 L</td></tr>
+<tr><td>40 s</td><td>200 L</td><td>+50 L</td></tr>
+</tbody></table></div>
+<p>Toutes les 10 secondes, il y a 50 L de plus. Par seconde, cela fait :</p>
+<div class="formula">50 L ÷ 10 s = 5 L/s<small>changement du volume ÷ temps écoulé = vitesse de remplissage</small></div>
+<p>Ces <b>5 L/s</b>, c'est la dérivée du volume. Et ce n'est pas un hasard : c'est exactement le débit de la vanne -QM1. <b>La dérivée du volume, c'est le débit.</b></p>
+<p>Les mathématiciens écrivent le changement avec la lettre grecque Δ (« delta ») :</p>
+<div class="formula">vitesse = ΔV / Δt<small>ΔV : changement du volume (L) · Δt : temps écoulé (s)</small></div>
+</section>
+
+<section id="pente"><h2>3. Sur un graphique : la pente</h2>
+<p>Dessine le volume en fonction du temps. Quand le volume monte vite, la courbe est <b>raide</b>. Quand il monte lentement, elle est presque <b>plate</b>. La dérivée, c'est la <b>pente</b> de la courbe : de combien elle monte quand on avance d'une seconde.</p>
+<p>Si le débit change tout le temps (par exemple une cuve qui se vide par le fond, de plus en plus lentement), la courbe se plie. On mesure alors la pente sur un temps très court, juste autour de l'instant qui nous intéresse. Plus Δt est petit, plus la mesure est juste. Quand Δt devient minuscule, on l'écrit <b>dt</b> et ΔV devient <b>dV</b>.</p>
+<p>Essaie dans le graphique interactif ci-dessous : déplace le curseur, et regarde le petit triangle qui mesure la pente.</p>
+</section>
+
+<section id="signe"><h2>4. Monter, descendre, rester</h2>
+<div class="levels">
+<div class="level hi"><h3>Dérivée positive</h3><p>La grandeur augmente. Cuve : il entre plus d'eau qu'il n'en sort.</p></div>
+<div class="level"><h3>Dérivée nulle</h3><p>La grandeur ne bouge pas. Cuve : vannes fermées, ou autant d'eau qui entre que d'eau qui sort.</p></div>
+<div class="level"><h3>Dérivée négative</h3><p>La grandeur diminue. Cuve : on prélève plus qu'on ne remplit.</p></div>
+</div>
+</section>
+
+<section id="notation"><h2>5. Lire dV/dt sans avoir peur</h2>
+<p>Dans les pages des éléments, tu trouves des équations comme celle-ci :</p>
+<div class="formula">dV/dt = Q<sub>entrée</sub> − Q<sub>sortie</sub></div>
+<p>Lis-la comme une phrase : <b>« la vitesse à laquelle le volume change est égale à ce qui entre moins ce qui sort »</b>.</p>
+<ul>
+<li><b>d</b> veut dire « un tout petit changement de ».</li>
+<li><b>dV/dt</b> : un tout petit changement de volume, divisé par le tout petit temps pendant lequel il s'est produit. C'est une vitesse, en L/s.</li>
+<li>Même chose pour <b>dT/dt</b> (vitesse de chauffe, en °C/s) ou <b>dm/dt</b> (débit de malt, en kg/s).</li>
+</ul>
+<p>Une équation avec une dérivée dit donc <b>comment la grandeur change</b>, pas combien elle vaut. Pour connaître le volume lui-même, il faut faire le chemin inverse : additionner tous ces petits changements. C'est l'<a href="integrale.html">intégrale</a>.</p>
+</section>
+
+<section id="jouer"><h2>6. À toi de jouer</h2>
+<div class="seg" role="group" aria-label="Situation" id="d-mode">
+<button aria-pressed="true" data-m="0">Cuve de la brasserie</button><button aria-pressed="false" data-m="1">Cuve qui se vide par le fond</button></div>
+<figure><svg id="d-g" viewBox="0 0 600 330" role="img" aria-label="Volume en fonction du temps, avec la pente à l'instant choisi"></svg></figure>
+<label class="f">Instant observé : <span id="d-tl">20 s</span><input type="range" id="d-t" min="0" max="120" step="1" value="20"></label>
+<div class="kpis" style="margin-top:10px">
+<div class="kpi"><span class="l">Volume</span><b id="d-v">–</b></div>
+<div class="kpi"><span class="l">Pente = dérivée</span><b id="d-s">–</b></div>
+<div class="kpi"><span class="l">Ce qui se passe</span><b id="d-w" style="font-size:18px">–</b></div>
+</div>
+<p class="small muted">Cuve de la brasserie : vanne ouverte (+5 L/s) jusqu'à 40 s, tout fermé jusqu'à 70 s, puis prélèvement (−4 L/s). Cuve qui se vide par le fond : le débit de sortie diminue avec la hauteur d'eau.</p>
+</section>
+
+<section id="simit"><h2>7. Dans nos modèles</h2>
+<p>Dans SIMIT, on ne calcule jamais une dérivée à la main. On écrit le bilan (la dérivée : débit entrant moins débit sortant, avec SUB), puis on le donne à un intégrateur <a href="fonctions/int.html">INT</a>, qui reconstruit le volume. L'API, lui, ne voit que des détecteurs de niveau.</p>
+<p>Dans un programme d'automate, on fait parfois l'inverse : à partir de deux mesures de niveau prises à 10 s d'intervalle, on calcule ΔV / Δt pour connaître le débit réel.</p>
+<div class="next"><a class="btn primary" href="integrale.html">Page suivante : l'intégrale →</a><a class="btn" href="elements/cuve-bilan.html">Remplir une cuve</a></div>
+</section>
+
+<section id="quiz"><h2>8. Teste-toi</h2><div class="quiz">
+<div class="q" data-ok="1" data-yes="Juste : 60 L ÷ 20 s = 3 L/s." data-no="Non : divise le changement de volume par le temps."><p>Le volume passe de 300 L à 360 L en 20 s. Quelle est la dérivée du volume ?</p><div class="opts"><button>60 L/s</button><button>3 L/s</button><button>20 L/s</button></div><p class="fb" aria-live="polite"></p></div><div class="q" data-ok="2" data-yes="Juste : la température ne change pas, la dérivée est nulle." data-no="Non : la dérivée mesure le changement, pas la valeur."><p>La température d'une cuve reste à 75 °C pendant 2 minutes. Que vaut dT/dt ?</p><div class="opts"><button>75 °C/s</button><button>2 °C/min</button><button>0 °C/s</button></div><p class="fb" aria-live="polite"></p></div><div class="q" data-ok="0" data-yes="Juste : une dérivée négative veut dire que le volume baisse." data-no="Non : le signe moins indique que le volume diminue."><p>dV/dt = −4 L/s. Que fait la cuve ?</p><div class="opts"><button>Elle se vide de 4 litres par seconde</button><button>Elle contient −4 L</button><button>Elle se remplit de 4 L/s</button></div><p class="fb" aria-live="polite"></p></div><div class="q" data-ok="1" data-yes="Juste : une pente plus faible veut dire un débit plus petit." data-no="Non : la pente du volume, c'est le débit net."><p>Sur le graphique du volume, la courbe devient de plus en plus plate. Le débit net…</p><div class="opts"><button>augmente</button><button>diminue</button><button>reste le même</button></div><p class="fb" aria-live="polite"></p></div></div></section>
+  </article></div>
+</main>
+
+<footer class="foot"><div class="wrap"><span>© <span data-year></span> Automation Academy</span><a href="../">Tous les outils</a></div></footer>
+<script>
+(function(){
+var svg=document.getElementById('d-g'),tin=document.getElementById('d-t'),mode=0;
+var W=600,H=330,x0=70,y0=290,w=505,h=250,TMAX=120,VMAX=[220,520];
+function V(t){if(mode===0){if(t<=40)return 5*t;if(t<=70)return 200;return Math.max(0,200-4*(t-70));}
+  return 500*Math.exp(-t/50);}
+function S(t){var e=0.01;return (V(t+e)-V(Math.max(0,t-e)))/(t<e?e:2*e);}
+function X(t){return x0+t/TMAX*w}function Y(v){return y0-v/VMAX[mode]*h}
+function f(n,d){return n.toFixed(d).replace('.',',').replace('-','−')}
+function draw(){var t=+tin.value,s='',i;
+ s+='<path d="M'+x0+' '+(y0-h-10)+'V'+y0+'H'+(x0+w+10)+'" fill="none" stroke="var(--ink)" stroke-width="2"/>';
+ for(i=0;i<=TMAX;i+=20){s+='<text x="'+X(i)+'" y="'+(y0+20)+'" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="19" fill="var(--muted)">'+i+'</text>';}
+ var step=mode?100:50;for(i=0;i<=VMAX[mode];i+=step){s+='<text x="'+(x0-8)+'" y="'+(Y(i)+4)+'" text-anchor="end" font-family="IBM Plex Mono,monospace" font-size="19" fill="var(--muted)">'+i+'</text><path d="M'+x0+' '+Y(i)+'H'+(x0+w)+'" stroke="var(--grid)"/>';}
+ s+='<text x="'+(x0+w)+'" y="'+(y0-6)+'" text-anchor="end" font-size="20" fill="var(--ink2)">temps (s)</text><text x="'+(x0+6)+'" y="'+(y0-h-14)+'" font-size="20" fill="var(--ink2)">volume (L)</text>';
+ var p='';for(i=0;i<=TMAX;i+=0.5){p+=(i?'L':'M')+X(i).toFixed(1)+' '+Y(V(i)).toFixed(1);}
+ s+='<path d="'+p+'" fill="none" stroke="var(--accent)" stroke-width="3"/>';
+ var v=V(t),sl=S(t),dt=10,t2=Math.min(TMAX,t+dt);
+ s+='<path d="M'+X(t)+' '+Y(v)+'H'+X(t2)+'V'+Y(v+sl*(t2-t))+'" fill="none" stroke="var(--warn)" stroke-width="2.5"/>';
+ s+='<path d="M'+X(Math.max(0,t-15))+' '+Y(v-sl*Math.min(15,t))+'L'+X(Math.min(TMAX,t+15))+' '+Y(v+sl*(Math.min(TMAX,t+15)-t))+'" stroke="var(--warn)" stroke-dasharray="5 4" stroke-width="1.5"/>';
+ s+='<text x="'+((X(t)+X(t2))/2)+'" y="'+(Y(v)+(sl>=0?18:-8))+'" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="19" fill="var(--warn)">10 s</text>';
+ s+='<text x="'+(X(t2)+6)+'" y="'+((Y(v)+Y(v+sl*(t2-t)))/2+4)+'" font-family="IBM Plex Mono,monospace" font-size="19" fill="var(--warn)">'+f(sl*10,0)+' L</text>';
+ s+='<circle cx="'+X(t)+'" cy="'+Y(v)+'" r="6" fill="var(--accent)" stroke="var(--panel)" stroke-width="2"/>';
+ svg.innerHTML=s;
+ document.getElementById('d-tl').textContent=t+' s';document.getElementById('d-v').textContent=f(v,0)+' L';
+ document.getElementById('d-s').textContent=f(sl,mode?2:1)+' L/s';
+ document.getElementById('d-w').textContent=Math.abs(sl)<0.005?'le volume ne bouge pas':(sl>0?'la cuve se remplit':'la cuve se vide');}
+tin.addEventListener('input',draw);
+document.querySelectorAll('#d-mode button').forEach(function(b){b.addEventListener('click',function(){mode=+b.dataset.m;
+ document.querySelectorAll('#d-mode button').forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});draw();});});
+draw();})();
+</script>
+</body>
+</html>
