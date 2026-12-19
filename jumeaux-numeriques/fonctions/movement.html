@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Fonction SIMIT Movement (Animation de déplacement) : rôle, entrées, sorties, paramètres, essai et utilisation dans la brasserie.">
+<meta name="theme-color" content="#111518">
+<title>Movement : Animation de déplacement · Automation Academy</title>
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<script src="../../assets/js/site.js" defer></script>
+</head>
+<body>
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="../../"><span class="brand-mark">AA</span>Automation Academy</a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav">
+      <a href="../../">Tous les outils</a>
+      <a href="../" aria-current="page">Jumeaux numériques</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="crumbs"><a href="../../">Accueil</a> / <a href="../">Jumeaux numériques</a> / <a href="index.html">Fonctions SIMIT</a> / Movement</p>
+  <header class="page-head">
+    <p class="kicker">Fonction SIMIT · Animations de la vue</p>
+    <h1>Movement : Animation de déplacement</h1>
+    <p>Fiche d&#x27;aide pour la programmation dans SIMIT.</p>
+  </header>
+  <div class="doc"><aside class="toc"><details open><summary>Sommaire</summary><strong>Sommaire</strong><ol><li><a href="#role">À quoi sert-elle ?</a></li><li><a href="#tester">La tester seule</a></li><li><a href="#brasserie">Dans la brasserie</a></li></ol></details></aside><article class="article">
+<section id="role"><h2>À quoi sert-elle ?</h2><figure class="shot"><img src="../img/simit/movement.png" alt="Propriétés de l'animation Movement dans SIMIT"><figcaption>Propriétés de l'animation dans SIMIT.</figcaption></figure><div class="note"><b>Ajouter une animation</b>Dessine l'objet avec les <span class="ui">Graphic tools</span> (souvent un <span class="ui">Rectangle</span>, qui peut contenir une image PNG). Sélectionne-le, puis dans ses propriétés : <span class="ui">Animations</span> → <span class="ui">New animation</span> → choisis le type → <span class="ui">OK</span>. Dans <span class="ui">Signal</span>, cherche le signal avec le bouton jumelles ou glisse-le depuis la task card <span class="ui">Signals</span>.</div><p><strong>Rôle :</strong> déplace un objet graphique proportionnellement à un signal analogique.</p>
+<p><strong>Propriétés :</strong> <span class="ui">Signal</span> ; <span class="ui">Start value</span> et <span class="ui">End value</span> (plage du signal) ; <span class="ui">Distance</span> X / Y : déplacement en pixels quand le signal atteint <span class="ui">End value</span> (Y négatif = vers le haut).</p>
+<p><strong>Exemples :</strong> tige d'un vérin, barrière, véhicule, pièce ou fût sur un convoyeur.</p>
+<p><strong>Attention :</strong> il faut un signal qui varie de façon continue (une position de 0 à 100, par exemple la sortie d'un INT). Un signal binaire fait sauter l'objet d'un coup.</p></section>
+
+<section id="tester"><h2>La tester seule</h2>
+<p>Avant de l'utiliser dans un modèle, essaie la fonction dans un diagramme vide, avec des interrupteurs et des afficheurs.</p>
+<div class="note ok"><b>Essai</b>Rectangle de 20 × 20 px ; signal = la sortie d&#x27;un INT qui va de 0 à 100 en 10 s ; Start value 0, End value 100, Distance X 200, Y 0 : le carré traverse 200 px en 10 s.</div></section>
+<section id="brasserie"><h2>Dans la brasserie</h2>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Élément</th><th>Rôle</th></tr></thead><tbody><tr><td><a href="../elements/objets-stock.html">Fûts, vérin d&#x27;évacuation et chambre froide</a></td><td>Fût qui roule vers la chambre froide : position du fût de 0 à 100 % (INT pendant le trajet)</td></tr><tr><td><a href="../elements/objets-stock.html">Fûts, vérin d&#x27;évacuation et chambre froide</a></td><td>Tige du vérin -QM4 : position de la tige (0 à 100 %)</td></tr></tbody></table></div></section>
+<section><h2>Pour continuer</h2><div class="next"><a class="btn" href="index.html">← Toutes les fonctions</a><a class="btn" href="../projets/brasserie.html">La brasserie</a></div>
+<p class="small muted">Aide complète dans SIMIT : sélectionne le composant et appuie sur F1.</p></section>
+  </article></div>
+</main>
+
+<footer class="foot"><div class="wrap"><span>© <span data-year></span> Automation Academy</span><a href="../../">Tous les outils</a></div></footer>
+
+</body>
+</html>
