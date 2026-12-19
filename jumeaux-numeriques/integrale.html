@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="L&#x27;intégrale expliquée simplement : combien s&#x27;est accumulé en tout, avec l&#x27;exemple de la tirelire et de la cuve de la brasserie.">
+<meta name="theme-color" content="#111518">
+<title>L&#x27;intégrale · Automation Academy</title>
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script src="../assets/js/site.js" defer></script>
+</head>
+<body>
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="../"><span class="brand-mark">AA</span>Automation Academy</a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav">
+      <a href="../">Tous les outils</a>
+      <a href="./" aria-current="page">Jumeaux numériques</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="crumbs"><a href="../">Accueil</a> / <a href="./">Jumeaux numériques</a> / L&#x27;intégrale : combien en tout ?</p>
+  <header class="page-head">
+    <p class="kicker">Maths pour les jumeaux · environ 15 minutes</p>
+    <h1>L&#x27;intégrale : combien en tout ?</h1>
+    <p>Pour comprendre ce que calcule l'intégrateur INT de SIMIT, sans avoir jamais vu d'intégrale.</p>
+  </header>
+  <div class="doc"><aside class="toc"><details open><summary>Sommaire</summary><strong>Sommaire</strong><ol><li><a href="#idee">L&#x27;idée</a></li><li><a href="#exemple">Exemple : la tirelire</a></li><li><a href="#cuve">Exemple : la cuve</a></li><li><a href="#aire">L&#x27;aire sous la courbe</a></li><li><a href="#notation">Lire ∫</a></li><li><a href="#inverse">L&#x27;inverse de la dérivée</a></li><li><a href="#jouer">À toi de jouer</a></li><li><a href="#simit">L&#x27;intégrateur INT</a></li><li><a href="#quiz">Teste-toi</a></li></ol></details></aside><article class="article">
+
+<section id="idee"><h2>1. L'idée en une phrase</h2>
+<p class="lead-box">L'intégrale répond à la question : <b>combien s'est accumulé en tout ?</b></p>
+<p>La <a href="derivee.html">dérivée</a> dit à quelle vitesse une grandeur change. L'intégrale fait le chemin inverse : à partir de la vitesse, elle retrouve <b>la quantité totale</b>, en additionnant tous les petits morceaux, seconde après seconde.</p>
+</section>
+
+<section id="exemple"><h2>2. Premier exemple : la tirelire</h2>
+<p>Tu mets 2 francs par jour dans une tirelire vide. Combien y a-t-il après 30 jours ?</p>
+<div class="formula">2 CHF/jour × 30 jours = 60 CHF<small>vitesse de remplissage × durée = quantité accumulée</small></div>
+<p>Maintenant, tu mets 2 francs par jour pendant 10 jours, puis 5 francs par jour pendant 10 jours (tu as trouvé un petit job), puis rien pendant 10 jours. On additionne <b>morceau par morceau</b> :</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Période</th><th>Vitesse</th><th>Durée</th><th>Ajouté</th><th>Total</th></tr></thead><tbody>
+<tr><td>Jours 1 à 10</td><td>2 CHF/jour</td><td>10 jours</td><td>20 CHF</td><td>20 CHF</td></tr>
+<tr><td>Jours 11 à 20</td><td>5 CHF/jour</td><td>10 jours</td><td>50 CHF</td><td>70 CHF</td></tr>
+<tr><td>Jours 21 à 30</td><td>0 CHF/jour</td><td>10 jours</td><td>0 CHF</td><td>70 CHF</td></tr>
+</tbody></table></div>
+<p>Ce total qui se construit morceau par morceau, c'est une intégrale. Remarque : quand tu n'ajoutes rien, le total <b>ne retombe pas à zéro</b>. Il garde sa valeur. Une intégrale a de la <b>mémoire</b>.</p>
+</section>
+
+<section id="cuve"><h2>3. Exemple : la cuve de la brasserie</h2>
+<p>La cuve d'eau chaude est vide. On ouvre la vanne -QM1 (5 L/s) pendant 40 s, on ferme 30 s, puis on prélève 4 L/s pendant 20 s.</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Période</th><th>Débit net</th><th>Durée</th><th>Ajouté</th><th>Volume</th></tr></thead><tbody>
+<tr><td>0 à 40 s</td><td>+5 L/s</td><td>40 s</td><td>+200 L</td><td>200 L</td></tr>
+<tr><td>40 à 70 s</td><td>0 L/s</td><td>30 s</td><td>0 L</td><td>200 L</td></tr>
+<tr><td>70 à 90 s</td><td>−4 L/s</td><td>20 s</td><td>−80 L</td><td>120 L</td></tr>
+</tbody></table></div>
+<p>Le volume est l'<b>intégrale du débit</b>. Un débit négatif enlève du volume. À 200 L, le détecteur -BL1 passe à 1 ; à 120 L, il est retombé à 0.</p>
+</section>
+
+<section id="aire"><h2>4. Sur un graphique : l'aire sous la courbe</h2>
+<p>Dessine le débit en fonction du temps. Chaque morceau « débit × durée » est un <b>rectangle</b> : sa hauteur est le débit, sa largeur la durée. Sa surface, c'est le volume ajouté.</p>
+<p>L'intégrale, c'est donc <b>l'aire entre la courbe et l'axe du temps</b>. Ce qui est au-dessus de l'axe s'ajoute, ce qui est en dessous se retire.</p>
+<p>Si le débit change tout le temps, on découpe le temps en tranches très fines, on prend un rectangle par tranche, et on additionne. Plus les tranches sont fines, plus le résultat est juste. C'est exactement ce que fait SIMIT à chaque cycle de calcul.</p>
+</section>
+
+<section id="notation"><h2>5. Lire le signe ∫ sans avoir peur</h2>
+<div class="formula">V = ∫ Q dt<small>« le volume est la somme de tous les petits morceaux débit × petit temps »</small></div>
+<ul>
+<li><b>∫</b> est un S allongé : il veut dire <b>Somme</b>.</li>
+<li><b>Q dt</b> : le débit multiplié par un tout petit temps dt, donc un tout petit volume (un rectangle très fin).</li>
+<li>On additionne tous ces petits rectangles depuis le début : on obtient le volume.</li>
+</ul>
+</section>
+
+<section id="inverse"><h2>6. L'inverse de la dérivée</h2>
+<div class="cols2">
+<div class="note"><b>Dérivée</b>Du volume vers le débit : « à quelle vitesse ça change ? » On divise : ΔV ÷ Δt.</div>
+<div class="note"><b>Intégrale</b>Du débit vers le volume : « combien en tout ? » On multiplie et on additionne : Q × Δt + Q × Δt + …</div>
+</div>
+<p>C'est pour cela que nos modèles marchent ainsi : on écrit la dérivée (le bilan des débits), puis l'intégrateur reconstruit la grandeur (le volume, la température, la masse).</p>
+</section>
+
+<section id="jouer"><h2>7. À toi de jouer</h2>
+<div class="seg" role="group" aria-label="Débit" id="i-mode">
+<button aria-pressed="true" data-m="0">Débit constant</button><button aria-pressed="false" data-m="1">Cuve de la brasserie</button><button aria-pressed="false" data-m="2">Débit qui augmente</button></div>
+<figure><svg id="i-g" viewBox="0 0 600 470" role="img" aria-label="En haut le débit et l'aire accumulée, en bas le volume"></svg></figure>
+<label class="f">Temps : <span id="i-tl">40 s</span><input type="range" id="i-t" min="0" max="120" step="1" value="40"></label>
+<div class="kpis" style="margin-top:10px">
+<div class="kpi"><span class="l">Débit à cet instant</span><b id="i-q">–</b></div>
+<div class="kpi"><span class="l">Aire = volume accumulé</span><b id="i-v">–</b></div>
+</div>
+<p class="small muted">En haut : le débit. La zone colorée est l'aire accumulée depuis le début. En bas : le volume. À chaque instant, la hauteur de la courbe du bas est égale à l'aire colorée du haut.</p>
+</section>
+
+<section id="simit"><h2>8. Dans SIMIT : l'intégrateur INT</h2>
+<p>Le composant <a href="fonctions/int.html">INT</a> calcule une intégrale. À chaque cycle de calcul (par exemple tous les 0,1 s), il ajoute un petit rectangle :</p>
+<div class="formula">y<sub>nouveau</sub> = y<sub>ancien</sub> + x × Δt ÷ T<small>x : son entrée (le débit) · Δt : durée du cycle · T : constante de temps du composant</small></div>
+<p>Avec T = 1 s et x = 5 L/s, chaque cycle de 0,1 s ajoute 0,5 L. Après 10 cycles (1 s), y a augmenté de 5 L. La fiche <a href="fonctions/int.html">INT</a> explique toutes ses entrées et permet de l'essayer.</p>
+<div class="next"><a class="btn primary" href="fonctions/int.html">La fiche INT →</a><a class="btn" href="derivee.html">← La dérivée</a></div>
+</section>
+
+<section id="quiz"><h2>9. Teste-toi</h2><div class="quiz">
+<div class="q" data-ok="2" data-yes="Juste : 2 L/s × 25 s = 50 L." data-no="Non : multiplie le débit par la durée."><p>Une vanne débite 2 L/s pendant 25 s dans une cuve vide. Combien de litres dans la cuve ?</p><div class="opts"><button>27 L</button><button>12,5 L</button><button>50 L</button></div><p class="fb" aria-live="polite"></p></div><div class="q" data-ok="0" data-yes="Juste : l'intégrale garde ce qui s'est accumulé." data-no="Non : sans débit, rien ne s'ajoute ni ne s'enlève."><p>Le débit tombe à 0. Que fait le volume ?</p><div class="opts"><button>Il garde sa valeur</button><button>Il retombe à 0</button><button>Il continue à monter</button></div><p class="fb" aria-live="polite"></p></div><div class="q" data-ok="1" data-yes="Juste : 250 kg ÷ 2 kg/s = 125 s." data-no="Non : la masse est l'intégrale du débit ; cherche la durée qui donne 250 kg."><p>Le moulin débite 2 kg/s de malt. Au bout de combien de temps la trémie vide contient-elle 250 kg (sans compter le retard) ?</p><div class="opts"><button>250 s</button><button>125 s</button><button>500 s</button></div><p class="fb" aria-live="polite"></p></div><div class="q" data-ok="2" data-yes="Juste : un débit négatif vide la cuve." data-no="Non : sous l'axe, le débit est négatif."><p>Sur le graphique du débit, une partie de la courbe est sous l'axe du temps. Cette aire…</p><div class="opts"><button>s'ajoute au volume</button><button>ne compte pas</button><button>se retire du volume</button></div><p class="fb" aria-live="polite"></p></div></div></section>
+  </article></div>
+</main>
+
+<footer class="foot"><div class="wrap"><span>© <span data-year></span> Automation Academy</span><a href="../">Tous les outils</a></div></footer>
+<script>
+(function(){
+var svg=document.getElementById('i-g'),tin=document.getElementById('i-t'),mode=0;
+var x0=70,w=505,TMAX=120;var A={y0:200,h:160},B={y0:430,h:170};
+var QR=[[-6,8],[-6,8],[-6,8]],VR=[[0,800],[0,250],[0,800]];
+function Q(t){if(mode===0)return 5;if(mode===1){if(t<40)return 5;if(t<70)return 0;if(t<100)return -4;return 0;}return t/10;}
+function X(t){return x0+t/TMAX*w}
+function YA(q){var r=QR[mode];return A.y0-(q-r[0])/(r[1]-r[0])*A.h}
+function YB(v){var r=VR[mode];return B.y0-(v-r[0])/(r[1]-r[0])*B.h}
+function f(n,d){return n.toFixed(d).replace('.',',').replace('-','−')}
+var MONO='font-family="IBM Plex Mono,monospace" font-size="19" fill="var(--muted)"';
+function vol(t){var v=0,dt=0.1;for(var s=0;s<t-1e-9;s+=dt)v+=Q(s)*dt;return v;}
+function draw(){var t=+tin.value,s='',i,p;
+ [A,B].forEach(function(g,k){s+='<path d="M'+x0+' '+(g.y0-g.h-8)+'V'+g.y0+'" stroke="var(--ink)" stroke-width="2"/>';});
+ s+='<path d="M'+x0+' '+YA(0)+'H'+(x0+w+8)+'" stroke="var(--ink)" stroke-width="2"/><path d="M'+x0+' '+B.y0+'H'+(x0+w+8)+'" stroke="var(--ink)" stroke-width="2"/>';
+ for(i=-4;i<=8;i+=4){s+='<text x="'+(x0-8)+'" y="'+(YA(i)+4)+'" text-anchor="end" '+MONO+'>'+i+'</text>';}
+ var r=VR[mode],st=mode===1?50:200;for(i=r[0];i<=r[1];i+=st){s+='<text x="'+(x0-8)+'" y="'+(YB(i)+4)+'" text-anchor="end" '+MONO+'>'+i+'</text><path d="M'+x0+' '+YB(i)+'H'+(x0+w)+'" stroke="var(--grid)"/>';}
+ for(i=0;i<=TMAX;i+=20){s+='<text x="'+X(i)+'" y="'+(B.y0+18)+'" text-anchor="middle" '+MONO+'>'+i+'</text>';}
+ s+='<text x="'+(x0+6)+'" y="'+(A.y0-A.h-10)+'" font-size="20" fill="var(--ink2)">débit (L/s)</text><text x="'+(x0+6)+'" y="'+(B.y0-B.h-10)+'" font-size="20" fill="var(--ink2)">volume (L)</text><text x="'+(x0+w)+'" y="'+(B.y0-6)+'" text-anchor="end" font-size="20" fill="var(--ink2)">temps (s)</text>';
+ // aire
+ p='M'+X(0)+' '+YA(0);for(i=0;i<=t;i+=0.5)p+='L'+X(i).toFixed(1)+' '+YA(Q(i)).toFixed(1);p+='L'+X(t)+' '+YA(0)+'Z';
+ s+='<path d="'+p+'" fill="var(--accent)" opacity=".28"/>';
+ p='';for(i=0;i<=TMAX;i+=0.5)p+=(i?'L':'M')+X(i).toFixed(1)+' '+YA(Q(i)).toFixed(1);s+='<path d="'+p+'" fill="none" stroke="var(--accent)" stroke-width="3"/>';
+ // volume
+ p='';var v=0;for(i=0;i<=TMAX;i+=0.5){p+=(i?'L':'M')+X(i).toFixed(1)+' '+YB(Math.min(r[1]+40,v)).toFixed(1);v+=Q(i)*0.5;}
+ s+='<path d="'+p+'" fill="none" stroke="var(--ink2)" stroke-width="2" stroke-dasharray="5 4"/>';
+ var vt=vol(t);p='';v=0;for(i=0;i<=t;i+=0.5){p+=(i?'L':'M')+X(i).toFixed(1)+' '+YB(v).toFixed(1);v+=Q(i)*0.5;}
+ s+='<path d="'+p+'" fill="none" stroke="var(--accent)" stroke-width="3"/>';
+ s+='<path d="M'+X(t)+' '+(A.y0-A.h)+'V'+B.y0+'" stroke="var(--warn)" stroke-dasharray="4 4"/>';
+ s+='<circle cx="'+X(t)+'" cy="'+YB(vt)+'" r="6" fill="var(--accent)" stroke="var(--panel)" stroke-width="2"/>';
+ svg.innerHTML=s;
+ document.getElementById('i-tl').textContent=t+' s';document.getElementById('i-q').textContent=f(Q(t),1)+' L/s';
+ document.getElementById('i-v').textContent=f(vt,0)+' L';}
+tin.addEventListener('input',draw);
+document.querySelectorAll('#i-mode button').forEach(function(b){b.addEventListener('click',function(){mode=+b.dataset.m;
+ document.querySelectorAll('#i-mode button').forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});draw();});});
+draw();})();
+</script>
+</body>
+</html>

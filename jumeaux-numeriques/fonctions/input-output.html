@@ -31,6 +31,7 @@
   </header>
   <div class="doc"><aside class="toc"><details open><summary>Sommaire</summary><strong>Sommaire</strong><ol><li><a href="#role">À quoi sert-elle ?</a></li><li><a href="#tester">La tester seule</a></li><li><a href="#brasserie">Dans la brasserie</a></li></ol></details></aside><article class="article">
 <section id="role"><h2>À quoi sert-elle ?</h2><figure class="sym"><img src="../img/simit/input-output.png" alt="Symbole Input / Output dans SIMIT"></figure><p></p><p><strong>Bibliothèque :</strong> CONNECTORS</p><p><strong>Rôle :</strong> font le lien avec les signaux du couplage PLCSIM Advanced. Un connecteur <span class="ui">Input</span> écrit une <strong>entrée de l'API</strong> (%I, %IW) : c'est SIMIT qui fournit la valeur. Un connecteur <span class="ui">Output</span> lit une <strong>sortie de l'API</strong> (%Q, %QW).</p><p><strong>Propriétés :</strong> <span class="ui">Signal</span> : nom du couplage et du signal (par exemple « PLCSIM Q0.0 », sélection avec le bouton de recherche) ; <span class="ui">Display coupling name</span> : affiche le nom du couplage dans le symbole.</p><p><strong>Règle :</strong> une sortie de l'API peut être lue par plusieurs connecteurs <span class="ui">Output</span> ; une entrée de l'API ne doit être écrite que par un seul connecteur <span class="ui">Input</span>.</p><p><strong>Exemples :</strong> tous les connecteurs d'E/S sont regroupés dans le diagramme « Couplage ».</p></section>
+
 <section id="tester"><h2>La tester seule</h2>
 <p>Avant de l'utiliser dans un modèle, essaie la fonction dans un diagramme vide, avec des interrupteurs et des afficheurs.</p>
 <div class="note ok"><b>Essai</b>Place un connecteur Output sur une sortie %Q de l&#x27;API et relie-le à un Binary display : en forçant la sortie dans TIA Portal, le voyant s&#x27;allume dans SIMIT.</div></section>
@@ -42,5 +43,6 @@
 </main>
 
 <footer class="foot"><div class="wrap"><span>© <span data-year></span> Automation Academy</span><a href="../../">Tous les outils</a></div></footer>
+
 </body>
 </html>

@@ -220,3 +220,7 @@ a.fchip:hover{background:var(--c);color:var(--panel)}
 .sym img{display:block;max-height:120px;width:auto}
 .ui{font-family:var(--mono);font-size:.9em;background:var(--soft);padding:0 4px;border-radius:4px}
 .note.ok{border-color:var(--ok);background:var(--ok-soft)}
+.formula small.mlink{margin-top:6px}
+.int-sim{display:flex;gap:14px;align-items:stretch}
+.int-tank{width:70px;min-height:170px;border:3px solid var(--ink);border-top:0;border-radius:0 0 8px 8px;position:relative;background:var(--soft);flex:none}
+.int-tank div{position:absolute;left:0;right:0;bottom:0;height:0;background:var(--accent);opacity:.75;transition:height .1s linear}

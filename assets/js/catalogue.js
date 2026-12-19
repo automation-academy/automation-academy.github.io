@@ -57,6 +57,15 @@ window.AA_THEMES = [
       '<rect x="220" y="96" width="30" height="44" rx="5" fill="var(--panel)" stroke="var(--ink)" stroke-width="3"/><rect x="262" y="96" width="30" height="44" rx="5" fill="var(--accent)" stroke="var(--ink)" stroke-width="3"/>' +
       '<path d="M210 148H300" stroke="var(--ink)" stroke-width="3"/>' +
       '<text x="75" y="40" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="11" fill="var(--ink2)">-BL1…3</text><text x="256" y="84" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="11" fill="var(--ink2)">20 L</text>'),
+    derivee: S(
+      '<path d="M40 150H290M40 150V25" stroke="var(--ink)" stroke-width="2"/>' +
+      '<path d="M40 150L120 70H200L280 110" fill="none" stroke="var(--accent)" stroke-width="3"/>' +
+      '<path d="M70 120H100V90" fill="none" stroke="var(--warn)" stroke-width="2.5"/>' +
+      '<text x="200" y="50" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="16" fill="var(--ink)">dV/dt</text>'),
+    integrale: S(
+      '<path d="M40 150H290M40 150V25" stroke="var(--ink)" stroke-width="2"/>' +
+      '<path d="M40 150V80H150V110H260V150Z" fill="var(--accent)" opacity=".35"/><path d="M40 80H150V110H260" fill="none" stroke="var(--accent)" stroke-width="3"/>' +
+      '<text x="210" y="55" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="16" fill="var(--ink)">∫ Q dt</text>'),
   };
 
   window.AA_CATALOGUE = [
@@ -101,6 +110,18 @@ window.AA_THEMES = [
       resume: 'Une fiche par fonction : rôle, entrées et sorties, paramètres, un essai simple et où elle sert dans les projets.',
       url: 'jumeaux-numeriques/fonctions/index.html', type: 'aide', theme: 'jumeaux',
       motsCles: 'simit fonction composant int selection compare delay pulse counter rs_ff and or not pushbutton switch binary display connector glossaire', thumb: thumbs.comprendre
+    },
+    {
+      titre: 'La dérivée : à quelle vitesse ça change ?',
+      resume: 'Comprendre dV/dt sans avoir jamais vu de dérivée : la vitesse de remplissage d\u2019une cuve, la pente d\u2019une courbe, un graphique à manipuler.',
+      url: 'jumeaux-numeriques/derivee.html', type: 'aide', theme: 'jumeaux',
+      motsCles: 'dérivée vitesse pente variation delta dv/dt maths débit cuve', thumb: thumbs.derivee
+    },
+    {
+      titre: 'L\u2019intégrale : combien en tout ?',
+      resume: 'Comprendre l\u2019intégrale et l\u2019intégrateur INT : additionner des petits morceaux, l\u2019aire sous la courbe, un graphique à manipuler.',
+      url: 'jumeaux-numeriques/integrale.html', type: 'aide', theme: 'jumeaux',
+      motsCles: 'intégrale somme aire accumulation int intégrateur maths débit volume', thumb: thumbs.integrale
     }
   ];
 })();

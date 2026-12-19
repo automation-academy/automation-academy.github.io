@@ -29,8 +29,66 @@
     <h1>INT : Intégrateur</h1>
     <p>Fiche d&#x27;aide pour la programmation dans SIMIT.</p>
   </header>
-  <div class="doc"><aside class="toc"><details open><summary>Sommaire</summary><strong>Sommaire</strong><ol><li><a href="#role">À quoi sert-elle ?</a></li><li><a href="#tester">La tester seule</a></li><li><a href="#brasserie">Dans la brasserie</a></li></ol></details></aside><article class="article">
+  <div class="doc"><aside class="toc"><details open><summary>Sommaire</summary><strong>Sommaire</strong><ol><li><a href="#role">À quoi sert-elle ?</a></li><li><a href="#image">Comprendre avec une image</a></li><li><a href="#broches">Entrées et sorties</a></li><li><a href="#t">Le rôle de T</a></li><li><a href="#essayer">Essaie INT ici</a></li><li><a href="#tester">La tester seule</a></li><li><a href="#brasserie">Dans la brasserie</a></li></ol></details></aside><article class="article">
 <section id="role"><h2>À quoi sert-elle ?</h2><figure class="sym"><img src="../img/simit/int.png" alt="Symbole INT dans SIMIT"></figure><p></p><p><strong>Bibliothèque :</strong> STANDARD → AnalogExtended</p><p><strong>Rôle :</strong> intègre l'entrée dans le temps : y = (1/T) · ∫ x dt. Avec x = 1 constant, y augmente de 1 toutes les T secondes (rampe).</p><p><strong>Entrées :</strong> X (valeur à intégrer) ; T (constante de temps, &gt; 0, 1 s par défaut) ; UL / LL (limites haute et basse, 100 et 0 par défaut) ; SP (valeur de consigne) ; SET (binaire : recopie SP dans y).</p><p><strong>Sorties :</strong> y (valeur intégrée, toujours entre LL et UL) ; ULR = 1 si y ≥ UL ; LLR = 1 si y ≤ LL.</p><p><strong>Paramètre :</strong> <span class="ui">Initial_Value</span> : valeur de y au démarrage de la simulation (0 par défaut).</p><p><strong>Simulation :</strong> dans la fenêtre de commande, X et SP peuvent être modifiés pendant la simulation (si l'entrée est câblée, activer d'abord l'isolateur de signal).</p><p><strong>Exemples :</strong> le composant clé : position d'un vérin ou d'une barrière, niveau ou volume d'une cuve, température d'un bain. ULR et LLR donnent directement les fins de course.</p></section>
+<section id="image"><h2>Comprendre INT avec une image</h2>
+<p>Imagine un <b>seau</b> sous un robinet. L'entrée <b>X</b>, c'est le robinet : combien d'eau arrive par seconde. La sortie <b>y</b>, c'est la quantité d'eau dans le seau. Le seau <b>additionne</b> tout ce qui arrive : c'est une <a href="../integrale.html">intégrale</a>.</p>
+<ul>
+<li>Robinet ouvert (X &gt; 0) : y monte.</li>
+<li>Robinet fermé (X = 0) : y <b>ne bouge plus</b>, il garde sa valeur. Il ne retombe pas à zéro.</li>
+<li>X négatif : on puise dans le seau, y descend.</li>
+<li><b>LL</b> et <b>UL</b> : le fond et le bord du seau. y ne descend jamais sous LL et ne dépasse jamais UL.</li>
+<li><b>ULR</b> et <b>LLR</b> : deux voyants qui s'allument quand le seau est plein ou vide.</li>
+<li><b>SET</b> et <b>SP</b> : on vide ou on remplit le seau d'un coup à une valeur choisie (SP), par exemple pour préparer un essai.</li>
+</ul>
+</section>
+
+<section id="broches"><h2>Chaque entrée et sortie, une par une</h2>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Broche</th><th>Type</th><th>Rôle</th><th>Dans la cuve d'eau</th></tr></thead><tbody>
+<tr><td><b>X</b></td><td>analogique</td><td>ce qui s'accumule par seconde</td><td>débit net en L/s</td></tr>
+<tr><td><b>T</b></td><td>analogique</td><td>constante de temps (s) : divise X</td><td>1 s</td></tr>
+<tr><td><b>UL</b></td><td>analogique</td><td>limite haute de y</td><td>1 000 L (cuve pleine)</td></tr>
+<tr><td><b>LL</b></td><td>analogique</td><td>limite basse de y</td><td>0 L (cuve vide)</td></tr>
+<tr><td><b>SP</b></td><td>analogique</td><td>valeur à imposer</td><td>volume de départ d'un scénario</td></tr>
+<tr><td><b>SET</b></td><td>binaire</td><td>tant qu'il vaut 1, y = SP</td><td>bouton « Imposer » du pupitre de test</td></tr>
+<tr><td><b>y</b></td><td>analogique</td><td>la valeur accumulée</td><td>volume en L</td></tr>
+<tr><td><b>ULR</b></td><td>binaire</td><td>1 si y ≥ UL</td><td>cuve pleine : débordement</td></tr>
+<tr><td><b>LLR</b></td><td>binaire</td><td>1 si y ≤ LL</td><td>cuve vide</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="t"><h2>Le rôle de T, avec des nombres</h2>
+<p>À chaque seconde, y augmente de <b>X ÷ T</b>. T sert à adapter les unités.</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>X</th><th>T</th><th>y augmente de</th><th>Utile quand…</th></tr></thead><tbody>
+<tr><td>5 (L/s)</td><td>1 s</td><td>5 L chaque seconde</td><td>X est déjà « par seconde » : le cas le plus simple.</td></tr>
+<tr><td>300 (L/min)</td><td>60 s</td><td>5 L chaque seconde</td><td>X est donné « par minute ».</td></tr>
+<tr><td>1 (vitesse de 0 à 1)</td><td>4 s</td><td>de 0 à 1 en 4 s</td><td>un vérin qui fait sa course en 4 s.</td></tr>
+<tr><td>5 (L/s)</td><td>10 s</td><td>0,5 par seconde</td><td>y en % d'une cuve de 1 000 L (5 L = 0,5 %).</td></tr>
+</tbody></table></div>
+<p class="small muted">Règle simple : choisis T = 1 s, mets à l'entrée X un débit « par seconde » dans l'unité voulue pour y. Change T seulement si tu as une bonne raison.</p>
+</section>
+
+<section id="essayer"><h2>Essaie INT ici</h2>
+<p>Ce petit INT se comporte comme celui de SIMIT, avec un cycle de 0,1 s.</p>
+<div class="row">
+<label class="f">X (par seconde) <input type="number" id="n-x" value="5" step="1"></label>
+<label class="f">T (s) <input type="number" id="n-T" value="1" min="0.1" step="0.1"></label>
+<label class="f">LL <input type="number" id="n-ll" value="0"></label>
+<label class="f">UL <input type="number" id="n-ul" value="100"></label>
+<label class="f">SP <input type="number" id="n-sp" value="20"></label>
+</div>
+<div class="next" style="margin:10px 0"><button class="btn primary" id="n-run">Démarrer</button><button class="btn" id="n-set">SET (y = SP)</button><button class="btn" id="n-zero">Remettre à LL</button></div>
+<div class="int-sim"><div class="int-tank"><div id="n-fill"></div></div>
+<div class="kpis" style="flex:1">
+<div class="kpi"><span class="l">y</span><b id="n-y">0</b></div>
+<div class="kpi"><span class="l">Temps</span><b id="n-t">0 s</b></div>
+<div class="kpi"><span class="l">ULR</span><b id="n-ulr">0</b></div>
+<div class="kpi"><span class="l">LLR</span><b id="n-llr">1</b></div>
+</div></div>
+<p class="formula" id="n-calc" style="margin-top:10px">y = 0 + 5 × 0,1 ÷ 1 = 0,5</p>
+<p class="small muted">À essayer : X = 5, T = 1 : y atteint 100 en 20 s et s'arrête. Mets X à 0 en cours de route : y garde sa valeur. Mets X à −5 : y redescend jusqu'à LL.</p>
+</section>
+
 <section id="tester"><h2>La tester seule</h2>
 <p>Avant de l'utiliser dans un modèle, essaie la fonction dans un diagramme vide, avec des interrupteurs et des afficheurs.</p>
 <div class="note ok"><b>Essai</b>x = 1, T = 1 s, LL = 0, UL = 100 : y monte de 1 par seconde et s&#x27;arrête à 100 ; ULR passe alors à 1. Mets SET à 1 avec SP = 20 : y saute à 20.</div></section>
@@ -42,5 +100,22 @@
 </main>
 
 <footer class="foot"><div class="wrap"><span>© <span data-year></span> Automation Academy</span><a href="../../">Tous les outils</a></div></footer>
+<script>
+(function(){
+var y=0,t=0,run=null,dt=0.1;function g(id){return document.getElementById(id)}
+function n(id){var v=parseFloat(g(id).value);return isNaN(v)?0:v}
+function f(v,d){return v.toFixed(d).replace('.',',').replace('-','−')}
+function show(prev,x,T){var ll=n('n-ll'),ul=n('n-ul');g('n-y').textContent=f(y,1);g('n-t').textContent=f(t,1)+' s';
+ g('n-ulr').textContent=y>=ul?'1':'0';g('n-llr').textContent=y<=ll?'1':'0';
+ var p=ul>ll?Math.max(0,Math.min(1,(y-ll)/(ul-ll))):0;g('n-fill').style.height=(p*100)+'%';
+ if(prev!==undefined)g('n-calc').textContent='y = '+f(prev,2)+' + '+f(x,1)+' × 0,1 ÷ '+f(T,1)+' = '+f(y,2)+(y!==prev+x*dt/T?' (limité)':'');}
+function step(){var x=n('n-x'),T=Math.max(0.1,n('n-T')),ll=n('n-ll'),ul=n('n-ul'),prev=y;
+ y=Math.min(ul,Math.max(ll,y+x*dt/T));t+=dt;show(prev,x,T);}
+g('n-run').addEventListener('click',function(){if(run){clearInterval(run);run=null;this.textContent='Démarrer';}
+ else{run=setInterval(step,100);this.textContent='Pause';}});
+g('n-set').addEventListener('click',function(){y=Math.min(n('n-ul'),Math.max(n('n-ll'),n('n-sp')));show();g('n-calc').textContent='SET : y = SP = '+f(y,1);});
+g('n-zero').addEventListener('click',function(){y=n('n-ll');t=0;show();g('n-calc').textContent='y = LL = '+f(y,1);});
+y=n('n-ll');show();})();
+</script>
 </body>
 </html>
