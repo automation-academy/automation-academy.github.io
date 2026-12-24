@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Bouton maintenu, bouton de choix, consigne : choisir le bon évènement et éviter les commandes dangereuses.">
+<meta name="theme-color" content="#111518">
+<title>Commander et régler · Automation Academy</title>
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script src="../assets/js/site.js" defer></script>
+</head>
+<body>
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="../"><span class="brand-mark">AA</span>Automation Academy</a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav">
+      <a href="../">Accueil</a>
+      <a href="../jumeaux-numeriques/">Jumeaux numériques</a>
+      <a href="../programmation-api/">Programmation API</a>
+      <a href="../programmation-hmi/" aria-current="page">Programmation HMI</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="crumbs"><a href="../">Accueil</a> / <a href="./">Programmation HMI</a> / Commander et régler</p>
+  <header class="page-head">
+    <p class="kicker">Aide HMI 4/7 · environ 15 minutes</p>
+    <h1>Commander et régler</h1>
+    <p>Un bouton d'écran ressemble à un vrai bouton, mais ce n'en est pas un : il écrit une variable, et c'est à toi de décider quand elle revient à 0.</p>
+  </header>
+  <div class="doc"><aside class="toc"><details open><summary>Sommaire</summary><strong>Sommaire</strong><ol><li><a href="#choisir">Quel bouton pour quel besoin ?</a></li><li><a href="#maintenu">Le bouton maintenu</a></li><li><a href="#choix">Le bouton de choix</a></li><li><a href="#consigne">La consigne</a></li><li><a href="#autoriser">Autoriser ou bloquer un bouton</a></li><li><a href="#api">Et dans l&#x27;API ?</a></li><li><a href="#quiz">Teste-toi</a></li></ol></details></aside><article class="article">
+<section class="hmi" id="choisir"><h2>1. Quel bouton pour quel besoin ?</h2>
+<div class="tbl-wrap"><table class="tbl cards"><thead><tr><th>Besoin</th><th>Évènement</th><th>Ce qu'on écrit</th></tr></thead><tbody><tr><td><b>Agir tant qu'on appuie</b> : déplacer, ouvrir, remettre à zéro</td><td data-label="Évènement"><span class="ui">Press</span> et <span class="ui">Release</span></td><td data-label="Ce qu'on écrit">1 à l'appui, 0 au relâchement</td></tr><tr><td><b>Choisir une option</b> : stratégie, recette</td><td data-label="Évènement"><span class="ui">Click left mouse button</span></td><td data-label="Ce qu'on écrit">Un numéro : 1, 2, 3</td></tr><tr><td><b>Changer de vue</b></td><td data-label="Évènement"><span class="ui">Click left mouse button</span></td><td data-label="Ce qu'on écrit">Rien : <span class="ui">ChangeScreen</span></td></tr><tr><td><b>Régler une valeur</b></td><td data-label="Évènement"><span class="ui">I/O field</span>, sans bouton</td><td data-label="Ce qu'on écrit">La consigne saisie</td></tr></tbody></table></div></section>
+<section class="hmi" id="maintenu"><h2>2. Le bouton maintenu</h2>
+<ol class="steps"><li>Tire un <span class="ui">Button</span> et écris l'action avec un verbe : « Ouvrir la vanne », pas « Vanne ».</li><li>Évènement <span class="ui">Press</span> : fonction <span class="ui">SetTagValue</span>, ta variable, valeur <span class="ui">TRUE</span>.</li><li>Évènement <span class="ui">Release</span> : même fonction, même variable, valeur <span class="ui">FALSE</span>.</li></ol><pre>// Press
+HMIRuntime.Tags.SysFct.SetTagValue("Mx_CmdOuvrir", true);
+// Release
+HMIRuntime.Tags.SysFct.SetTagValue("Mx_CmdOuvrir", false);</pre>
+<div class="demo"><p style="margin-top:0"><b>Essaie :</b> maintiens les deux boutons, puis relâche.</p><div class="btns"><button class="btn" id="b-ok">Press et Release</button><button class="btn" id="b-ko">Release oublié</button></div>
+<p class="mono" aria-live="polite">Mx_CmdOuvrir = <b id="s-ok">0</b> &nbsp;·&nbsp; Mx_CmdFermer = <b id="s-ko">0</b></p><button class="btn" id="b-raz">Remettre à 0</button></div><div class="note"><b>À tester absolument</b>Appuie, glisse le doigt hors du bouton, puis relâche. La variable doit revenir à 0. Coupe aussi la liaison pendant l'appui. Si une commande restée à 1 peut poser un problème, le programme de l'API doit la limiter lui-même, par un front ou une durée maximale.</div></section>
+<section class="hmi" id="choix"><h2>3. Le bouton de choix</h2>
+<p>Un groupe de boutons écrit des valeurs différentes dans la <b>même</b> variable entière :</p><pre>HMIRuntime.Tags.SysFct.SetTagValue("Mi_Strategie", 2);</pre>
+<p>Affiche toujours le choix <b>actif</b>, lu depuis l'API, à côté des boutons. Sinon l'opérateur ne sait pas si son choix a été accepté.</p></section>
+<section class="hmi" id="consigne"><h2>4. La consigne</h2>
+<p>Pour une consigne, le champ <span class="ui">I/O field</span> sert à lire et à écrire. L'opérateur doit voir qu'il peut la modifier : donne-lui un <b>fond différent</b> (jaune clair, par exemple) des champs de mesure.</p>
+<ul><li>Écris l'unité et la plage permise à côté : « 20 à 60 °C ».</li><li>Dans l'API, <b>limite aussi</b> la valeur reçue. Un pupitre peut être remplacé ou mal réglé ; le programme, lui, protège la machine.</li><li>Place la consigne près de la mesure : on compare d'un coup d'œil.</li></ul></section>
+<section class="hmi" id="autoriser"><h2>5. Autoriser ou bloquer un bouton</h2>
+<p>Relie <span class="ui">Enabled</span> à la condition, par exemple <code>Mx_ModeManuel</code>. Hors du mode manuel, le bouton est inactif et l'opérateur le voit.</p><div class="note"><b>Le bouton grisé n'est pas une sécurité</b>Il aide l'opérateur, il ne protège rien. Le programme de l'API vérifie toujours lui-même le mode et les conditions avant d'agir.</div><p>Quand une action est refusée, dis <b>pourquoi</b> : un court texte comme « porte ouverte » évite d'appuyer dix fois.</p><div class="note"><b>Arrêt d'urgence</b>Jamais sur l'écran. C'est un organe câblé, avec sa propre chaîne de sécurité. Le HMI peut seulement afficher son état.</div></section>
+<section class="hmi" id="api"><h2>6. Et dans l'API ?</h2>
+<p>Des pistes pour traiter une commande venue du pupitre :</p><ul><li>Une action unique (compter, lancer, remettre à zéro) réagit au <b>front montant</b>, pas au niveau : un bouton maintenu ne doit agir qu'une fois.</li><li>Une demande se combine avec ses conditions : mode, sécurité, absence de défaut.</li><li>Au redémarrage, aucune ancienne demande ne doit relancer la machine.</li></ul></section>
+<section class="hmi" id="quiz"><h2>7. Teste-toi</h2>
+<div class="quiz"><div class="q" data-ok="1" data-yes="Juste : personne ne remet la variable à 0." data-no="Non : regarde l'essai ci-dessus."><p>L'évènement Release a été oublié. Que se passe-t-il ?</p><div class="opts"><button>Rien</button><button>La commande reste à 1 après l'appui</button><button>La commande reste à 0</button></div><p class="fb" aria-live="polite"></p></div><div class="q" data-ok="0" data-yes="Juste : le HMI aide, l'API protège." data-no="Si : un bouton grisé n'est pas une sécurité."><p>Le bouton « Avancer » est grisé en automatique. Le programme doit-il quand même vérifier le mode ?</p><div class="opts"><button>Oui, toujours</button><button>Non, le bouton suffit</button></div><p class="fb" aria-live="polite"></p></div></div></section>
+<div class="next"><a class="btn primary" href="alarmes.html">Suite : Alarmes →</a><a class="btn" href="./">← Toute l'aide HMI</a></div>
+  </article></div>
+</main>
+
+<footer class="foot"><div class="wrap"><span>© <span data-year></span> Automation Academy</span><a href="../">Accueil</a></div></footer>
+<script>
+(function(){var $=function(i){return document.getElementById(i)};function p(b,s,r){b.addEventListener('pointerdown',function(e){b.setPointerCapture(e.pointerId);s.textContent='1'});if(r)['pointerup','pointercancel'].forEach(function(t){b.addEventListener(t,function(){s.textContent='0'})});
+b.addEventListener('keydown',function(e){if(e.key===' '||e.key==='Enter')s.textContent='1'});if(r)b.addEventListener('keyup',function(){s.textContent='0'});b.addEventListener('contextmenu',function(e){e.preventDefault()});}
+p($('b-ok'),$('s-ok'),true);p($('b-ko'),$('s-ko'),false);$('b-raz').addEventListener('click',function(){$('s-ok').textContent='0';$('s-ko').textContent='0'});})();
+</script>
+</body>
+</html>

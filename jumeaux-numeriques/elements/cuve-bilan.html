@@ -16,14 +16,16 @@
     <a class="brand" href="../../"><span class="brand-mark">AA</span>Automation Academy</a>
     <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
     <nav id="nav">
-      <a href="../../">Tous les outils</a>
-      <a href="../" aria-current="page">Jumeaux numériques</a>
+      <a href="../../">Accueil</a>
+      <a href="../../jumeaux-numeriques/" aria-current="page">Jumeaux numériques</a>
+      <a href="../../programmation-api/">Programmation API</a>
+      <a href="../../programmation-hmi/">Programmation HMI</a>
     </nav>
   </div>
 </header>
 
 <main class="wrap">
-  <p class="crumbs"><a href="../../">Accueil</a> / <a href="../">Jumeaux numériques</a> / <a href="index.html">Éléments</a> / Cuve, bassin ou réservoir</p>
+  <p class="crumbs"><a href="../../">Accueil</a> / <a href="../">Jumeaux numériques</a> / <a href="../projets/">Projets</a> / <a href="index.html">Éléments</a> / Cuve, bassin ou réservoir</p>
   <header class="page-head">
     <p class="kicker">Élément · Cuve, bassin ou réservoir</p>
     <h1>Remplir une cuve : le bilan des débits</h1>
@@ -110,10 +112,10 @@
 <section id="animer"><h2>8. L'animer dans SIMIT</h2>
 <p>Pour que la vue montre ce qui se passe. Les réglages propres à chaque projet sont dans la partie 2. Les animations se placent dans le diagramme de la vue, jamais dans une macro ; elles lisent les sorties du modèle.</p>
 <div class="tbl-wrap"><table class="tbl cards"><thead><tr><th>Objet</th><th>Animation</th><th>Signal</th><th>Réglage</th></tr></thead><tbody><tr><td>Eau dans la cuve</td><td data-label="Animation"><a class="fchip anim" href="../fonctions/scaling.html">Scaling</a></td><td data-label="Signal">le volume (0 à 1 000 L)</td><td data-label="Réglage">Start value 1 000, End value 0, Scaling X 100 / Y 0, Distance (relative) X 0 / Y 100</td></tr><tr><td>Niveau chiffré</td><td data-label="Animation"><a class="fchip ui" href="../fonctions/digital-display.html">Digital display</a></td><td data-label="Signal">le volume</td><td data-label="Réglage">1 décimale, unité L à côté</td></tr><tr><td>Barre de niveau</td><td data-label="Animation"><a class="fchip ui" href="../fonctions/bar-graph-display.html">Bar graph display</a></td><td data-label="Signal">le volume</td><td data-label="Réglage">Start value 0, End value 1 000, Vertical</td></tr><tr><td>Détecteurs -BL1 à -BL3</td><td data-label="Animation"><a class="fchip ui" href="../fonctions/binary-display.html">Binary display</a></td><td data-label="Signal">sortie de chaque comparateur</td><td data-label="Réglage">rond, placé à la hauteur du seuil sur le dessin</td></tr><tr><td>Message « débordement »</td><td data-label="Animation"><a class="fchip anim" href="../fonctions/visibility.html">Visibility</a></td><td data-label="Signal">l&#x27;événement mémorisé</td><td data-label="Réglage">Text rouge dans la zone Messages</td></tr></tbody></table></div>
-<div class="note"><b>Ajouter une animation</b>Dessine l'objet avec les <span class="ui">Graphic tools</span> (souvent un <span class="ui">Rectangle</span>, qui peut contenir une image PNG). Sélectionne-le, puis dans ses propriétés : <span class="ui">Animations</span> → <span class="ui">New animation</span> → choisis le type → <span class="ui">OK</span>. Dans <span class="ui">Signal</span>, cherche le signal avec le bouton jumelles ou glisse-le depuis la task card <span class="ui">Signals</span>. Fiches : <a class="fchip anim" href="../fonctions/movement.html">Movement</a> · <a class="fchip anim" href="../fonctions/rotation.html">Rotation</a> · <a class="fchip anim" href="../fonctions/scaling.html">Scaling</a> · <a class="fchip anim" href="../fonctions/visibility.html">Visibility</a> · <a class="fchip anim" href="../fonctions/image-change.html">Image change</a>.</div></section><section><h2>Pour continuer</h2><div class="next"><a class="btn" href="index.html">← Tous les éléments</a><a class="btn" href="../index.html#projets">Les projets</a><a class="btn" href="../cuve-comprendre.html">Le niveau d&#x27;une cuve : comment et pourquoi</a><a class="btn" href="../simulateur-cuve.html">Simulateur de cuve</a></div></section>
+<div class="note"><b>Ajouter une animation</b>Dessine l'objet avec les <span class="ui">Graphic tools</span> (souvent un <span class="ui">Rectangle</span>, qui peut contenir une image PNG). Sélectionne-le, puis dans ses propriétés : <span class="ui">Animations</span> → <span class="ui">New animation</span> → choisis le type → <span class="ui">OK</span>. Dans <span class="ui">Signal</span>, cherche le signal avec le bouton jumelles ou glisse-le depuis la task card <span class="ui">Signals</span>. Fiches : <a class="fchip anim" href="../fonctions/movement.html">Movement</a> · <a class="fchip anim" href="../fonctions/rotation.html">Rotation</a> · <a class="fchip anim" href="../fonctions/scaling.html">Scaling</a> · <a class="fchip anim" href="../fonctions/visibility.html">Visibility</a> · <a class="fchip anim" href="../fonctions/image-change.html">Image change</a>.</div></section><section><h2>Pour continuer</h2><div class="next"><a class="btn" href="index.html">← Tous les éléments</a><a class="btn" href="../projets/index.html">Les projets</a><a class="btn" href="../cuve-comprendre.html">Le niveau d&#x27;une cuve : comment et pourquoi</a><a class="btn" href="../simulateur-cuve.html">Simulateur de cuve</a></div></section>
   </article></div>
 </main>
 
-<footer class="foot"><div class="wrap"><span>© <span data-year></span> Automation Academy</span><a href="../../">Tous les outils</a></div></footer>
+<footer class="foot"><div class="wrap"><span>© <span data-year></span> Automation Academy</span><a href="../../">Accueil</a></div></footer>
 </body>
 </html>

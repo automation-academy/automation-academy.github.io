@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Mise à l'échelle d'un signal analogique : valeur brute 0…27 648, grandeur physique, calcul pas à pas et code SCL NORM_X / SCALE_X.">
+<meta name="theme-color" content="#111518">
+<title>Mise à l'échelle analogique · Automation Academy</title>
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script src="../assets/js/site.js" defer></script>
+<style>
+.plot{display:block;width:100%;height:auto;background:var(--panel)}
+.warn{border:1px solid var(--warn);color:var(--warn);border-radius:8px;padding:8px 12px;font-size:14px;margin:0}
+.warn[hidden]{display:none}
+.presets{display:flex;flex-wrap:wrap;gap:6px}
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="../"><span class="brand-mark">AA</span>Automation Academy</a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav">
+      <a href="../">Accueil</a>
+      <a href="../jumeaux-numeriques/">Jumeaux numériques</a>
+      <a href="../programmation-api/" aria-current="page">Programmation API</a>
+      <a href="../programmation-hmi/">Programmation HMI</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap stack">
+  <p class="crumbs"><a href="../">Accueil</a> / <a href="./">Programmation API</a> / Mise à l'échelle analogique</p>
+  <header class="page-head" style="padding-top:0">
+    <p class="kicker">Outil</p>
+    <h1>Mise à l'échelle analogique</h1>
+    <p>Un automate ne lit pas « 3 bar » : il lit un nombre entier, la <b>valeur brute</b>. Pour la plage nominale d'un module Siemens, elle va de 0 à 27 648. Cet outil fait la conversion dans les deux sens et montre le calcul.</p>
+  </header>
+
+  <div class="grid2">
+    <section class="card stack" aria-labelledby="h-reg">
+      <h2 id="h-reg" style="margin:0">Réglages</h2>
+      <div>
+        <p class="small muted" style="margin:0 0 6px">Exemples :</p>
+        <div class="presets" id="presets"></div>
+      </div>
+      <div class="seg" role="group" aria-label="Sens du signal">
+        <button id="s-in" aria-pressed="true">Entrée (capteur)</button>
+        <button id="s-out" aria-pressed="false">Sortie (actionneur)</button>
+      </div>
+      <label class="f">Signal électrique
+        <select id="sig">
+          <option value="u010">0 … 10 V</option>
+          <option value="i420">4 … 20 mA</option>
+          <option value="i020">0 … 20 mA</option>
+          <option value="u10b">−10 … +10 V (bipolaire)</option>
+        </select>
+      </label>
+      <div class="row">
+        <label class="f">Grandeur<input id="nom" value="Pression"></label>
+        <label class="f">Unité<input id="unite" value="bar"></label>
+      </div>
+      <div class="row">
+        <label class="f">Minimum physique<input id="pmin" inputmode="decimal" value="0"></label>
+        <label class="f">Maximum physique<input id="pmax" inputmode="decimal" value="6"></label>
+      </div>
+      <div class="seg" role="group" aria-label="Valeur connue">
+        <button id="c-phys" aria-pressed="true">Je connais la grandeur</button>
+        <button id="c-brut" aria-pressed="false">Je connais la valeur brute</button>
+      </div>
+      <label class="f"><span id="lbl-val">Pression (bar)</span><input id="val" inputmode="decimal" value="3,6"></label>
+      <p class="warn" id="warn" role="status" hidden></p>
+    </section>
+
+    <section class="stack">
+      <div class="kpis">
+        <div class="kpi"><span class="l" id="k1l">Valeur brute</span><b id="k1">–</b></div>
+        <div class="kpi"><span class="l">Signal électrique</span><b id="k2">–</b></div>
+        <div class="kpi"><span class="l" id="k3l">Grandeur</span><b id="k3">–</b></div>
+      </div>
+      <section class="card" aria-labelledby="h-graph">
+        <h2 id="h-graph">Droite de mise à l'échelle</h2>
+        <svg id="plot" class="plot" viewBox="0 0 600 300" role="img" aria-label="Droite de mise à l'échelle"></svg>
+      </section>
+    </section>
+  </div>
+
+  <section class="card" aria-labelledby="h-calc">
+    <h2 id="h-calc">Calcul pas à pas</h2>
+    <dl class="calc" id="calc"></dl>
+  </section>
+
+  <section class="card" aria-labelledby="h-scl">
+    <h2 id="h-scl">Dans TIA Portal (SCL)</h2>
+    <p style="margin-top:0" id="scl-intro"></p>
+<pre id="scl"></pre>
+    <p class="small muted" style="margin-bottom:0">Dans un jumeau numérique, le <b>modèle</b> fait le calcul inverse : pour une entrée, il transforme la grandeur simulée en valeur brute et l'envoie à l'automate ; pour une sortie, il reçoit la valeur brute et en déduit la consigne de l'actionneur. Selon la configuration, cette conversion se fait dans le modèle ou dans les réglages du signal de couplage.</p>
+  </section>
+
+  <noscript><p class="noscript">Cet outil demande JavaScript.</p></noscript>
+</main>
+
+<footer class="foot"><div class="wrap"><span>© <span data-year></span> Automation Academy</span><a href="../jumeaux-numeriques/comprendre.html">Comprendre les jumeaux numériques</a></div></footer>
+
+<script>
+(function () {
+  'use strict';
+  var SIG = {
+    u010: { e0: 0, e1: 10, u: 'V', r0: 0, r1: 27648, nom: '0 … 10 V' },
+    i420: { e0: 4, e1: 20, u: 'mA', r0: 0, r1: 27648, nom: '4 … 20 mA' },
+    i020: { e0: 0, e1: 20, u: 'mA', r0: 0, r1: 27648, nom: '0 … 20 mA' },
+    u10b: { e0: -10, e1: 10, u: 'V', r0: -27648, r1: 27648, nom: '−10 … +10 V' }
+  };
+  var PRESETS = [
+    { t: 'Pression 0…6 bar', sig: 'i420', nom: 'Pression', unite: 'bar', a: 0, b: 6, v: 3.6, sens: 'in' },
+    { t: 'Niveau 0…2000 L', sig: 'u010', nom: 'Niveau', unite: 'L', a: 0, b: 2000, v: 1250, sens: 'in' },
+    { t: 'Température −20…80 °C', sig: 'i420', nom: 'Température', unite: '°C', a: -20, b: 80, v: 25, sens: 'in' },
+    { t: 'Vanne 0…100 %', sig: 'u010', nom: 'Ouverture', unite: '%', a: 0, b: 100, v: 40, sens: 'out' },
+    { t: 'Vitesse ±1500 tr/min', sig: 'u10b', nom: 'Vitesse', unite: 'tr/min', a: -1500, b: 1500, v: 750, sens: 'out' }
+  ];
+  var $ = function (id) { return document.getElementById(id); };
+  var st = { sens: 'in', connu: 'phys' };
+
+  function num(s) { return parseFloat(String(s).replace(/\s|\u202f|'/g, '').replace(',', '.').replace('−', '-')); }
+  function fmt(v, d) {
+    if (!isFinite(v)) return '–';
+    var r = Number(v.toFixed(d === undefined ? 3 : d));
+    return r.toLocaleString('fr-CH', { maximumFractionDigits: d === undefined ? 3 : d }).replace(/\u2212/g, '−').replace(/^-/, '−');
+  }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+  $('presets').innerHTML = PRESETS.map(function (p, i) { return '<button class="chip" data-i="' + i + '">' + p.t + '</button>'; }).join('');
+  $('presets').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    var p = PRESETS[+b.dataset.i];
+    $('sig').value = p.sig; $('nom').value = p.nom; $('unite').value = p.unite;
+    $('pmin').value = fmt(p.a); $('pmax').value = fmt(p.b);
+    setSens(p.sens); setConnu('phys'); $('val').value = fmt(p.v);
+    calc();
+  });
+  function setSens(s) { st.sens = s; $('s-in').setAttribute('aria-pressed', String(s === 'in')); $('s-out').setAttribute('aria-pressed', String(s === 'out')); }
+  function setConnu(c) { st.connu = c; $('c-phys').setAttribute('aria-pressed', String(c === 'phys')); $('c-brut').setAttribute('aria-pressed', String(c === 'brut')); }
+  $('s-in').onclick = function () { setSens('in'); calc(); };
+  $('s-out').onclick = function () { setSens('out'); calc(); };
+  $('c-phys').onclick = function () { if (st.connu === 'brut') { setConnu('phys'); $('val').value = $('k3').dataset.v || $('val').value; } calc(); };
+  $('c-brut').onclick = function () { if (st.connu === 'phys') { setConnu('brut'); $('val').value = $('k1').dataset.v || $('val').value; } calc(); };
+  ['sig', 'nom', 'unite', 'pmin', 'pmax', 'val'].forEach(function (id) { $(id).addEventListener('input', calc); });
+
+  function calc() {
+    var s = SIG[$('sig').value];
+    var nom = $('nom').value || 'Grandeur', u = $('unite').value;
+    var a = num($('pmin').value), b = num($('pmax').value), v = num($('val').value);
+    $('lbl-val').textContent = st.connu === 'phys' ? nom + (u ? ' (' + u + ')' : '') : 'Valeur brute (' + (st.sens === 'in' ? 'IW' : 'QW') + ')';
+    $('k1l').textContent = 'Valeur brute ' + (st.sens === 'in' ? '%IW' : '%QW');
+    $('k3l').textContent = nom;
+    var warn = [];
+    if (!isFinite(a) || !isFinite(b) || a === b) { warn.push('Le minimum et le maximum physiques doivent être deux nombres différents.'); }
+    if (!isFinite(v)) warn.push('Entre une valeur.');
+    var brut, phys, norm;
+    if (!warn.length) {
+      if (st.connu === 'phys') { phys = v; norm = (phys - a) / (b - a); brut = s.r0 + norm * (s.r1 - s.r0); }
+      else { brut = v; norm = (brut - s.r0) / (s.r1 - s.r0); phys = a + norm * (b - a); }
+      var brutArr = Math.round(brut);
+      var elec = s.e0 + norm * (s.e1 - s.e0);
+      if (brutArr > 32767 || brutArr < -32768) warn.push('Valeur brute hors du type INT (−32 768 … 32 767) : impossible.');
+      else if (brutArr > 32511) warn.push('Au-delà de 32 511, le module signale un débordement (32 767) : rupture de fil, court-circuit ou capteur hors plage.');
+      else if (brutArr > 27648) warn.push('Au-dessus de 27 648 : zone de dépassement. Le signal sort de la plage nominale.');
+      else if (brutArr < s.r0) {
+        warn.push(s.e0 === 4 ? 'En dessous de 0 pour du 4 … 20 mA : courant inférieur à 4 mA. Souvent signe d\u2019une rupture de fil.' : 'En dessous de la plage nominale du signal.');
+      }
+      $('k1').textContent = fmt(brutArr, 0); $('k1').dataset.v = String(brutArr);
+      $('k2').textContent = fmt(elec, 2) + ' ' + s.u;
+      $('k3').textContent = fmt(phys, 3) + (u ? ' ' + u : ''); $('k3').dataset.v = fmt(phys, 3);
+
+      var R = s.r1 - s.r0, P = b - a;
+      var lignes = st.connu === 'phys' ? [
+        ['Formule', 'brute = Bmin + (x − Xmin) · (Bmax − Bmin) / (Xmax − Xmin)'],
+        ['Valeurs', 'x = ' + fmt(phys) + ' ' + u + ' ; Xmin = ' + fmt(a) + ' ; Xmax = ' + fmt(b) + ' ; Bmin = ' + fmt(s.r0, 0) + ' ; Bmax = ' + fmt(s.r1, 0)],
+        ['Calcul', 'brute = ' + fmt(s.r0, 0) + ' + (' + fmt(phys) + ' − ' + fmt(a) + ') · ' + fmt(R, 0) + ' / ' + fmt(P) + ' = ' + fmt(brut, 2)],
+        ['Résultat', 'brute ≈ ' + fmt(brutArr, 0) + ' (arrondi à l\u2019entier)']
+      ] : [
+        ['Formule', 'x = Xmin + (brute − Bmin) · (Xmax − Xmin) / (Bmax − Bmin)'],
+        ['Valeurs', 'brute = ' + fmt(brut, 0) + ' ; Bmin = ' + fmt(s.r0, 0) + ' ; Bmax = ' + fmt(s.r1, 0) + ' ; Xmin = ' + fmt(a) + ' ; Xmax = ' + fmt(b)],
+        ['Calcul', 'x = ' + fmt(a) + ' + (' + fmt(brut, 0) + ' − ' + fmt(s.r0, 0) + ') · ' + fmt(P) + ' / ' + fmt(R, 0) + ' = ' + fmt(phys, 4)],
+        ['Résultat', 'x ≈ ' + fmt(phys, 3) + ' ' + u]
+      ];
+      lignes.push(['Signal', fmt(elec, 2) + ' ' + s.u + ' sur une plage ' + s.nom + ' (' + fmt(norm * 100, 1) + ' % de la plage)']);
+      $('calc').innerHTML = lignes.map(function (l, i) { return '<dt>' + l[0] + '</dt><dd' + (i === 3 ? ' class="res"' : '') + '>' + esc(l[1]) + '</dd>'; }).join('');
+      dessiner(s, a, b, brut, phys, nom, u);
+    } else {
+      ['k1', 'k2', 'k3'].forEach(function (k) { $(k).textContent = '–'; });
+      $('calc').innerHTML = '';
+    }
+    $('warn').hidden = !warn.length; $('warn').textContent = warn.join(' ');
+    scl(s, a, b, nom, u);
+  }
+
+  function scl(s, a, b, nom, u) {
+    var id = (nom || 'Valeur').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^A-Za-z0-9]/g, '') || 'Valeur';
+    var A = isFinite(a) ? String(a).replace(',', '.') : '0.0', B = isFinite(b) ? String(b).replace(',', '.') : '1.0';
+    if (A.indexOf('.') < 0) A += '.0'; if (B.indexOf('.') < 0) B += '.0';
+    if (st.sens === 'in') {
+      $('scl-intro').textContent = 'Pour une entrée : NORM_X ramène la valeur brute entre 0,0 et 1,0, puis SCALE_X la transforme en grandeur physique.';
+      $('scl').textContent =
+        '// ' + nom + ' (' + s.nom + ') : valeur brute -> ' + (u || 'unité') + '\n' +
+        '#Norme := NORM_X(MIN := ' + s.r0 + ', VALUE := "' + id + '_Brut", MAX := ' + s.r1 + ');   // INT -> REAL 0.0…1.0\n' +
+        '"' + id + '" := SCALE_X(MIN := ' + A + ', VALUE := #Norme, MAX := ' + B + ');   // REAL en ' + (u || 'unité') + '\n\n' +
+        '// "' + id + '_Brut" : INT sur l\u2019entrée analogique (%IW…)';
+    } else {
+      $('scl-intro').textContent = 'Pour une sortie : NORM_X ramène la consigne physique entre 0,0 et 1,0, puis SCALE_X la transforme en valeur brute pour la sortie analogique.';
+      $('scl').textContent =
+        '// ' + nom + ' (' + s.nom + ') : consigne en ' + (u || 'unité') + ' -> valeur brute\n' +
+        '#Norme := NORM_X(MIN := ' + A + ', VALUE := "' + id + '_Consigne", MAX := ' + B + ');   // REAL -> 0.0…1.0\n' +
+        '"' + id + '_Brut" := SCALE_X(MIN := ' + s.r0 + ', VALUE := #Norme, MAX := ' + s.r1 + ');   // INT pour %QW…\n\n' +
+        '// Pense à limiter la consigne entre ' + fmt(a) + ' et ' + fmt(b) + ' avant le calcul (LIMIT).';
+    }
+  }
+
+  function dessiner(s, a, b, brut, phys, nom, u) {
+    var W = 600, H = 300, ml = 80, mr = 30, mt = 34, mb = 56;
+    var xr0 = Math.min(s.r0, brut, s.r1), xr1 = Math.max(s.r1, brut, s.r0);
+    var yp0 = Math.min(a, b, phys), yp1 = Math.max(a, b, phys);
+    if (yp1 === yp0) yp1 = yp0 + 1;
+    var X = function (r) { return ml + (r - xr0) / (xr1 - xr0) * (W - ml - mr); };
+    var Y = function (p) { return H - mb - (p - yp0) / (yp1 - yp0) * (H - mt - mb); };
+    var t = '<g font-family="IBM Plex Mono,monospace" font-size="16" fill="var(--muted)">';
+    t += '<path d="M' + ml + ' ' + mt + 'V' + (H - mb) + 'H' + (W - mr) + '" stroke="var(--ink)" stroke-width="1.5" fill="none"/>';
+    [s.r0, (s.r0 + s.r1) / 2, s.r1].forEach(function (r) { t += '<path d="M' + X(r) + ' ' + mt + 'V' + (H - mb) + '" stroke="var(--grid)"/><text x="' + X(r) + '" y="' + (H - mb + 20) + '" text-anchor="middle">' + fmt(r, 0) + '</text>'; });
+    [a, b].forEach(function (p) { t += '<path d="M' + ml + ' ' + Y(p) + 'H' + (W - mr) + '" stroke="var(--grid)"/><text x="' + (ml - 6) + '" y="' + (Y(p) + 4) + '" text-anchor="end">' + fmt(p) + '</text>'; });
+    t += '<text x="' + ((ml + W - mr) / 2) + '" y="' + (H - 10) + '" text-anchor="middle" fill="var(--ink2)">valeur brute</text>';
+    t += '<text x="8" y="' + (mt - 14) + '" fill="var(--ink2)">' + esc(u || nom) + '</text>';
+    t += '</g>';
+    t += '<path d="M' + X(s.r0) + ' ' + Y(a) + 'L' + X(s.r1) + ' ' + Y(b) + '" stroke="var(--accent)" stroke-width="3"/>';
+    var px = X(brut), py = Y(phys);
+    t += '<path d="M' + px + ' ' + (H - mb) + 'V' + py + 'H' + ml + '" stroke="var(--ink2)" stroke-dasharray="4 4" fill="none"/>';
+    t += '<circle cx="' + px + '" cy="' + py + '" r="7" fill="var(--accent)" stroke="var(--panel)" stroke-width="2"/>';
+    $('plot').innerHTML = t;
+    $('plot').setAttribute('aria-label', 'Droite de mise à l\u2019échelle. Point : valeur brute ' + fmt(Math.round(brut), 0) + ', ' + nom + ' ' + fmt(phys) + ' ' + u + '.');
+  }
+
+  calc();
+})();
+</script>
+</body>
+</html>

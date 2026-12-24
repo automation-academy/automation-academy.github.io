@@ -1,31 +1,32 @@
 # Automation Academy
 
-Site statique d'aides et d'outils interactifs pour les apprentis automaticiens. Premier thème : les jumeaux numériques.
+Site statique d'aides et d'outils interactifs pour les apprentis automaticiens, en trois rubriques : jumeaux numériques, programmation API, programmation HMI.
 
 Adresse (GitHub Pages) : https://automation-academy.github.io/
 
 ## Structure
 
 ```
-index.html                         Accueil : recherche, filtres, cartes des ressources
+index.html                         Accueil : trois rubriques et recherche dans tout le site
 assets/css/site.css                Style commun (clair et sombre, mobile)
-assets/js/site.js                  Menu mobile, sommaire, quiz
-assets/js/catalogue.js             Liste des ressources affichées sur l'accueil
-assets/img/favicon.svg
+assets/js/site.js                  Menu mobile, sommaire, vignettes, quiz
+assets/js/catalogue.js             Pages trouvées par la recherche, et vignettes
 jumeaux-numeriques/
-  index.html                       Page du thème
-  comprendre.html                  Aide : modèle, ombre, jumeau ; TIA Portal, PLCSIM Advanced, SIMIT ; méthode
-  simulateur-convoyeur.html        Outil : convoyeur avec éjecteur (forçage, cycle, chronogramme, défaut mystère)
-  mise-a-echelle.html              Outil : valeur brute 0…27 648 <-> grandeur physique, code SCL
-  cuve-comprendre.html             Aide : niveau d'une cuve (bilan, Torricelli, équilibre, τ), pistes SCL et SIMIT
-  simulateur-cuve.html             Outil : cuve avec vanne d'entrée et de sortie, pas de calcul réglable
+  index.html                       Deux dossiers : Projets, Qu'est-ce qu'un jumeau numérique ?
+  projets/                         Les 16 projets
+  elements/, fonctions/            Pages partagées par les projets (rangées dans Projets)
+  explications/index.html          Dossier des explications ; ses pages sont restées à leur ancienne adresse :
+  comprendre.html, simulateur-convoyeur.html, cuve-comprendre.html, simulateur-cuve.html, derivee.html, integrale.html
+  mise-a-echelle.html              Renvoi vers programmation-api/
+programmation-api/                 Mise à l'échelle analogique
+programmation-hmi/                 Aide WinCC Unified en sept pages, sans citer de projet
 ```
 
 ## Ajouter une page
 
-1. Copier une page existante du même genre (aide ou outil) dans le dossier du thème.
+1. Copier une page existante du même genre (aide ou outil) dans le dossier de la rubrique.
 2. Ajouter un bloc dans `assets/js/catalogue.js` (titre, résumé, lien, type, thème, mots-clés, vignette).
-3. Pour un nouveau thème, l'ajouter aussi à `AA_THEMES` dans le même fichier.
+3. Ajouter un lien dans la page d'entrée de la rubrique. Pour une nouvelle rubrique, l'ajouter aussi au menu et à `AA_THEMES` dans le même fichier.
 
 La couleur d'accent se change à un seul endroit : `--accent` dans `assets/css/site.css`.
 

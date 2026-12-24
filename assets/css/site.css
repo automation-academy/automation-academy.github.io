@@ -101,6 +101,19 @@ a.tcard:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.08);
 .section-title h2{margin:0;font-size:26px}
 .section-title a{margin-left:auto;font-size:14px}
 
+/* Grandes entrées de l'accueil et des rubriques */
+.entrees{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.entrees .tcard h2{font-size:24px;margin:0}
+.entrees .tcard p{font-size:15px}
+@media (max-width:600px){
+  .entrees{grid-template-columns:1fr}
+  .entrees .tcard{flex-direction:row}
+  .entrees .tcard .thumb{flex:0 0 112px;aspect-ratio:auto;border-bottom:0;border-right:1px solid var(--line);display:grid;align-items:center}
+  .entrees .tcard .thumb svg{height:auto}
+  .entrees .tcard .body{align-content:center}
+  .entrees .tcard h2{font-size:21px}
+}
+
 /* ---------- Pages d'aide ---------- */
 .doc{display:grid;grid-template-columns:230px minmax(0,1fr);gap:28px;align-items:start;margin-top:10px}
 .toc{position:sticky;top:70px;font-size:14px}
@@ -245,3 +258,20 @@ details.proj summary{padding:4px 0}
 details.proj summary b:first-child{font-weight:600}
 details.proj .rep{font:500 12px var(--mono);color:var(--muted);margin:6px 0}
 details.proj .tbl-wrap{margin:10px 0}
+
+/* Aide HMI : essais interactifs, pastilles de couleur, ligne d'alarme */
+.demo{border:1px solid var(--accent);border-radius:10px;padding:14px 16px;margin:14px 0;display:grid;gap:12px}
+.demo p{margin:0}
+.demo svg{display:block;width:100%;max-width:520px;height:auto}
+.demo input[type=range]{padding:0;accent-color:var(--accent);height:32px}
+.demo .btns{display:flex;flex-wrap:wrap;gap:10px}
+.demo .btn{touch-action:none;user-select:none;-webkit-user-select:none}
+.demo .btn[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.pastille{display:inline-block;width:18px;height:18px;border-radius:4px;border:1px solid var(--line);vertical-align:-4px;margin-right:8px}
+.alarme{border-radius:6px;padding:10px 12px;background:var(--soft);color:var(--ink2)}
+.alarme.on{background:var(--ko-soft);color:var(--ko);font-weight:600}
+.alarme.vue{background:var(--ko-soft);color:var(--ink)}
+.hmi .formula,.hmi pre{white-space:pre-wrap;overflow-wrap:anywhere}
+.hmi .formula{white-space:normal}
+.hmi .steps+.note,.hmi .tbl-wrap+.note,.hmi .demo+.note,.hmi .steps+.tbl-wrap,.hmi figure+.formula{margin-top:14px}
+.entrees .tcard .body{align-content:start}

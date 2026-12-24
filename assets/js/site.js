@@ -12,6 +12,13 @@
     el.textContent = new Date().getFullYear();
   });
 
+  /* Vignettes des cartes d'entrée : <span class="thumb" data-thumb="nom">, dessins dans catalogue.js. */
+  document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('[data-thumb]').forEach(function (el) {
+      el.innerHTML = (window.AA_THUMBS || {})[el.dataset.thumb] || '';
+    });
+  });
+
   /* Sommaire des pages d'aide : surligne la section visible, referme le sommaire mobile après un clic. */
   var toc = document.querySelector('.toc');
   if (toc && 'IntersectionObserver' in window) {
