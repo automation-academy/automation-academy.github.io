@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Montrer l&#x27;évolution d&#x27;une mesure avec une courbe : réglage des axes et lecture.">
+<meta name="theme-color" content="#111518">
+<title>Courbes · Automation Academy</title>
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script src="../assets/js/site.js" defer></script>
+</head>
+<body>
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="../"><span class="brand-mark">AA</span>Automation Academy</a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav">
+      <a href="../">Accueil</a>
+      <a href="../jumeaux-numeriques/">Jumeaux numériques</a>
+      <a href="../programmation-api/">Programmation API</a>
+      <a href="../programmation-hmi/" aria-current="page">Programmation HMI</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="crumbs"><a href="../">Accueil</a> / <a href="./">Programmation HMI</a> / Courbes</p>
+  <header class="page-head">
+    <p class="kicker">Aide HMI 6/7 · environ 5 minutes</p>
+    <h1>Courbes</h1>
+    <p>Un nombre dit où l'on en est. Une courbe dit d'où l'on vient et où l'on va : indispensable pour une température, un niveau ou une régulation.</p>
+  </header>
+  <div class="doc"><aside class="toc"><details open><summary>Sommaire</summary><strong>Sommaire</strong><ol><li><a href="#quand">Quand utiliser une courbe ?</a></li><li><a href="#creer">Placer la courbe</a></li><li><a href="#axe">Choisir l&#x27;échelle</a></li><li><a href="#lire">La rendre utile</a></li><li><a href="#quiz">Teste-toi</a></li></ol></details></aside><article class="article">
+<section class="hmi" id="quand"><h2>1. Quand utiliser une courbe ?</h2>
+<ul><li>La grandeur change lentement : température, niveau, pression.</li><li>On règle quelque chose : la courbe montre un dépassement ou une oscillation.</li><li>On cherche une panne : la courbe montre quand cela a commencé.</li></ul><p>Pour un état tout ou rien ou un compteur, un voyant ou un champ suffit.</p></section>
+<section class="hmi" id="creer"><h2>2. Placer la courbe</h2>
+<ol class="steps"><li>Tire un <span class="ui">Trend control</span> (palette <span class="ui">Controls</span>) et donne-lui au moins la moitié de la vue.</li><li><span class="ui">Trend areas</span> › <span class="ui">Trends</span> › <span class="ui">Data source Y</span> : choisis la variable à tracer.</li><li><span class="ui">Left value axes</span> : désactive <span class="ui">AutoRange</span> et <span class="ui">AutoScaling</span>.</li><li>Règle <span class="ui">BeginValue</span>, <span class="ui">EndValue</span> et <span class="ui">DivisionCount</span>.</li><li>Laisse <span class="ui">Online</span> sur <span class="ui">True</span> : la courbe avance toute seule.</li></ol></section>
+<section class="hmi" id="axe"><h2>3. Choisir l'échelle</h2>
+<p>Avec une échelle automatique, un petit bruit de 0,2 °C remplit tout l'écran et fait peur pour rien. Une échelle <b>fixe</b> permet de comparer deux essais.</p><div class="note"><b>Exemple</b>Température de 20 à 80 °C, 6 divisions : (80 − 20) / 6 = 10. Un trait tous les 10 °C, facile à lire.</div><p>Prends la plage utile de la mesure avec un peu de marge, et des traits sur des nombres ronds.</p></section>
+<section class="hmi" id="lire"><h2>4. La rendre utile</h2>
+<ul><li>Écris au-dessus ce qui est tracé, avec l'unité.</li><li>Trace la <b>consigne</b> avec la mesure : l'écart se voit immédiatement.</li><li>Trois ou quatre courbes au maximum, de couleurs bien différentes, avec une légende.</li><li>Garde la valeur actuelle dans un champ, à côté.</li></ul></section>
+<section class="hmi" id="quiz"><h2>5. Teste-toi</h2>
+<div class="quiz"><div class="q" data-ok="1" data-yes="Juste : 10 / 2 = 5." data-no="Non : divise la plage par l'écart entre deux traits."><p>Axe de 0 à 10 bar, un trait tous les 2 bar. Combien de divisions ?</p><div class="opts"><button>2</button><button>5</button><button>10</button></div><p class="fb" aria-live="polite"></p></div></div></section>
+<div class="next"><a class="btn primary" href="simuler-tester.html">Suite : Compiler, simuler, tester →</a><a class="btn" href="./">← Toute l'aide HMI</a></div>
+  </article></div>
+</main>
+
+<footer class="foot"><div class="wrap"><span>© <span data-year></span> Automation Academy</span><a href="../">Accueil</a></div></footer>
+</body>
+</html>

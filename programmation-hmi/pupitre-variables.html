@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Ajouter le pupitre, le relier à l&#x27;API, préparer le bloc d&#x27;échange et créer les variables HMI.">
+<meta name="theme-color" content="#111518">
+<title>Pupitre, liaison et variables · Automation Academy</title>
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script src="../assets/js/site.js" defer></script>
+</head>
+<body>
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="../"><span class="brand-mark">AA</span>Automation Academy</a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav">
+      <a href="../">Accueil</a>
+      <a href="../jumeaux-numeriques/">Jumeaux numériques</a>
+      <a href="../programmation-api/">Programmation API</a>
+      <a href="../programmation-hmi/" aria-current="page">Programmation HMI</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="crumbs"><a href="../">Accueil</a> / <a href="./">Programmation HMI</a> / Pupitre, liaison et variables</p>
+  <header class="page-head">
+    <p class="kicker">Aide HMI 1/7 · environ 15 minutes</p>
+    <h1>Pupitre, liaison et variables</h1>
+    <p>Avant de dessiner la première vue, le pupitre doit pouvoir parler à l'API. C'est la base : si une variable est mal reliée, l'écran ne montrera rien de juste.</p>
+  </header>
+  <div class="doc"><aside class="toc"><details open><summary>Sommaire</summary><strong>Sommaire</strong><ol><li><a href="#principe">Le principe</a></li><li><a href="#pupitre">Ajouter le pupitre</a></li><li><a href="#liaison">Relier le pupitre à l&#x27;API</a></li><li><a href="#echange">Préparer un bloc d&#x27;échange dans l&#x27;API</a></li><li><a href="#variables">Créer une variable HMI</a></li><li><a href="#echelle">Convertir une valeur en position</a></li><li><a href="#pieges">Erreurs fréquentes</a></li><li><a href="#quiz">Teste-toi</a></li></ol></details></aside><article class="article">
+<section class="hmi" id="principe"><h2>1. Le principe</h2>
+<p class="lead-box">Le pupitre <b>montre</b> et <b>demande</b>. L'API <b>décide</b>.</p>
+<p>Un HMI ne commande jamais un moteur directement. Il écrit une demande dans une variable de l'API ; le programme vérifie le mode, les sécurités et les conditions, puis agit ou refuse.</p>
+<figure><svg viewBox="0 0 340 250" style="max-width:420px" role="img" aria-label="Le pupitre envoie commandes et consignes au bloc d'échange de l'API ; l'API renvoie états et mesures">
+<defs><marker id="fl" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="var(--ink)"/></marker></defs>
+<g font-family="IBM Plex Sans,sans-serif" text-anchor="middle" fill="var(--ink)"><rect x="70" y="4" width="200" height="48" rx="8" fill="var(--panel)" stroke="var(--ink)" stroke-width="2"/><text x="170" y="34" font-size="17" font-weight="600">Pupitre</text>
+<path d="M130 54V128M210 128V56" stroke="var(--ink)" stroke-width="2" marker-end="url(#fl)"/>
+<g font-size="14" fill="var(--ink2)"><text x="122" y="86" text-anchor="end">commandes,</text><text x="122" y="104" text-anchor="end">consignes</text><text x="218" y="86" text-anchor="start">états,</text><text x="218" y="104" text-anchor="start">mesures</text></g>
+<rect x="4" y="132" width="332" height="114" rx="8" fill="var(--panel)" stroke="var(--ink)" stroke-width="2"/><rect x="70" y="142" width="200" height="34" rx="6" fill="var(--accent)"/><text x="170" y="164" font-size="15" fill="var(--accent-ink)">bloc d'échange (DB)</text>
+<rect x="70" y="186" width="200" height="30" rx="6" fill="var(--soft)" stroke="var(--ink)"/><text x="170" y="206" font-size="15">programme</text><text x="170" y="237" font-size="16" font-weight="600">API</text></g></svg></figure></section>
+<section class="hmi" id="pupitre"><h2>2. Ajouter le pupitre</h2>
+<ol class="steps"><li>Dans l'arbre du projet, double-clique <span class="ui">Add new device</span>.</li><li>Choisis <span class="ui">HMI</span>, la famille (par exemple <span class="ui">SIMATIC Unified Comfort Panel</span>), la taille, puis le numéro d'article et la version <b>exacts</b> de ton pupitre.</li><li>Donne un nom clair à l'appareil. Décoche <span class="ui">Start device wizard</span> si tu veux construire toi-même les vues et la liaison.</li><li>Repère le runtime de l'appareil dans l'arbre (par exemple <span class="ui">HMI_RT_1</span>) : toute la suite se fait là.</li></ol><div class="note"><b>Note la taille de l'écran</b>Un pupitre 7 pouces Unified Comfort affiche 800 × 480 pixels. Tu en auras besoin pour toutes tes vues.</div></section>
+<section class="hmi" id="liaison"><h2>3. Relier le pupitre à l'API</h2>
+<ol class="steps"><li>Ouvre <span class="ui">Devices &amp; networks</span>, onglet <span class="ui">Network view</span>.</li><li>Tire l'interface PROFINET de l'API sur celle du pupitre : le sous-réseau apparaît.</li><li>Clique <span class="ui">Connections</span>, choisis <span class="ui">HMI connection</span>, puis tire à nouveau de l'API vers le pupitre.</li><li>Contrôle dans le runtime, sous <span class="ui">Connections</span> : la liaison existe et son partenaire est le bon API.</li></ol><div class="note"><b>Deux liens différents</b>Le câble réseau ne suffit pas. Sans la liaison HMI, les variables ne trouvent pas l'API.</div></section>
+<section class="hmi" id="echange"><h2>4. Préparer un bloc d'échange dans l'API</h2>
+<p>Regroupe ce que le pupitre lit et écrit dans un bloc de données réservé au HMI. Le programme reste lisible, et tu sais tout de suite qui écrit quoi.</p><div class="tbl-wrap"><table class="tbl cards"><thead><tr><th>Groupe</th><th>Qui écrit ?</th><th>Exemple</th><th>Type</th></tr></thead><tbody><tr><td><b>Commandes</b></td><td data-label="Qui écrit ?">Le pupitre</td><td data-label="Exemple"><code>Mx_CmdRemplir</code></td><td data-label="Type">Bool</td></tr><tr><td><b>Consignes</b></td><td data-label="Qui écrit ?">Le pupitre</td><td data-label="Exemple"><code>Mr_ConsigneTemperature</code></td><td data-label="Type">Real</td></tr><tr><td><b>États et défauts</b></td><td data-label="Qui écrit ?">L'API</td><td data-label="Exemple"><code>Mx_ModeManuel</code>, <code>Mx_DefautPompe</code></td><td data-label="Type">Bool</td></tr><tr><td><b>Mesures et compteurs</b></td><td data-label="Qui écrit ?">L'API</td><td data-label="Exemple"><code>Mr_Temperature</code>, <code>Mdi_Pieces</code></td><td data-label="Type">Real, DInt</td></tr></tbody></table></div><div class="note"><b>Règle</b>Une variable a un seul auteur. Si le pupitre et le programme écrivent la même variable, l'un efface l'autre. Seule exception voulue : l'API qui remet une demande à 0 après l'avoir traitée.</div></section>
+<section class="hmi" id="variables"><h2>5. Créer une variable HMI</h2>
+<ol class="steps"><li>Ouvre <span class="ui">HMI tags</span>, puis la table de variables.</li><li>Dans la ligne <span class="ui">&lt;Add new&gt;</span>, écris le nom. Reprends le <b>même nom que dans l'API</b> : tu t'y retrouveras dans les vues et les alarmes.</li><li>Colonne <span class="ui">Connection</span> : choisis ta liaison HMI.</li><li>Colonne <span class="ui">PLC tag</span> : bouton « … », puis choisis la variable de l'API ou du bloc de données. Le type est repris automatiquement.</li><li>Colonne <span class="ui">Acquisition cycle</span> : le rythme de lecture, par exemple <span class="ui">T500ms</span>.</li></ol><p>Pour une personne qui regarde un écran, une valeur rafraîchie deux fois par seconde suffit presque toujours. Un cycle plus court charge la communication sans rien apporter à l'œil.</p></section>
+<section class="hmi" id="echelle"><h2>6. Convertir une valeur en position</h2>
+<p>Pour déplacer un symbole à l'écran, il faut transformer une grandeur de la machine en pixels. La variable HMI sait le faire seule, avec <span class="ui">Properties</span> › <span class="ui">Linear scaling</span> : tu donnes la plage côté API et la plage côté HMI.</p>
+<div class="formula">pixels = Pmin + (valeur − Vmin) · (Pmax − Pmin) / (Vmax − Vmin)<small>Exemple : un chariot qui va de 0 à 2&nbsp;000 mm, dessiné entre 40 et 440 pixels.</small></div>
+<div class="demo"><label class="f" for="pos">Position du chariot dans l'API<input id="pos" type="range" min="0" max="2000" step="50" value="500"></label>
+<svg viewBox="0 0 520 90" role="img" aria-label="Chariot déplacé par la mise à l'échelle"><path d="M40 70H480" stroke="var(--ink2)" stroke-width="4"/><g id="chariot"><rect y="34" width="40" height="28" rx="4" fill="var(--accent)"/></g></svg>
+<p id="posres" aria-live="polite"></p></div>
+<p>Crée pour cela une <b>deuxième</b> variable HMI reliée à la même variable de l'API : l'une affiche la valeur, l'autre donne la position. Relie ensuite la propriété <span class="ui">Left</span> du symbole à la variable convertie.</p></section>
+<section class="hmi" id="pieges"><h2>7. Erreurs fréquentes</h2>
+<div class="tbl-wrap"><table class="tbl cards"><thead><tr><th>Ce que tu observes</th><th>Cause probable</th></tr></thead><tbody><tr><td>Aucune valeur ne s'affiche.</td><td data-label="Cause probable">Liaison absente ou mauvais partenaire, API en STOP, ou programme non chargé.</td></tr><tr><td>Une seule valeur manque.</td><td data-label="Cause probable">Colonne <span class="ui">PLC tag</span> vide, ou variable renommée dans l'API.</td></tr><tr><td>La variable d'un DB est introuvable dans la liste.</td><td data-label="Cause probable">Dans le DB, l'accès depuis le HMI n'est pas coché pour cette variable.</td></tr><tr><td>La valeur revient toute seule à l'ancienne.</td><td data-label="Cause probable">Le programme écrit la même variable à chaque cycle.</td></tr><tr><td>Le symbole sort de l'écran.</td><td data-label="Cause probable">Plages inversées ou oubliées dans la mise à l'échelle linéaire.</td></tr></tbody></table></div></section>
+<section class="hmi" id="quiz"><h2>8. Teste-toi</h2>
+<div class="quiz"><div class="q" data-ok="1" data-yes="Juste : le programme vérifie les conditions, puis commande la sortie." data-no="Non : relis le principe."><p>L'opérateur appuie sur « Démarrer la pompe ». Que doit écrire le pupitre ?</p><div class="opts"><button>La sortie de la pompe</button><button>Une demande dans le bloc d'échange</button><button>Le défaut de la pompe</button></div><p class="fb" aria-live="polite"></p></div><div class="q" data-ok="1" data-yes="Juste : la moitié de 400 pixels, plus les 40 du départ." data-no="Non : n'oublie pas la position de départ."><p>Avec la conversion ci-dessus (0…2&nbsp;000 mm vers 40…440 pixels), où se place le chariot à 1&nbsp;000 mm ?</p><div class="opts"><button>200</button><button>240</button><button>440</button></div><p class="fb" aria-live="polite"></p></div></div></section>
+<div class="next"><a class="btn primary" href="vues-navigation.html">Suite : Vues et navigation →</a><a class="btn" href="./">← Toute l'aide HMI</a></div>
+  </article></div>
+</main>
+
+<footer class="foot"><div class="wrap"><span>© <span data-year></span> Automation Academy</span><a href="../">Accueil</a></div></footer>
+<script>
+(function(){var p=document.getElementById('pos'),c=document.getElementById('chariot'),r=document.getElementById('posres');
+function m(){var x=40+p.value*400/2000;c.setAttribute('transform','translate('+x+' 0)');r.textContent=p.value+' mm dans l\u2019API → '+x+' pixels à l\u2019écran';}
+p.addEventListener('input',m);m();})();
+</script>
+</body>
+</html>

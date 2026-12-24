@@ -16,14 +16,16 @@
     <a class="brand" href="../../"><span class="brand-mark">AA</span>Automation Academy</a>
     <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
     <nav id="nav">
-      <a href="../../">Tous les outils</a>
-      <a href="../" aria-current="page">Jumeaux numériques</a>
+      <a href="../../">Accueil</a>
+      <a href="../../jumeaux-numeriques/" aria-current="page">Jumeaux numériques</a>
+      <a href="../../programmation-api/">Programmation API</a>
+      <a href="../../programmation-hmi/">Programmation HMI</a>
     </nav>
   </div>
 </header>
 
 <main class="wrap">
-  <p class="crumbs"><a href="../../">Accueil</a> / <a href="../">Jumeaux numériques</a> / <a href="index.html">Éléments</a> / Vanne motorisée ou modulante</p>
+  <p class="crumbs"><a href="../../">Accueil</a> / <a href="../">Jumeaux numériques</a> / <a href="../projets/">Projets</a> / <a href="index.html">Éléments</a> / Vanne motorisée ou modulante</p>
   <header class="page-head">
     <p class="kicker">Élément · Vanne motorisée ou modulante</p>
     <h1>Une vanne motorisée : course, position et débit</h1>
@@ -83,10 +85,10 @@
 <section id="animer"><h2>8. L'animer dans SIMIT</h2>
 <p>Pour que la vue montre ce qui se passe. Les réglages propres à chaque projet sont dans la partie 2. Les animations se placent dans le diagramme de la vue, jamais dans une macro ; elles lisent les sorties du modèle.</p>
 <div class="tbl-wrap"><table class="tbl cards"><thead><tr><th>Objet</th><th>Animation</th><th>Signal</th><th>Réglage</th></tr></thead><tbody><tr><td>Corps de la vanne</td><td data-label="Animation"><a class="fchip anim" href="../fonctions/image-change.html">Image change</a></td><td data-label="Signal">fin de course « ouverte »</td><td data-label="Réglage">images vanne fermée / ouverte</td></tr><tr><td>Volant ou papillon</td><td data-label="Animation"><a class="fchip anim" href="../fonctions/rotation.html">Rotation</a></td><td data-label="Signal">la position (0 à 100 %)</td><td data-label="Réglage">Start value 0, End value 100, Rotation angle 90, centre 50 / 50</td></tr><tr><td>Ouverture</td><td data-label="Animation"><a class="fchip ui" href="../fonctions/bar-graph-display.html">Bar graph display</a></td><td data-label="Signal">la position</td><td data-label="Réglage">Start value 0, End value 100</td></tr><tr><td>Jet de liquide</td><td data-label="Animation"><a class="fchip anim" href="../fonctions/visibility.html">Visibility</a></td><td data-label="Signal">débit non nul</td><td data-label="Réglage">Rectangle bleu sous la vanne</td></tr></tbody></table></div>
-<div class="note"><b>Ajouter une animation</b>Dessine l'objet avec les <span class="ui">Graphic tools</span> (souvent un <span class="ui">Rectangle</span>, qui peut contenir une image PNG). Sélectionne-le, puis dans ses propriétés : <span class="ui">Animations</span> → <span class="ui">New animation</span> → choisis le type → <span class="ui">OK</span>. Dans <span class="ui">Signal</span>, cherche le signal avec le bouton jumelles ou glisse-le depuis la task card <span class="ui">Signals</span>. Fiches : <a class="fchip anim" href="../fonctions/movement.html">Movement</a> · <a class="fchip anim" href="../fonctions/rotation.html">Rotation</a> · <a class="fchip anim" href="../fonctions/scaling.html">Scaling</a> · <a class="fchip anim" href="../fonctions/visibility.html">Visibility</a> · <a class="fchip anim" href="../fonctions/image-change.html">Image change</a>.</div></section><section><h2>Pour continuer</h2><div class="next"><a class="btn" href="index.html">← Tous les éléments</a><a class="btn" href="../index.html#projets">Les projets</a></div></section>
+<div class="note"><b>Ajouter une animation</b>Dessine l'objet avec les <span class="ui">Graphic tools</span> (souvent un <span class="ui">Rectangle</span>, qui peut contenir une image PNG). Sélectionne-le, puis dans ses propriétés : <span class="ui">Animations</span> → <span class="ui">New animation</span> → choisis le type → <span class="ui">OK</span>. Dans <span class="ui">Signal</span>, cherche le signal avec le bouton jumelles ou glisse-le depuis la task card <span class="ui">Signals</span>. Fiches : <a class="fchip anim" href="../fonctions/movement.html">Movement</a> · <a class="fchip anim" href="../fonctions/rotation.html">Rotation</a> · <a class="fchip anim" href="../fonctions/scaling.html">Scaling</a> · <a class="fchip anim" href="../fonctions/visibility.html">Visibility</a> · <a class="fchip anim" href="../fonctions/image-change.html">Image change</a>.</div></section><section><h2>Pour continuer</h2><div class="next"><a class="btn" href="index.html">← Tous les éléments</a><a class="btn" href="../projets/index.html">Les projets</a></div></section>
   </article></div>
 </main>
 
-<footer class="foot"><div class="wrap"><span>© <span data-year></span> Automation Academy</span><a href="../../">Tous les outils</a></div></footer>
+<footer class="foot"><div class="wrap"><span>© <span data-year></span> Automation Academy</span><a href="../../">Accueil</a></div></footer>
 </body>
 </html>

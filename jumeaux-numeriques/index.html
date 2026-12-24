@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Jumeaux numériques : aides et outils pour comprendre et pratiquer la mise en service virtuelle.">
+<meta name="description" content="Jumeaux numériques : les 16 projets et les explications.">
 <meta name="theme-color" content="#111518">
 <title>Jumeaux numériques · Automation Academy</title>
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
@@ -17,8 +17,10 @@
     <a class="brand" href="../"><span class="brand-mark">AA</span>Automation Academy</a>
     <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
     <nav id="nav">
-      <a href="../">Tous les outils</a>
-      <a href="./" aria-current="page">Jumeaux numériques</a>
+      <a href="../">Accueil</a>
+      <a href="../jumeaux-numeriques/" aria-current="page">Jumeaux numériques</a>
+      <a href="../programmation-api/">Programmation API</a>
+      <a href="../programmation-hmi/">Programmation HMI</a>
     </nav>
   </div>
 </header>
@@ -26,87 +28,16 @@
 <main class="wrap">
   <p class="crumbs"><a href="../">Accueil</a> / Jumeaux numériques</p>
   <header class="page-head">
-    <p class="kicker">Thème 1</p>
+    <p class="kicker">Rubrique</p>
     <h1>Jumeaux numériques</h1>
-    <p>Un jumeau numérique est une copie virtuelle d'une machine qui réagit comme la vraie. Il permet de tester un programme d'automate avant de toucher l'installation : c'est la mise en service virtuelle.</p>
+    <p>Un jumeau numérique est une copie virtuelle d'une machine qui réagit comme la vraie. Il permet de tester un programme d'automate avant de toucher l'installation.</p>
   </header>
-
-  <div class="section-title"><h2>Par où commencer ?</h2></div>
-  <ol class="steps card" style="padding:18px 20px">
-    <li><b>Lire l'aide</b> <a href="comprendre.html">Comprendre les jumeaux numériques</a> : le vocabulaire, la chaîne TIA Portal, PLCSIM Advanced, SIMIT, et la méthode.</li>
-    <li><b>Jouer l'automate</b> dans le <a href="simulateur-convoyeur.html">simulateur du convoyeur</a> : force les sorties à la main et regarde les capteurs répondre.</li>
-    <li><b>Lancer le cycle</b> automatique, puis activer un défaut caché et le diagnostiquer avec le chronogramme.</li>
-    <li><b>Comprendre une cuve</b> : lis <a href="cuve-comprendre.html">le niveau d'une cuve</a>, puis joue avec le <a href="simulateur-cuve.html">simulateur de cuve</a>.</li>
-    <li><b>Pas peur des maths</b> : <a href="derivee.html">la dérivée</a> et <a href="integrale.html">l'intégrale</a> expliquées avec la cuve de la brasserie.</li>
-    <li><b>Vérifier tes signaux analogiques</b> avec la <a href="mise-a-echelle.html">mise à l'échelle</a> avant de les relier au modèle.</li>
-  </ol>
-
-  <div class="section-title" id="projets"><h2>Projets des mandats</h2><span><a href="elements/index.html">Éléments</a> · <a href="fonctions/index.html">Fonctions SIMIT</a></span></div>
-  <p class="muted" style="margin-top:-6px">Choisis ton projet : ses éléments particuliers, la physique de chacun et les fonctions SIMIT pour le modéliser.</p>
-  <h3 style="margin:22px 0 10px">Mandats 1 à 4</h3>
-  <div class="ecards">
-    <a class="ecard" href="projets/brasserie.html"><span class="n">1</span><b>Brasserie</b><span class="rep">Mandats 1 à 4</span><span class="sci">Cuve d&#x27;eau chaude, moulin étoile-triangle, soutirage avec débitmètre, fûts et chambre froide, afficheur 7 segments.</span></a>
-    <a class="ecard" href="projets/lavage.html"><span class="n">2</span><b>Lavage</b><span class="rep">Mandats 1 à 4</span><span class="sci">Débourbeur, cuve d&#x27;eau recyclée, pompe de reprise, vanne d&#x27;appoint, pompe haute pression, véhicules et file d&#x27;attente, portique de lavage.</span></a>
-    <a class="ecard" href="projets/maison.html"><span class="n">3</span><b>Maison</b><span class="rep">Mandats 1 à 4</span><span class="sci">Store du salon, capteurs de la maison et météo, pompe de filtration, électrolyseur, compteur d&#x27;énergie, badges et personnes présentes.</span></a>
-    <a class="ecard" href="projets/manege.html"><span class="n">4</span><b>Manège</b><span class="rep">Mandats 1 à 4</span><span class="sci">Portillon, mât télescopique, passagers et tourniquets, barres de sécurité et vent, rotation du manège.</span></a>
-    <a class="ecard" href="projets/parking.html"><span class="n">5</span><b>Parking</b><span class="rep">Mandats 1 à 4</span><span class="sci">Bâche de relevage, pompes de relevage P1 et P2, réserve d&#x27;eau de lavage, vanne de la réserve, concentration de CO, ventilateur, barrières d&#x27;entrée et de sortie, véhicules, boucles et bornes.</span></a>
-    <a class="ecard" href="projets/pompage.html"><span class="n">6</span><b>Pompage</b><span class="rep">Mandats 1 à 4</span><span class="sci">Bassin de pompage, pompes de service P1 et P2, pompe d&#x27;orage P3, vanne de refoulement de P3, dégrilleur et râteau, débitmètre de refoulement.</span></a>
-    <a class="ecard" href="projets/silo.html"><span class="n">7</span><b>Silo</b><span class="rep">Mandats 1 à 4</span><span class="sci">Fosse de réception et trappe, élévateur à godets, silo, vis et trémie d&#x27;ensachage, ensacheuse, convoyeur d&#x27;accumulation et palette.</span></a>
-    <a class="ecard" href="projets/toboggan.html"><span class="n">8</span><b>Toboggan</b><span class="rep">Mandats 1 à 4</span><span class="sci">Baigneurs : file, tour et descente, bassin de réception, pompe de la piste, débit et piste mouillée.</span></a>
+  <div class="stack">
+<div class="cards entrees"><a class="tcard" id="projets" href="projets/"><span class="thumb" data-thumb="projets"></span><span class="body"><h2>Projets</h2><p>Les 16 projets des mandats, avec les éléments et les fonctions SIMIT pour les modéliser.</p></span></a><a class="tcard" href="explications/"><span class="thumb" data-thumb="comprendre"></span><span class="body"><h2>Qu'est-ce qu'un jumeau numérique ?</h2><p>Les explications : le principe, le niveau d'une cuve, la dérivée et l'intégrale, avec deux simulateurs.</p></span></a></div>
+<section class="card"><h2>Accès direct</h2><div class="next"><a class="btn" href="elements/index.html">Éléments</a><a class="btn" href="fonctions/index.html">Fonctions et animations SIMIT</a><a class="btn" href="simulateur-convoyeur.html">Simulateur du convoyeur</a><a class="btn" href="simulateur-cuve.html">Simulateur de cuve</a></div></section>
   </div>
-  <h3 style="margin:22px 0 10px">Mandats 5 à 7</h3>
-  <div class="ecards">
-    <a class="ecard" href="projets/cellule.html"><span class="n">9</span><b>Cellule</b><span class="rep">Mandats 5 à 7</span><span class="sci">Table tournante et nids, bridage, vérins de pliage, plongeur et éjecteur, bain de traitement, bac de réception.</span></a>
-    <a class="ecard" href="projets/coaster.html"><span class="n">10</span><b>Coaster</b><span class="rep">Mandats 5 à 7</span><span class="sci">Trains, blocs et freins, station : portillons et barres, lanceur hydraulique, radar de vitesse, huile du lanceur.</span></a>
-    <a class="ecard" href="projets/distributeur.html"><span class="n">11</span><b>Distributeur</b><span class="rep">Mandats 5 à 7</span><span class="sci">Carrousel et emplacements, gobelets et retrait, doseurs de poudre, eau chaude et débitmètre, chaudière.</span></a>
-    <a class="ecard" href="projets/fontaine.html"><span class="n">12</span><b>Fontaine</b><span class="rep">Mandats 5 à 7</span><span class="sci">Petits jets, grand jet central, tempo de la musique, lecteur de musique, vent, nuit et bassin.</span></a>
-    <a class="ecard" href="projets/reacteur.html"><span class="n">13</span><b>Réacteur</b><span class="rep">Mandats 5 à 7</span><span class="sci">Vannes de dosage et de vidange, débitmètres A, B et C, cuve du réacteur, agitateur, température et réaction.</span></a>
-    <a class="ecard" href="projets/robot.html"><span class="n">14</span><b>Robot</b><span class="rep">Mandats 5 à 7</span><span class="sci">Robot portique, machines-outils 1 à 3, portes et étaux, convoyeur d&#x27;entrée et palette, air comprimé.</span></a>
-    <a class="ecard" href="projets/serre.html"><span class="n">15</span><b>Serre</b><span class="rep">Mandats 5 à 7</span><span class="sci">Humidité des quatre zones, vannes des zones, pompe et pression d&#x27;arrosage, climat de la serre, ouvrant de toiture, position de l&#x27;ouvrant et anémomètre.</span></a>
-    <a class="ecard" href="projets/telesiege.html"><span class="n">16</span><b>Télésiège</b><span class="rep">Mandats 5 à 7</span><span class="sci">Câble, entraînement et frein, roues, glissement et sièges, portillons d&#x27;embarquement, skieurs, bassin de neige de culture.</span></a>
-  </div>
-
-  <div class="section-title"><h2>Aides et outils du thème</h2></div>
-  <div class="cards" id="cards"></div>
-  <noscript>
-    <ul class="noscript">
-      <li><a href="comprendre.html">Comprendre les jumeaux numériques</a></li>
-      <li><a href="simulateur-convoyeur.html">Simulateur : convoyeur avec éjecteur</a></li>
-      <li><a href="mise-a-echelle.html">Mise à l'échelle analogique</a></li>
-      <li><a href="cuve-comprendre.html">Le niveau d'une cuve : comment et pourquoi</a></li>
-      <li><a href="simulateur-cuve.html">Simulateur de cuve</a></li>
-      <li><a href="projets/brasserie.html">Projet : brasserie</a></li>
-      <li><a href="projets/lavage.html">Projet : lavage</a></li>
-      <li><a href="projets/maison.html">Projet : maison</a></li>
-      <li><a href="projets/manege.html">Projet : manège</a></li>
-      <li><a href="projets/parking.html">Projet : parking</a></li>
-      <li><a href="projets/pompage.html">Projet : pompage</a></li>
-      <li><a href="projets/silo.html">Projet : silo</a></li>
-      <li><a href="projets/toboggan.html">Projet : toboggan</a></li>
-      <li><a href="projets/cellule.html">Projet : cellule</a></li>
-      <li><a href="projets/coaster.html">Projet : coaster</a></li>
-      <li><a href="projets/distributeur.html">Projet : distributeur</a></li>
-      <li><a href="projets/fontaine.html">Projet : fontaine</a></li>
-      <li><a href="projets/reacteur.html">Projet : réacteur</a></li>
-      <li><a href="projets/robot.html">Projet : robot</a></li>
-      <li><a href="projets/serre.html">Projet : serre</a></li>
-      <li><a href="projets/telesiege.html">Projet : télésiège</a></li>
-      <li><a href="elements/index.html">Éléments</a></li>
-      <li><a href="fonctions/index.html">Fonctions SIMIT</a></li>
-      <li><a href="derivee.html">La dérivée</a></li>
-      <li><a href="integrale.html">L'intégrale</a></li>
-    </ul>
-  </noscript>
 </main>
 
-<footer class="foot"><div class="wrap"><span>© <span data-year></span> Automation Academy</span><a href="../">Tous les outils</a></div></footer>
-<script>
-document.addEventListener('DOMContentLoaded', function () {
-  var list = (window.AA_CATALOGUE || []).filter(function (c) { return c.theme === 'jumeaux' && !c.bientot && c.url.indexOf('/projets/') < 0; });
-  document.getElementById('cards').innerHTML = list.map(function (c) {
-    return '<a class="tcard" href="' + c.url.replace('jumeaux-numeriques/', '') + '"><span class="thumb">' + c.thumb + '</span><span class="body"><h3>' + c.titre + '</h3><p>' + c.resume + '</p><span class="tags"><span class="tag ' + c.type + '">' + (c.type === 'aide' ? 'Aide' : 'Outil') + '</span></span></span></a>';
-  }).join('');
-});
-</script>
+<footer class="foot"><div class="wrap"><span>© <span data-year></span> Automation Academy</span><a href="../">Accueil</a></div></footer>
 </body>
 </html>

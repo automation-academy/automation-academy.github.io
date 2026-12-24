@@ -2,7 +2,9 @@
    Pour ajouter une page : copier un bloc, changer les champs, et dessiner une petite vignette SVG (320×180).
    type : "aide" (page d'explication) ou "outil" (page interactive). bientot: true = carte grisée, sans lien. */
 window.AA_THEMES = [
-  { id: 'jumeaux', nom: 'Jumeaux numériques', url: 'jumeaux-numeriques/' }
+  { id: 'jumeaux', nom: 'Jumeaux numériques', url: 'jumeaux-numeriques/' },
+  { id: 'api', nom: 'Programmation API', url: 'programmation-api/' },
+  { id: 'hmi', nom: 'Programmation HMI', url: 'programmation-hmi/' }
 ];
 
 (function () {
@@ -74,6 +76,18 @@ window.AA_THEMES = [
     serre: S('<path d="M60 148V85L160 35L260 85V148Z" fill="none" stroke="var(--ink)" stroke-width="3"/><path d="M100 146V118M100 130q-14-2-14-14 14 0 14 14M100 126q14-2 14-14-14 0-14 14" stroke="var(--accent)" stroke-width="3" fill="none"/><path d="M140 146V118M140 130q-14-2-14-14 14 0 14 14M140 126q14-2 14-14-14 0-14 14" stroke="var(--accent)" stroke-width="3" fill="none"/><path d="M180 146V118M180 130q-14-2-14-14 14 0 14 14M180 126q14-2 14-14-14 0-14 14" stroke="var(--accent)" stroke-width="3" fill="none"/><path d="M220 146V118M220 130q-14-2-14-14 14 0 14 14M220 126q14-2 14-14-14 0-14 14" stroke="var(--accent)" stroke-width="3" fill="none"/>'),
     telesiege: S('<path d="M20 105L300 35M95 86V112M200 60V86" fill="none" stroke="var(--ink)" stroke-width="3"/><rect x="75" y="112" width="40" height="20" rx="4" fill="var(--accent)" stroke="var(--ink)" stroke-width="3"/><rect x="180" y="86" width="40" height="20" rx="4" fill="var(--panel)" stroke="var(--ink)" stroke-width="3"/><path d="M20 150L110 135L300 90V150Z" fill="var(--line)"/>'),
     /* fin projets */
+    /* rubriques */
+    'projets': S('<path d="M50 62V44H120L134 60H270V146H50Z" fill="var(--panel)" stroke="var(--ink)" stroke-width="3"/><rect x="74" y="84" width="46" height="38" rx="4" fill="var(--accent)" stroke="var(--ink)" stroke-width="3"/><rect x="137" y="84" width="46" height="38" rx="4" fill="var(--panel)" stroke="var(--ink)" stroke-width="3"/><rect x="200" y="84" width="46" height="38" rx="4" fill="var(--panel)" stroke="var(--ink)" stroke-width="3"/>'),
+    'api': S('<rect x="60" y="34" width="52" height="112" rx="5" fill="var(--accent)" stroke="var(--ink)" stroke-width="3"/><rect x="118" y="34" width="38" height="112" rx="5" fill="var(--panel)" stroke="var(--ink)" stroke-width="3"/><rect x="162" y="34" width="38" height="112" rx="5" fill="var(--panel)" stroke="var(--ink)" stroke-width="3"/><rect x="206" y="34" width="38" height="112" rx="5" fill="var(--panel)" stroke="var(--ink)" stroke-width="3"/><path d="M50 152H270" stroke="var(--ink)" stroke-width="4"/><circle cx="130" cy="52" r="4" fill="var(--ok)"/><circle cx="130" cy="68" r="4" fill="var(--muted)"/><circle cx="130" cy="84" r="4" fill="var(--ok)"/><circle cx="144" cy="52" r="4" fill="var(--ok)"/><circle cx="144" cy="68" r="4" fill="var(--ok)"/><circle cx="144" cy="84" r="4" fill="var(--muted)"/><circle cx="174" cy="52" r="4" fill="var(--ok)"/><circle cx="174" cy="68" r="4" fill="var(--ok)"/><circle cx="174" cy="84" r="4" fill="var(--muted)"/><circle cx="188" cy="52" r="4" fill="var(--muted)"/><circle cx="188" cy="68" r="4" fill="var(--ok)"/><circle cx="188" cy="84" r="4" fill="var(--ok)"/><circle cx="218" cy="52" r="4" fill="var(--muted)"/><circle cx="218" cy="68" r="4" fill="var(--ok)"/><circle cx="218" cy="84" r="4" fill="var(--ok)"/><circle cx="232" cy="52" r="4" fill="var(--ok)"/><circle cx="232" cy="68" r="4" fill="var(--muted)"/><circle cx="232" cy="84" r="4" fill="var(--ok)"/><text x="86" y="96" font-family="IBM Plex Mono,monospace" font-size="13" text-anchor="middle" fill="var(--accent-ink)">CPU</text>'),
+    'hmi': S('<rect x="60" y="22" width="200" height="136" rx="8" fill="var(--panel)" stroke="var(--ink)" stroke-width="3"/><rect x="60" y="22" width="200" height="24" rx="8" fill="var(--ink)"/><circle cx="92" cy="72" r="10" fill="var(--ok)"/><circle cx="92" cy="104" r="10" fill="var(--muted)"/><path d="M112 72H150M112 104H150" stroke="var(--ink2)" stroke-width="4"/><path d="M170 112L190 88L208 98L240 66" fill="none" stroke="var(--accent)" stroke-width="4"/><rect x="74" y="130" width="50" height="18" rx="4" fill="var(--accent)" stroke="var(--ink)" stroke-width="3"/><rect x="135" y="130" width="50" height="18" rx="4" fill="var(--panel)" stroke="var(--ink)" stroke-width="3"/><rect x="196" y="130" width="50" height="18" rx="4" fill="var(--panel)" stroke="var(--ink)" stroke-width="3"/>'),
+    'pupitre-variables': S('<rect x="30" y="50" width="100" height="76" rx="6" fill="var(--panel)" stroke="var(--ink)" stroke-width="3"/><rect x="200" y="50" width="90" height="76" rx="6" fill="var(--accent)" stroke="var(--ink)" stroke-width="3"/><path d="M130 88H200" stroke="var(--ink)" stroke-width="4" stroke-dasharray="8 5"/><text x="80" y="93" font-family="IBM Plex Mono,monospace" font-size="13" text-anchor="middle" fill="var(--ink)">HMI</text><text x="245" y="93" font-family="IBM Plex Mono,monospace" font-size="13" text-anchor="middle" fill="var(--accent-ink)">API</text>'),
+    'vues-navigation': S('<rect x="60" y="22" width="200" height="136" rx="8" fill="var(--panel)" stroke="var(--ink)" stroke-width="3"/><path d="M60 48H260M60 128H260" stroke="var(--ink)" stroke-width="3"/><rect x="78" y="60" width="164" height="56" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2" stroke-dasharray="6 4"/><path d="M127 128V156M193 128V156" stroke="var(--ink)" stroke-width="3"/>'),
+    'afficher-etats': S('<circle cx="80" cy="62" r="18" fill="var(--ok)" stroke="var(--ink)" stroke-width="3"/><circle cx="80" cy="118" r="18" fill="var(--muted)" stroke="var(--ink)" stroke-width="3"/><path d="M116 62H170M116 118H170" stroke="var(--ink2)" stroke-width="5"/><rect x="195" y="70" width="90" height="42" rx="4" fill="var(--panel)" stroke="var(--ink)" stroke-width="3"/><text x="240" y="96" font-family="IBM Plex Mono,monospace" font-size="13" text-anchor="middle" fill="var(--ink)">47,4 °C</text>'),
+    'commander': S('<rect x="70" y="52" width="180" height="62" rx="10" fill="var(--accent)" stroke="var(--ink)" stroke-width="3"/><text x="160" y="88" font-family="IBM Plex Mono,monospace" font-size="13" text-anchor="middle" fill="var(--accent-ink)">Ouvrir</text><path d="M60 150H120V134H200V150H260" fill="none" stroke="var(--ink)" stroke-width="3"/>'),
+    'alarmes': S('<path d="M160 30L232 146H88Z" fill="var(--panel)" stroke="var(--ko)" stroke-width="5" stroke-linejoin="round"/><path d="M160 72V108" stroke="var(--ko)" stroke-width="8" stroke-linecap="round"/><circle cx="160" cy="126" r="5" fill="var(--ko)"/>'),
+    'courbes': S('<path d="M50 150H280M50 150V28" stroke="var(--ink)" stroke-width="3"/><path d="M50 66H280" stroke="var(--warn)" stroke-width="2" stroke-dasharray="7 5"/><path d="M50 146C90 146 96 48 134 48S170 76 196 68S240 66 280 66" fill="none" stroke="var(--accent)" stroke-width="4"/>'),
+    'simuler-tester': S('<rect x="60" y="22" width="200" height="136" rx="8" fill="var(--panel)" stroke="var(--ink)" stroke-width="3"/><path d="M136 62V118L188 90Z" fill="var(--accent)" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/>'),
+    /* fin rubriques */
     derivee: S(
       '<path d="M40 150H290M40 150V25" stroke="var(--ink)" stroke-width="2"/>' +
       '<path d="M40 150L120 70H200L280 110" fill="none" stroke="var(--accent)" stroke-width="3"/>' +
@@ -85,6 +99,7 @@ window.AA_THEMES = [
       '<text x="210" y="55" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="16" fill="var(--ink)">∫ Q dt</text>'),
   };
 
+  window.AA_THUMBS = thumbs;
   window.AA_CATALOGUE = [
     {
       titre: 'Comprendre les jumeaux numériques',
@@ -101,7 +116,7 @@ window.AA_THEMES = [
     {
       titre: 'Mise à l\u2019échelle analogique',
       resume: 'Convertir une valeur brute 0…27 648 en grandeur physique (et inversement), avec le calcul pas à pas et le code SCL NORM_X / SCALE_X.',
-      url: 'jumeaux-numeriques/mise-a-echelle.html', type: 'outil', theme: 'jumeaux',
+      url: 'programmation-api/mise-a-echelle.html', type: 'outil', theme: 'api',
       motsCles: 'analogique mise à l\'échelle norm_x scale_x 27648 4-20 mA 0-10 V capteur pression niveau simit', thumb: thumbs.analog
     },
     {
@@ -214,6 +229,56 @@ window.AA_THEMES = [
       motsCles: 'télésiège télésiège et bassin de neige de culture mandat câble entraînement et frein roues glissement et sièges portillons d\u2019embarquement skieurs bassin de neige de culture mesure de niveau et vitesse de la pompe pupitre de commande simit', thumb: thumbs.telesiege
     },
     /* fin projets */
+    /* rubriques */
+    {
+      titre: 'HMI : pupitre, liaison et variables',
+      resume: 'Ajouter le pupitre, le relier à l\u2019API, préparer le bloc d\u2019échange et créer les variables HMI.',
+      url: 'programmation-hmi/pupitre-variables.html', type: 'aide', theme: 'hmi',
+      motsCles: 'hmi wincc unified pupitre tia portal pupitre comfort liaison connection hmi tags variables db cycle acquisition linear scaling mise à l\u2019échelle', thumb: thumbs['pupitre-variables']
+    },
+    {
+      titre: 'HMI : vues et navigation',
+      resume: 'Répartir l\u2019information en vues, construire un cadre fixe avec une fenêtre de vue et des boutons de navigation.',
+      url: 'programmation-hmi/vues-navigation.html', type: 'aide', theme: 'hmi',
+      motsCles: 'hmi wincc unified pupitre tia portal vues screens navigation screen window changescreen cadre en-tête couleurs ergonomie start screen', thumb: thumbs['vues-navigation']
+    },
+    {
+      titre: 'HMI : afficher un état ou une valeur',
+      resume: 'Textes, voyants, champs de valeur et symboles animés : quels objets choisir et comment les relier aux variables.',
+      url: 'programmation-hmi/afficher-etats.html', type: 'aide', theme: 'hmi',
+      motsCles: 'hmi wincc unified pupitre tia portal voyant circle rectangle text i/o field dynamisation visible processvalue outputformat décimales unité', thumb: thumbs['afficher-etats']
+    },
+    {
+      titre: 'HMI : commander et régler',
+      resume: 'Bouton maintenu, bouton de choix, consigne : choisir le bon évènement et éviter les commandes dangereuses.',
+      url: 'programmation-hmi/commander.html', type: 'aide', theme: 'hmi',
+      motsCles: 'hmi wincc unified pupitre tia portal bouton button press release settagvalue enabled consigne mode manuel commande arrêt d\u2019urgence', thumb: thumbs['commander']
+    },
+    {
+      titre: 'HMI : alarmes',
+      resume: 'Déclarer une alarme, écrire un texte utile, afficher la liste et comprendre l\u2019acquittement.',
+      url: 'programmation-hmi/alarmes.html', type: 'aide', theme: 'hmi',
+      motsCles: 'hmi wincc unified pupitre tia portal alarme alarm discrete trigger acquittement classe warning notification alarm control défaut', thumb: thumbs['alarmes']
+    },
+    {
+      titre: 'HMI : courbes',
+      resume: 'Montrer l\u2019évolution d\u2019une mesure avec une courbe : réglage des axes et lecture.',
+      url: 'programmation-hmi/courbes.html', type: 'aide', theme: 'hmi',
+      motsCles: 'hmi wincc unified pupitre tia portal courbe trend control tendance axe échelle température régulation consigne', thumb: thumbs['courbes']
+    },
+    {
+      titre: 'HMI : compiler, simuler, tester',
+      resume: 'Compiler le HMI, préparer le runtime sur le PC, lancer la simulation et dérouler les essais.',
+      url: 'programmation-hmi/simuler-tester.html', type: 'aide', theme: 'hmi',
+      motsCles: 'hmi wincc unified pupitre tia portal compiler compile simulation runtime plcsim webrh mot de passe encrypted transfer essais protocole', thumb: thumbs['simuler-tester']
+    },
+    {
+      titre: 'Éléments des projets',
+      resume: 'Cuve, pompe, vérin, convoyeur, pupitre… : la physique de chaque équipement et comment le modéliser.',
+      url: 'jumeaux-numeriques/elements/index.html', type: 'aide', theme: 'jumeaux',
+      motsCles: 'éléments équipement cuve pompe vanne vérin convoyeur moteur capteur simit', thumb: thumbs.projets
+    },
+    /* fin rubriques */
     {
       titre: 'Fonctions SIMIT',
       resume: 'Une fiche par fonction : rôle, entrées et sorties, paramètres, un essai simple et où elle sert dans les projets.',

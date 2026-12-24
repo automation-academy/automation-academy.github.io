@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Textes, voyants, champs de valeur et symboles animés : quels objets choisir et comment les relier aux variables.">
+<meta name="theme-color" content="#111518">
+<title>Afficher un état ou une valeur · Automation Academy</title>
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script src="../assets/js/site.js" defer></script>
+</head>
+<body>
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="../"><span class="brand-mark">AA</span>Automation Academy</a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav">
+      <a href="../">Accueil</a>
+      <a href="../jumeaux-numeriques/">Jumeaux numériques</a>
+      <a href="../programmation-api/">Programmation API</a>
+      <a href="../programmation-hmi/" aria-current="page">Programmation HMI</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="crumbs"><a href="../">Accueil</a> / <a href="./">Programmation HMI</a> / Afficher un état ou une valeur</p>
+  <header class="page-head">
+    <p class="kicker">Aide HMI 3/7 · environ 15 minutes</p>
+    <h1>Afficher un état ou une valeur</h1>
+    <p>Une fois la première variable affichée, toutes les autres suivent le même chemin : un objet, une propriété, une variable.</p>
+  </header>
+  <div class="doc"><aside class="toc"><details open><summary>Sommaire</summary><strong>Sommaire</strong><ol><li><a href="#dynamiser">Relier une propriété à une variable</a></li><li><a href="#voyant">Fabriquer un voyant</a></li><li><a href="#alternance">Deux textes au même endroit</a></li><li><a href="#valeurs">Afficher un nombre</a></li><li><a href="#bouger">Déplacer un symbole</a></li><li><a href="#methode">Aller vite sans se tromper</a></li><li><a href="#quiz">Teste-toi</a></li></ol></details></aside><article class="article">
+<section class="hmi" id="dynamiser"><h2>1. Relier une propriété à une variable</h2>
+<p>Chaque objet a des propriétés : position, couleur, texte, visibilité. Une <b>dynamisation</b> remplace la valeur fixe d'une propriété par la valeur d'une variable.</p><ol class="steps"><li>Sélectionne l'objet et ouvre ses propriétés.</li><li>Sur la ligne de la propriété, colonne <span class="ui">Dynamization</span>, choisis <span class="ui">Tag</span>.</li><li>Choisis la variable HMI.</li></ol><div class="tbl-wrap"><table class="tbl cards"><thead><tr><th>Objet</th><th>Propriété</th><th>Effet</th></tr></thead><tbody><tr><td><span class="ui">Text</span>, <span class="ui">Rectangle</span>, <span class="ui">Circle</span></td><td data-label="Propriété"><span class="ui">Visible</span></td><td data-label="Effet">L'objet apparaît si la variable vaut 1.</td></tr><tr><td><span class="ui">I/O field</span></td><td data-label="Propriété"><span class="ui">ProcessValue</span></td><td data-label="Effet">Le champ affiche la valeur.</td></tr><tr><td>Un symbole</td><td data-label="Propriété"><span class="ui">Left</span> ou <span class="ui">Top</span></td><td data-label="Effet">Le symbole se déplace.</td></tr><tr><td><span class="ui">Button</span></td><td data-label="Propriété"><span class="ui">Enabled</span></td><td data-label="Effet">Le bouton n'agit que si la variable vaut 1.</td></tr></tbody></table></div></section>
+<section class="hmi" id="voyant"><h2>2. Fabriquer un voyant</h2>
+<p>Un voyant est fait de deux cercles superposés : un <b>fond gris</b> toujours visible et, au même endroit, un cercle <b>en couleur</b> visible seulement quand la variable vaut 1.</p><ol class="steps"><li>Tire un <span class="ui">Circle</span> et règle <span class="ui">CenterX</span>, <span class="ui">CenterY</span> et <span class="ui">Radius</span>. Couleur grise. Nomme-le <code>L1_Fond</code>.</li><li>Copie-le, colle-le <b>à la même position</b>, mets la couleur active et nomme-le <code>L1</code>.</li><li>Relie <span class="ui">Visible</span> de <code>L1</code> à la variable.</li><li>Ajoute un texte à côté : ce que signifie le voyant, avec le repère de l'appareil.</li></ol><div class="demo"><p style="margin-top:0"><b>Essaie :</b> change les variables et regarde l'écran.</p>
+<div class="btns"><button class="btn" data-v="marche" aria-pressed="false">Mx_PompeMarche = 0</button><button class="btn" data-v="defaut" aria-pressed="false">Mx_DefautPompe = 0</button></div>
+<svg viewBox="0 0 360 110" role="img" aria-label="Deux voyants : pompe en marche et défaut de la pompe"><rect x="1" y="1" width="358" height="108" rx="8" fill="var(--panel)" stroke="var(--line)"/>
+<g font-family="IBM Plex Sans,sans-serif" font-size="16" fill="var(--ink)"><circle cx="34" cy="36" r="12" fill="#b0bec5"/><circle id="v-marche" cx="34" cy="36" r="12" fill="#2ea043" visibility="hidden"/><text x="58" y="42">Pompe -MA1 en marche</text>
+<circle cx="34" cy="76" r="12" fill="#b0bec5"/><circle id="v-defaut" cx="34" cy="76" r="12" fill="#d32f2f" visibility="hidden"/><text x="58" y="82">Défaut de la pompe -MA1</text></g></svg></div><div class="note"><b>Ordre des objets</b>Le cercle coloré doit être devant le fond. S'il est derrière, le voyant paraît toujours éteint.</div></section>
+<section class="hmi" id="alternance"><h2>3. Deux textes au même endroit</h2>
+<p>Pour un état à deux valeurs, comme « vanne ouverte » et « vanne fermée », superpose deux étiquettes. Celle du dessous reste toujours visible ; celle du dessus la recouvre quand la variable vaut 1. L'opérateur lit toujours un mot, jamais un vide.</p>
+<p>Même idée pour un mode : « AUTO » relié à une variable, « MANUEL » à l'autre. Si aucun des deux ne s'affiche, tu vois tout de suite que le mode n'est pas choisi.</p></section>
+<section class="hmi" id="valeurs"><h2>4. Afficher un nombre</h2>
+<p>Une valeur, c'est toujours trois objets : un <b>libellé</b>, un <b>champ</b> <span class="ui">I/O field</span> et une <b>unité</b>.</p><ol class="steps"><li>Tire un <span class="ui">I/O field</span> (palette <span class="ui">Elements</span>).</li><li>Relie <span class="ui">ProcessValue</span> à la variable.</li><li>Règle <span class="ui">OutputFormat</span> : le nombre de décimales utiles, pas plus.</li><li>Ajoute le libellé à gauche et l'unité à droite.</li></ol><div class="tbl-wrap"><table class="tbl cards"><thead><tr><th>Variable</th><th>Format</th><th>Affichage</th></tr></thead><tbody><tr><td>Température 47,382 (Real)</td><td data-label="Format"><code>{F1}</code></td><td data-label="Affichage">une décimale : 47,4</td></tr><tr><td>Vitesse 63,8 (Real)</td><td data-label="Format"><code>{F0}</code></td><td data-label="Affichage">aucune décimale : 64</td></tr><tr><td>Compteur 128 (Int, DInt)</td><td data-label="Format">vide</td><td data-label="Affichage">128</td></tr><tr><td>Durée 21,5 s (Time)</td><td data-label="Format">vide</td><td data-label="Affichage">affichée en secondes : écris « s » à côté</td></tr></tbody></table></div><div class="note"><b>Combien de décimales ?</b>Demande-toi ce que le capteur mesure vraiment. Afficher 47,382 °C avec une sonde précise au degré fait croire à une précision qui n'existe pas.</div></section>
+<section class="hmi" id="bouger"><h2>5. Déplacer un symbole</h2>
+<p>Relie <span class="ui">Left</span> (horizontal) ou <span class="ui">Top</span> (vertical) du symbole à une variable convertie en pixels. La conversion est expliquée dans <a href="pupitre-variables.html#echelle">Convertir une valeur en position</a>.</p><p>Choisis d'abord les deux positions extrêmes à l'écran, note leurs pixels, et utilise-les comme plage HMI.</p></section>
+<section class="hmi" id="methode"><h2>6. Aller vite sans se tromper</h2>
+<ul><li>Termine et <b>teste un objet complet</b> avant de le copier.</li><li>Copie-le ensuite, puis change le nom, le texte et la variable. Vérifie la variable à chaque fois : c'est l'oubli le plus courant.</li><li>Décale les copies d'un nombre fixe de pixels : elles seront alignées sans effort.</li><li>Donne un nom parlant aux objets : <code>L3_Fond</code>, <code>L3</code>, <code>L3_Txt</code>.</li></ul></section>
+<section class="hmi" id="quiz"><h2>7. Teste-toi</h2>
+<div class="quiz"><div class="q" data-ok="1" data-yes="Juste : mauvaise variable ou cercle coloré caché derrière le fond." data-no="Non : pense à ce qui rend le cercle visible."><p>Un voyant reste gris alors que la variable vaut 1. Que vérifies-tu en premier ?</p><div class="opts"><button>Le rayon du cercle</button><button>La variable reliée à Visible et l'ordre des deux cercles</button><button>La taille de la vue</button></div><p class="fb" aria-live="polite"></p></div><div class="q" data-ok="1" data-yes="Juste." data-no="Non : relis les règles de lisibilité."><p>Pourquoi écrire « ouvert » en plus du vert ?</p><div class="opts"><button>Pour remplir la vue</button><button>Parce que la couleur seule ne suffit pas à tout le monde</button><button>Pour économiser une variable</button></div><p class="fb" aria-live="polite"></p></div></div></section>
+<div class="next"><a class="btn primary" href="commander.html">Suite : Commander et régler →</a><a class="btn" href="./">← Toute l'aide HMI</a></div>
+  </article></div>
+</main>
+
+<footer class="foot"><div class="wrap"><span>© <span data-year></span> Automation Academy</span><a href="../">Accueil</a></div></footer>
+<script>
+document.querySelectorAll('.demo [data-v]').forEach(function(b){b.addEventListener('click',function(){var on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',String(on));b.textContent=b.textContent.replace(/[01]$/,on?'1':'0');document.getElementById('v-'+b.dataset.v).setAttribute('visibility',on?'visible':'hidden');});});
+</script>
+</body>
+</html>

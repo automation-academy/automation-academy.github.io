@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Compiler le HMI, préparer le runtime sur le PC, lancer la simulation et dérouler les essais.">
+<meta name="theme-color" content="#111518">
+<title>Compiler, simuler, tester · Automation Academy</title>
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script src="../assets/js/site.js" defer></script>
+</head>
+<body>
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="../"><span class="brand-mark">AA</span>Automation Academy</a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav">
+      <a href="../">Accueil</a>
+      <a href="../jumeaux-numeriques/">Jumeaux numériques</a>
+      <a href="../programmation-api/">Programmation API</a>
+      <a href="../programmation-hmi/" aria-current="page">Programmation HMI</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="crumbs"><a href="../">Accueil</a> / <a href="./">Programmation HMI</a> / Compiler, simuler, tester</p>
+  <header class="page-head">
+    <p class="kicker">Aide HMI 7/7 · environ 10 minutes</p>
+    <h1>Compiler, simuler, tester</h1>
+    <p>On ne découvre pas ses erreurs devant la machine : le pupitre se teste entièrement sur le PC, avec l'API simulé.</p>
+  </header>
+  <div class="doc"><aside class="toc"><details open><summary>Sommaire</summary><strong>Sommaire</strong><ol><li><a href="#compiler">Compiler</a></li><li><a href="#runtime">Préparer le PC</a></li><li><a href="#demarrer">Lancer la simulation</a></li><li><a href="#messages">Si ça ne démarre pas</a></li><li><a href="#essais">Le protocole d&#x27;essai</a></li><li><a href="#quiz">Teste-toi</a></li></ol></details></aside><article class="article">
+<section class="hmi" id="compiler"><h2>1. Compiler</h2>
+<ol class="steps"><li>Vérifie la vue de démarrage dans <span class="ui">Runtime settings</span> › <span class="ui">General</span>.</li><li>Sélectionne le runtime du pupitre, clic droit, <span class="ui">Compile</span> › <span class="ui">Software (rebuild all)</span>.</li><li>Lis les messages du premier au dernier : la première erreur en provoque souvent d'autres.</li></ol><div class="note"><b>Mot de passe refusé</b>Un mot de passe doit avoir au moins 8 caractères, avec une majuscule, une minuscule, un chiffre et un caractère spécial. Demande à ton enseignant lequel utiliser, et ne l'écris jamais dans une vue.</div></section>
+<section class="hmi" id="runtime"><h2>2. Préparer le PC</h2>
+<p>La simulation utilise <b>WinCC Unified PC Runtime</b>, installé sur le PC, de la <b>même version</b> que TIA Portal. À faire une seule fois :</p><ol class="steps"><li>Installe le runtime. L'assistant <b>WinCC Unified Configuration</b> s'ouvre à la fin.</li><li>Site web : le nom du PC et un certificat auto-signé. Utilisateurs : gestion locale. Archive et rapports : valeurs par défaut.</li><li>Chargement sécurisé : active-le et choisis un mot de passe.</li><li>Dans TIA Portal, <span class="ui">Options</span> › <span class="ui">Settings</span> › <span class="ui">Simulation</span> › <span class="ui">HMI simulation</span> : saisis le <b>même</b> mot de passe.</li><li>Redémarre le PC.</li></ol></section>
+<section class="hmi" id="demarrer"><h2>3. Lancer la simulation</h2>
+<ol class="steps"><li>Démarre d'abord l'API simulé : programme chargé, CPU en RUN. Si tu as un modèle de la machine, démarre-le aussi.</li><li>Sélectionne le pupitre dans l'arbre du projet, puis <span class="ui">Online</span> › <span class="ui">Simulation</span> › <span class="ui">Start</span>.</li><li>Le HMI s'ouvre dans le navigateur, à l'adresse <code>https://nom-du-pc/WebRH</code>.</li></ol></section>
+<section class="hmi" id="messages"><h2>4. Si ça ne démarre pas</h2>
+<div class="tbl-wrap"><table class="tbl cards"><thead><tr><th>Message</th><th>Que faire ?</th></tr></thead><tbody><tr><td>An incorrect runtime version is installed</td><td data-label="Que faire ?">Le runtime n'a pas la même version que TIA Portal. Installe la bonne.</td></tr><tr><td>Runtime simulation is configured for encrypted transfer</td><td data-label="Que faire ?">Le mot de passe du chargement sécurisé manque dans les réglages de simulation de TIA Portal.</td></tr><tr><td>Runtime not active</td><td data-label="Que faire ?">Démarre le runtime dans <b>WinCC Unified Runtime Manager</b>.</td></tr><tr><td>Une alarme signale que le partenaire de la liaison est absent</td><td data-label="Que faire ?">Normal juste après un STOP de la CPU : elle disparaît quand la liaison revient. Si elle reste, contrôle la liaison et l'API.</td></tr></tbody></table></div></section>
+<section class="hmi" id="essais"><h2>5. Le protocole d'essai</h2>
+<p>Teste dans cet ordre, et note le résultat de chaque ligne.</p><div class="tbl-wrap"><table class="tbl cards"><thead><tr><th>Essai</th><th>Résultat attendu</th></tr></thead><tbody><tr><td><b>Navigation</b></td><td data-label="Résultat attendu">Chaque bouton ouvre la bonne vue, le cadre reste en place.</td></tr><tr><td><b>États</b></td><td data-label="Résultat attendu">Chaque capteur et chaque actionneur, activé un par un, allume le bon voyant.</td></tr><tr><td><b>Valeurs</b></td><td data-label="Résultat attendu">Les nombres sont les mêmes que dans la table de visualisation de TIA Portal, avec la bonne unité.</td></tr><tr><td><b>Commandes</b></td><td data-label="Résultat attendu">Le bit passe à 1 à l'appui et revient à 0 au relâchement.</td></tr><tr><td><b>Modes</b></td><td data-label="Résultat attendu">Les boutons du mode manuel sont inactifs en automatique, et l'API refuse aussi.</td></tr><tr><td><b>Consignes</b></td><td data-label="Résultat attendu">Une valeur hors plage est refusée ou limitée par l'API.</td></tr><tr><td><b>Alarmes</b></td><td data-label="Résultat attendu">Chaque défaut provoqué donne le bon texte.</td></tr><tr><td><b>Redémarrage</b></td><td data-label="Résultat attendu">Après un STOP puis RUN, rien ne repart seul et aucune fausse alarme ne reste.</td></tr></tbody></table></div><div class="note ok"><b>Le meilleur essai</b>Donne le pupitre à quelqu'un qui ne connaît pas ta machine et demande-lui ce qui se passe. Ce qu'il ne comprend pas est à redessiner.</div></section>
+<section class="hmi" id="quiz"><h2>6. Teste-toi</h2>
+<div class="quiz"><div class="q" data-ok="1" data-yes="Juste : sinon le HMI ne trouve pas son partenaire." data-no="Non : le HMI a besoin de l'API pour afficher des valeurs."><p>Que démarres-tu en premier ?</p><div class="opts"><button>Le HMI</button><button>L'API simulé, en RUN</button></div><p class="fb" aria-live="polite"></p></div></div></section>
+<div class="next"><a class="btn" href="./">← Toute l'aide HMI</a></div>
+  </article></div>
+</main>
+
+<footer class="foot"><div class="wrap"><span>© <span data-year></span> Automation Academy</span><a href="../">Accueil</a></div></footer>
+</body>
+</html>

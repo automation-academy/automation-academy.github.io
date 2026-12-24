@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Répartir l&#x27;information en vues, construire un cadre fixe avec une fenêtre de vue et des boutons de navigation.">
+<meta name="theme-color" content="#111518">
+<title>Vues et navigation · Automation Academy</title>
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script src="../assets/js/site.js" defer></script>
+</head>
+<body>
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="../"><span class="brand-mark">AA</span>Automation Academy</a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav">
+      <a href="../">Accueil</a>
+      <a href="../jumeaux-numeriques/">Jumeaux numériques</a>
+      <a href="../programmation-api/">Programmation API</a>
+      <a href="../programmation-hmi/" aria-current="page">Programmation HMI</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="crumbs"><a href="../">Accueil</a> / <a href="./">Programmation HMI</a> / Vues et navigation</p>
+  <header class="page-head">
+    <p class="kicker">Aide HMI 2/7 · environ 15 minutes</p>
+    <h1>Vues et navigation</h1>
+    <p>Un bon HMI se lit d'un coup d'œil. On dessine d'abord sur papier, ensuite seulement dans TIA Portal.</p>
+  </header>
+  <div class="doc"><aside class="toc"><details open><summary>Sommaire</summary><strong>Sommaire</strong><ol><li><a href="#plan">Décider des vues</a></li><li><a href="#cadre">Un cadre fixe, un contenu qui change</a></li><li><a href="#navigation">Les boutons de navigation</a></li><li><a href="#lisible">Rendre l&#x27;écran lisible</a></li><li><a href="#pieges">Erreurs fréquentes</a></li><li><a href="#quiz">Teste-toi</a></li></ol></details></aside><article class="article">
+<section class="hmi" id="plan"><h2>1. Décider des vues</h2>
+<p>Une vue répond à <b>une question</b> de l'opérateur. Écris les questions avant de choisir les objets.</p><div class="tbl-wrap"><table class="tbl cards"><thead><tr><th>Vue</th><th>Question</th><th>Contenu typique</th></tr></thead><tbody><tr><td><b>Générale</b></td><td data-label="Question">Est-ce que tout va bien ?</td><td data-label="Contenu typique">Schéma simple de l'installation, états principaux, défauts.</td></tr><tr><td><b>Poste ou équipement</b></td><td data-label="Question">Que se passe-t-il ici, que dois-je faire ?</td><td data-label="Contenu typique">Capteurs, actionneurs, étapes, commandes du poste.</td></tr><tr><td><b>Production</b></td><td data-label="Question">Est-ce que ça avance ?</td><td data-label="Contenu typique">Compteurs, temps, valeurs avec leur unité.</td></tr><tr><td><b>Réglages</b></td><td data-label="Question">Que puis-je modifier ?</td><td data-label="Contenu typique">Consignes, choix d'une stratégie, courbe.</td></tr><tr><td><b>Alarmes</b></td><td data-label="Question">Qu'est-ce qui ne va pas, et où ?</td><td data-label="Contenu typique">Liste des alarmes, acquittement.</td></tr></tbody></table></div></section>
+<section class="hmi" id="cadre"><h2>2. Un cadre fixe, un contenu qui change</h2>
+<p>L'en-tête et les boutons de navigation sont les mêmes partout. Dessine-les <b>une seule fois</b>, dans une vue cadre. Au milieu, une fenêtre de vue affiche la vue choisie.</p>
+<figure><svg viewBox="0 0 400 240" role="img" aria-label="Écran de 800 par 480 : en-tête de 48 pixels, fenêtre de vue de 376 pixels, navigation de 56 pixels"><g font-family="IBM Plex Sans,sans-serif" text-anchor="middle" font-size="13">
+<rect x="1" y="1" width="398" height="238" fill="var(--soft)" stroke="var(--ink)" stroke-width="2"/><rect x="1" y="1" width="398" height="26" fill="var(--bar)"/><text x="200" y="19" fill="var(--bar-ink)">En-tête : titre, mode, défaut · 48 px</text>
+<rect x="6" y="32" width="388" height="174" fill="var(--panel)" stroke="var(--accent)" stroke-width="2" stroke-dasharray="6 4"/><text x="200" y="112" fill="var(--ink)" font-size="16" font-weight="600">Fenêtre de vue</text><text x="200" y="134" fill="var(--ink2)">800 × 376 px</text>
+<g fill="var(--panel)" stroke="var(--ink)"><rect x="6" y="212" width="92" height="22" rx="3"/><rect x="105" y="212" width="92" height="22" rx="3"/><rect x="204" y="212" width="92" height="22" rx="3"/><rect x="303" y="212" width="92" height="22" rx="3"/></g>
+<g fill="var(--ink)" font-size="12"><text x="52" y="227">Générale</text><text x="151" y="227">Poste</text><text x="250" y="227">Réglages</text><text x="349" y="227">Alarmes</text></g></g></svg><figcaption>Exemple pour un écran de 800 × 480 pixels.</figcaption></figure>
+<div class="formula">hauteur du contenu = 480 − 48 − 56 = 376 px<small>Fais ce calcul avant de créer les vues : une vue plus grande que la fenêtre est coupée.</small></div><ol class="steps"><li>Sous <span class="ui">Screens</span>, <span class="ui">Add new screen</span> : crée la vue cadre à la taille de l'écran (<span class="ui">Width</span>, <span class="ui">Height</span>).</li><li>Crée les vues de contenu à la taille de la fenêtre. Numérote-les (<code>01_Generale</code>, <code>02_…</code>) : elles restent dans l'ordre.</li><li>Dans la vue cadre, tire un <span class="ui">Screen window</span> (palette <span class="ui">Controls</span>) et donne-lui un nom court, par exemple <code>swContenu</code>.</li><li>Propriété <span class="ui">Screen</span> : la vue affichée au démarrage. <span class="ui">WindowFlags</span> : <span class="ui">None</span>, pour n'avoir ni barre de titre ni cadre.</li><li>Mets <span class="ui">InteractiveZooming</span> et <span class="ui">InteractivePanning</span> sur <span class="ui">False</span> : un geste du doigt ne déplacera pas la vue.</li></ol></section>
+<section class="hmi" id="navigation"><h2>3. Les boutons de navigation</h2>
+<ol class="steps"><li>Tire un <span class="ui">Button</span> (palette <span class="ui">Elements</span>) dans la vue cadre et écris le nom de la vue.</li><li>Onglet <span class="ui">Events</span>, évènement <span class="ui">Click left mouse button</span>.</li><li>Ajoute la fonction <span class="ui">ChangeScreen</span> : la vue à afficher, et le nom de ta fenêtre dans <span class="ui">Screen window path</span>.</li></ol><p>La même chose en script :</p><pre>HMIRuntime.UI.SysFct.ChangeScreen("01_Generale", "swContenu");</pre>
+<p>Le premier bouton terminé, copie-le : seuls le texte, la position et la vue changent.</p><div class="note"><b>Vue de démarrage</b>Dans <span class="ui">Runtime settings</span> › <span class="ui">General</span>, règle <span class="ui">Start screen</span> sur la vue <b>cadre</b>, pas sur la première vue de contenu.</div></section>
+<section class="hmi" id="lisible"><h2>4. Rendre l'écran lisible</h2>
+<ul><li><b>Le gris est normal, la couleur attire l'œil.</b> Garde les couleurs vives pour ce qui change ou ce qui ne va pas.</li>
+<li><b>Jamais la couleur seule.</b> Ajoute un mot : « ouvert », « défaut ». Une personne daltonienne doit comprendre aussi.</li>
+<li><b>Une couleur, un seul sens</b>, dans toutes les vues.</li><li><b>Chaque valeur a un nom et une unité.</b></li><li><b>Aligne</b> les objets et garde les mêmes écarts.</li><li><b>Des boutons larges</b>, espacés : on les touche au doigt, parfois avec des gants.</li></ul>
+<p>Une palette simple, à adapter :</p><div class="tbl-wrap"><table class="tbl cards"><thead><tr><th>Rôle</th><th>R, G, B</th></tr></thead><tbody><tr><td>En-tête, titres, bouton principal</td><td data-label="R, G, B"><span class="pastille" style="background:rgb(0,61,92)"></span>0, 61, 92</td></tr><tr><td>Voyant éteint</td><td data-label="R, G, B"><span class="pastille" style="background:rgb(176,190,197)"></span>176, 190, 197</td></tr><tr><td>En marche, ouvert, prêt</td><td data-label="R, G, B"><span class="pastille" style="background:rgb(46,160,67)"></span>46, 160, 67</td></tr><tr><td>Défaut</td><td data-label="R, G, B"><span class="pastille" style="background:rgb(211,47,47)"></span>211, 47, 47</td></tr><tr><td>Attention, présence</td><td data-label="R, G, B"><span class="pastille" style="background:rgb(255,193,7)"></span>255, 193, 7</td></tr><tr><td>Texte courant</td><td data-label="R, G, B"><span class="pastille" style="background:rgb(38,50,56)"></span>38, 50, 56</td></tr><tr><td>Champ que l'on peut modifier</td><td data-label="R, G, B"><span class="pastille" style="background:rgb(255,248,225)"></span>255, 248, 225</td></tr></tbody></table></div></section>
+<section class="hmi" id="pieges"><h2>5. Erreurs fréquentes</h2>
+<div class="tbl-wrap"><table class="tbl cards"><thead><tr><th>Ce que tu observes</th><th>Cause probable</th></tr></thead><tbody><tr><td>Le cadre disparaît quand on change de vue.</td><td data-label="Cause probable"><span class="ui">Screen window path</span> est vide ou mal écrit : c'est tout l'écran qui change.</td></tr><tr><td>Des barres de défilement apparaissent.</td><td data-label="Cause probable">La vue de contenu est plus grande que la fenêtre.</td></tr><tr><td>L'écran démarre sans en-tête ni navigation.</td><td data-label="Cause probable"><span class="ui">Start screen</span> pointe sur une vue de contenu.</td></tr><tr><td>Un titre est coupé.</td><td data-label="Cause probable">Zone de texte trop petite, ou police trop grande.</td></tr></tbody></table></div></section>
+<section class="hmi" id="quiz"><h2>6. Teste-toi</h2>
+<div class="quiz"><div class="q" data-ok="1" data-yes="Juste : une correction suffit pour toutes les vues." data-no="Non : pense à ce qui se passe quand tu veux changer le titre."><p>Pourquoi dessiner l'en-tête dans une vue cadre ?</p><div class="opts"><button>Pour qu'il soit plus grand</button><button>Pour le dessiner et le corriger une seule fois</button><button>Parce que TIA Portal l'exige</button></div><p class="fb" aria-live="polite"></p></div><div class="q" data-ok="0" data-yes="Juste : 800 − 60 − 70." data-no="Non : retire l'en-tête et la navigation."><p>Un écran fait 1&nbsp;280 × 800, l'en-tête 60 et la navigation 70. Quelle hauteur pour les vues de contenu ?</p><div class="opts"><button>670</button><button>740</button><button>800</button></div><p class="fb" aria-live="polite"></p></div></div></section>
+<div class="next"><a class="btn primary" href="afficher-etats.html">Suite : Afficher un état ou une valeur →</a><a class="btn" href="./">← Toute l'aide HMI</a></div>
+  </article></div>
+</main>
+
+<footer class="foot"><div class="wrap"><span>© <span data-year></span> Automation Academy</span><a href="../">Accueil</a></div></footer>
+</body>
+</html>

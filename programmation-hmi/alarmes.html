@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Déclarer une alarme, écrire un texte utile, afficher la liste et comprendre l&#x27;acquittement.">
+<meta name="theme-color" content="#111518">
+<title>Alarmes · Automation Academy</title>
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script src="../assets/js/site.js" defer></script>
+</head>
+<body>
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="../"><span class="brand-mark">AA</span>Automation Academy</a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav">
+      <a href="../">Accueil</a>
+      <a href="../jumeaux-numeriques/">Jumeaux numériques</a>
+      <a href="../programmation-api/">Programmation API</a>
+      <a href="../programmation-hmi/" aria-current="page">Programmation HMI</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="crumbs"><a href="../">Accueil</a> / <a href="./">Programmation HMI</a> / Alarmes</p>
+  <header class="page-head">
+    <p class="kicker">Aide HMI 5/7 · environ 15 minutes</p>
+    <h1>Alarmes</h1>
+    <p>Une alarme utile répond à trois questions : quoi, où, et sur quel appareil. Le reste est du bruit.</p>
+  </header>
+  <div class="doc"><aside class="toc"><details open><summary>Sommaire</summary><strong>Sommaire</strong><ol><li><a href="#chemin">Le chemin d&#x27;une alarme</a></li><li><a href="#creer">Créer une alarme</a></li><li><a href="#texte">Écrire un texte utile</a></li><li><a href="#classes">Classe et acquittement</a></li><li><a href="#liste">Afficher la liste</a></li><li><a href="#tester">Tester ses alarmes</a></li><li><a href="#quiz">Teste-toi</a></li></ol></details></aside><article class="article">
+<section class="hmi" id="chemin"><h2>1. Le chemin d'une alarme</h2>
+<p class="lead-box">L'API <b>détecte</b> le défaut et met un bit à 1. Le HMI <b>affiche</b> le texte lié à ce bit.</p>
+<p>La logique du défaut (temps dépassé, capteur incohérent, disjoncteur ouvert) reste dans l'API. Prépare un bit par défaut : un seul bit « défaut général » ne dit pas où chercher.</p></section>
+<section class="hmi" id="creer"><h2>2. Créer une alarme</h2>
+<ol class="steps"><li>Ouvre <span class="ui">HMI alarms</span>, onglet <span class="ui">Discrete alarms</span>, ligne <span class="ui">&lt;Add new&gt;</span>.</li><li><span class="ui">Name</span> : un nom court et régulier, par exemple <code>ALM_Pompe</code>.</li><li><span class="ui">Alarm text</span> : le texte que lira l'opérateur.</li><li><span class="ui">Alarm class</span> : la classe, selon la gravité.</li><li><span class="ui">Trigger tag</span> : la variable du défaut ; <span class="ui">Trigger bit</span> : 0 pour une variable Bool.</li><li><span class="ui">Trigger mode</span> : <span class="ui">On rising edge</span> dans la plupart des cas.</li></ol><div class="note"><b>Contact à ouverture</b>Un arrêt d'urgence ou un disjoncteur câblé en contact à ouverture vaut 1 quand tout va bien. L'alarme doit alors partir quand le signal <b>tombe</b> : <span class="ui">On falling edge</span>.</div></section>
+<section class="hmi" id="texte"><h2>3. Écrire un texte utile</h2>
+<div class="tbl-wrap"><table class="tbl cards"><thead><tr><th>À éviter</th><th>Mieux</th></tr></thead><tbody><tr><td>Défaut 12</td><td data-label="Mieux">Pompe -MA1 indisponible : disjoncteur -FC1 ouvert</td></tr><tr><td>Erreur capteur</td><td data-label="Mieux">Cuve : détecteur haut -BL2 incohérent avec le détecteur bas</td></tr><tr><td>Problème température</td><td data-label="Mieux">Mesure -BT1 invalide : chauffage arrêté</td></tr></tbody></table></div><p>La recette : <b>lieu ou fonction</b>, puis <b>ce qui ne va pas</b>, puis le <b>repère</b> de l'appareil. Ajoute la réaction de la machine si elle change quelque chose pour l'opérateur.</p></section>
+<section class="hmi" id="classes"><h2>4. Classe et acquittement</h2>
+<p>La classe fixe l'apparence de l'alarme et s'il faut l'acquitter. Dans WinCC Unified, les classes prédéfinies les plus utiles sont :</p><div class="tbl-wrap"><table class="tbl cards"><thead><tr><th>Classe</th><th>Acquittement</th><th>Pour quoi ?</th></tr></thead><tbody><tr><td><span class="ui">Alarm</span></td><td data-label="Acquittement">Oui</td><td data-label="Pour quoi ?">Un défaut : la machine s'arrête ou ne peut pas continuer.</td></tr><tr><td><span class="ui">Warning</span></td><td data-label="Acquittement">Oui</td><td data-label="Pour quoi ?">Un avertissement : la machine continue, mais il faut regarder.</td></tr><tr><td><span class="ui">Notification</span></td><td data-label="Acquittement">Non</td><td data-label="Pour quoi ?">Une simple information.</td></tr></tbody></table></div><p>Avec acquittement, l'alarme reste affichée tant que le défaut est présent <b>ou</b> qu'elle n'a pas été acquittée. Essaie :</p>
+<div class="demo"><div class="btns"><button class="btn" id="a-def" aria-pressed="false">Provoquer le défaut</button><button class="btn" id="a-ack">Acquitter</button></div>
+<div id="a-ligne" class="alarme" aria-live="polite"></div></div><div class="note"><b>Deux acquittements</b>Acquitter dans la liste confirme que l'opérateur a <b>vu</b> l'alarme. Cela ne remet pas la machine en route : le défaut mémorisé dans l'API a besoin de son propre acquittement, puis d'un nouvel ordre de marche.</div></section>
+<section class="hmi" id="liste"><h2>5. Afficher la liste</h2>
+<ol class="steps"><li>Dans une vue réservée aux alarmes, tire un <span class="ui">Alarm control</span> (palette <span class="ui">Controls</span>) et donne-lui presque toute la place.</li><li><span class="ui">WindowFlags</span> : <span class="ui">None</span>.</li><li>Sous <span class="ui">Alarm view</span> › <span class="ui">Columns</span>, masque les colonnes inutiles (<span class="ui">Visible</span> sur <span class="ui">False</span>), par exemple l'origine et la zone.</li><li>Élargis la colonne du texte : c'est elle que l'on lit.</li></ol><p>Mets aussi un rappel « DÉFAUT » dans l'en-tête, visible dans toutes les vues. L'opérateur n'a pas toujours la page des alarmes sous les yeux.</p></section>
+<section class="hmi" id="tester"><h2>6. Tester ses alarmes</h2>
+<p>Provoque chaque défaut, un par un, et coche :</p><ul><li>le bon texte apparaît, une seule fois ;</li><li>le repère est celui du bon appareil ;</li><li>l'alarme disparaît quand le défaut est parti et acquitté ;</li><li>au démarrage, aucune fausse alarme n'apparaît.</li></ul></section>
+<section class="hmi" id="quiz"><h2>7. Teste-toi</h2>
+<div class="quiz"><div class="q" data-ok="1" data-yes="Juste : l'alarme part quand le signal passe de 1 à 0." data-no="Non : à la montée, tout va bien."><p>Le disjoncteur donne 1 quand il est fermé (tout va bien). Quel déclenchement choisir sur ce signal ?</p><div class="opts"><button>On rising edge</button><button>On falling edge</button></div><p class="fb" aria-live="polite"></p></div><div class="q" data-ok="0" data-yes="Juste : elle attend l'acquittement." data-no="Non : essaie avec les deux boutons."><p>Le défaut a disparu, mais l'alarme n'a pas été acquittée. Que voit l'opérateur (classe Alarm) ?</p><div class="opts"><button>L'alarme est toujours dans la liste</button><button>Plus rien</button></div><p class="fb" aria-live="polite"></p></div></div></section>
+<div class="next"><a class="btn primary" href="courbes.html">Suite : Courbes →</a><a class="btn" href="./">← Toute l'aide HMI</a></div>
+  </article></div>
+</main>
+
+<footer class="foot"><div class="wrap"><span>© <span data-year></span> Automation Academy</span><a href="../">Accueil</a></div></footer>
+<script>
+(function(){var d=false,vis=false,ack=false,b=document.getElementById('a-def'),k=document.getElementById('a-ack'),l=document.getElementById('a-ligne');
+function r(){b.setAttribute('aria-pressed',String(d));b.textContent=d?'Supprimer le défaut':'Provoquer le défaut';k.disabled=!vis||ack;
+var e=!vis?'Aucune alarme.':d&&!ack?'présente, à acquitter':d?'présente, acquittée':'disparue, à acquitter';
+l.className='alarme'+(vis?(ack?' vue':' on'):'');l.textContent=vis?'Pompe -MA1 indisponible : disjoncteur -FC1 ouvert ('+e+')':e;}
+b.addEventListener('click',function(){d=!d;if(d){vis=true;ack=false}else if(ack)vis=false;r()});
+k.addEventListener('click',function(){ack=true;if(!d)vis=false;r()});r();})();
+</script>
+</body>
+</html>
