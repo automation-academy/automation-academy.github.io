@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Fonction SIMIT Phys2Raw (Valeur physique → valeur brute) : rôle, entrées, sorties, paramètres, essai et utilisation dans les projets.">
+<meta name="theme-color" content="#111518">
+<title>Phys2Raw : Valeur physique → valeur brute · Automation Academy</title>
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<script src="../../assets/js/site.js" defer></script>
+</head>
+<body>
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="../../"><span class="brand-mark">AA</span>Automation Academy</a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav">
+      <a href="../../">Tous les outils</a>
+      <a href="../" aria-current="page">Jumeaux numériques</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="crumbs"><a href="../../">Accueil</a> / <a href="../">Jumeaux numériques</a> / <a href="index.html">Fonctions SIMIT</a> / Phys2Raw</p>
+  <header class="page-head">
+    <p class="kicker">Fonction SIMIT · Calcul et bilan</p>
+    <h1>Phys2Raw : Valeur physique → valeur brute</h1>
+    <p>Fiche d&#x27;aide pour la programmation dans SIMIT.</p>
+  </header>
+  <div class="doc"><aside class="toc"><details open><summary>Sommaire</summary><strong>Sommaire</strong><ol><li><a href="#role">À quoi sert-elle ?</a></li><li><a href="#tester">La tester seule</a></li><li><a href="#projets">Dans les projets</a></li></ol></details></aside><article class="article">
+<section id="role"><h2>À quoi sert-elle ?</h2><figure class="sym"><img src="../img/simit/phys2raw.png" alt="Symbole Phys2Raw dans SIMIT"></figure><p></p><p><strong>Bibliothèque :</strong> STANDARD → Conv</p><p><strong>Rôle :</strong> convertit une grandeur physique x en valeur entière y pour l'API, par une transformation linéaire. C'est ce que fait un capteur analogique avec sa carte d'entrée.</p><p><strong>Paramètres :</strong> <span class="ui">Phys_Lower_Limit</span> (0.0) et <span class="ui">Phys_Upper_Limit</span> (100.0) : plage physique ; <span class="ui">Raw_Lower_Limit</span> (−27648) et <span class="ui">Raw_Upper_Limit</span> (27648) : plage brute. Pour un signal 0…27 648, réglez <span class="ui">Raw_Lower_Limit</span> = 0.</p><p><strong>Exemple :</strong> niveau 0…100 % avec Raw 0…27 648 : 0 % → 0 ; 50 % → 13 824 ; 100 % → 27 648.</p><p><strong>Exemples :</strong> toutes les mesures analogiques lues par l'API (%IW64…) : niveau, température, pression.</p></section>
+
+<section id="tester"><h2>La tester seule</h2>
+<p>Avant de l'utiliser dans un modèle, essaie la fonction dans un diagramme vide, avec des interrupteurs et des afficheurs.</p>
+<div class="note ok"><b>Essai</b>Phys 0 à 100, Raw 0 à 27 648, un Slider de 0 à 100 sur x : 0 donne 0, 50 donne 13 824, 100 donne 27 648. Si 0 donne −27 648, la limite brute basse est restée à sa valeur par défaut.</div></section>
+<section id="projets"><h2>Dans les projets</h2>
+<div class="tbl-wrap"><table class="tbl cards"><thead><tr><th>Élément</th><th>Rôle</th><th>Projets</th></tr></thead><tbody><tr><td><a href="../elements/mesure-analogique.html">Mesure et consigne analogiques</a></td><td data-label="Rôle">le capteur : la grandeur physique devient un entier pour l&#x27;API.</td><td data-label="Projets"><a href="../elements/mesure-analogique.html#cellule-4">Cellule</a>, <a href="../elements/mesure-analogique.html#coaster-6">Coaster</a>, <a href="../elements/mesure-analogique.html#distributeur-6">Distributeur</a>, <a href="../elements/mesure-analogique.html#fontaine-3">Fontaine</a>, <a href="../elements/mesure-analogique.html#reacteur-6">Réacteur</a>, <a href="../elements/mesure-analogique.html#robot-6">Robot</a>, <a href="../elements/mesure-analogique.html#serre-7">Serre</a>, <a href="../elements/mesure-analogique.html#telesiege-6">Télésiège</a></td></tr></tbody></table></div></section>
+<section><h2>Pour continuer</h2><div class="next"><a class="btn" href="index.html">← Toutes les fonctions</a><a class="btn" href="../elements/index.html">Les éléments</a></div>
+<p class="small muted">Aide complète dans SIMIT : sélectionne le composant et appuie sur F1.</p></section>
+  </article></div>
+</main>
+
+<footer class="foot"><div class="wrap"><span>© <span data-year></span> Automation Academy</span><a href="../../">Tous les outils</a></div></footer>
+
+</body>
+</html>

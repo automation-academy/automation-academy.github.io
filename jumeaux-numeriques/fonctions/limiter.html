@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Fonction SIMIT Limiter (Limiteur) : rôle, entrées, sorties, paramètres, essai et utilisation dans les projets.">
+<meta name="theme-color" content="#111518">
+<title>Limiter : Limiteur · Automation Academy</title>
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<script src="../../assets/js/site.js" defer></script>
+</head>
+<body>
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="../../"><span class="brand-mark">AA</span>Automation Academy</a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav">
+      <a href="../../">Tous les outils</a>
+      <a href="../" aria-current="page">Jumeaux numériques</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="crumbs"><a href="../../">Accueil</a> / <a href="../">Jumeaux numériques</a> / <a href="index.html">Fonctions SIMIT</a> / Limiter</p>
+  <header class="page-head">
+    <p class="kicker">Fonction SIMIT · Calcul et bilan</p>
+    <h1>Limiter : Limiteur</h1>
+    <p>Fiche d&#x27;aide pour la programmation dans SIMIT.</p>
+  </header>
+  <div class="doc"><aside class="toc"><details open><summary>Sommaire</summary><strong>Sommaire</strong><ol><li><a href="#role">À quoi sert-elle ?</a></li><li><a href="#tester">La tester seule</a></li><li><a href="#projets">Dans les projets</a></li></ol></details></aside><article class="article">
+<section id="role"><h2>À quoi sert-elle ?</h2><figure class="sym"><img src="../img/simit/limiter.png" alt="Symbole Limiter dans SIMIT"></figure><p></p><p><strong>Bibliothèque :</strong> STANDARD → AnalogExtended</p><p><strong>Rôle :</strong> recopie x sur y en le bornant entre xmin et xmax : y = xmax si x ≥ xmax, y = xmin si x ≤ xmin, sinon y = x.</p><p><strong>Entrées :</strong> x ; xmin (0 par défaut) ; xmax (100 par défaut). xmax doit être supérieur à xmin, sinon message d'erreur et y = 0.</p><p><strong>Sorties :</strong> y (valeur bornée) ; bmax = 1 si x ≥ xmax ; bmin = 1 si x ≤ xmin.</p><p><strong>Exemples :</strong> borner un débit ou une ouverture entre 0 et 100 % ; bmax et bmin signalent un débordement ou une cuve vide.</p></section>
+
+<section id="tester"><h2>La tester seule</h2>
+<p>Avant de l'utiliser dans un modèle, essaie la fonction dans un diagramme vide, avec des interrupteurs et des afficheurs.</p>
+<div class="note ok"><b>Essai</b>xmin = 0, xmax = 1, un Slider de −1 à 2 sur x : y suit le curseur entre 0 et 1, puis reste bloqué. bmin et bmax disent quelle limite est atteinte.</div></section>
+<section id="projets"><h2>Dans les projets</h2>
+<div class="tbl-wrap"><table class="tbl cards"><thead><tr><th>Élément</th><th>Rôle</th><th>Projets</th></tr></thead><tbody><tr><td><a href="../elements/cuve-bilan.html">Cuve, bassin ou réservoir</a></td><td data-label="Rôle">garder une valeur entre deux limites.</td><td data-label="Projets"><a href="../elements/cuve-bilan.html#telesiege-5">Télésiège</a></td></tr><tr><td><a href="../elements/temperature-premier-ordre.html">Température : gain et constante de temps</a></td><td data-label="Rôle">garder la puissance entre 0 et 1.</td><td data-label="Projets"><a href="../elements/temperature-premier-ordre.html#cellule-3">Cellule</a>, <a href="../elements/temperature-premier-ordre.html#coaster-5">Coaster</a>, <a href="../elements/temperature-premier-ordre.html#distributeur-5">Distributeur</a>, <a href="../elements/temperature-premier-ordre.html#reacteur-5">Réacteur</a>, <a href="../elements/temperature-premier-ordre.html#serre-4">Serre</a></td></tr><tr><td><a href="../elements/mesure-analogique.html">Mesure et consigne analogiques</a></td><td data-label="Rôle">garder la commande dans sa plage, même si l&#x27;API envoie une valeur folle.</td><td data-label="Projets"><a href="../elements/mesure-analogique.html#cellule-4">Cellule</a>, <a href="../elements/mesure-analogique.html#coaster-6">Coaster</a>, <a href="../elements/mesure-analogique.html#distributeur-6">Distributeur</a>, <a href="../elements/mesure-analogique.html#fontaine-3">Fontaine</a>, <a href="../elements/mesure-analogique.html#reacteur-6">Réacteur</a>, <a href="../elements/mesure-analogique.html#robot-6">Robot</a>, <a href="../elements/mesure-analogique.html#serre-7">Serre</a>, <a href="../elements/mesure-analogique.html#telesiege-6">Télésiège</a></td></tr><tr><td><a href="../elements/pression.html">Pression : pompe, réservoir, réseau</a></td><td data-label="Rôle">garder la vitesse demandée entre 0 et 100 %.</td><td data-label="Projets"><a href="../elements/pression.html#fontaine-2">Fontaine</a>, <a href="../elements/pression.html#robot-5">Robot</a></td></tr><tr><td><a href="../elements/vitesse-rampe.html">Vitesse, rampe et frein</a></td><td data-label="Rôle">garder une valeur entre deux limites.</td><td data-label="Projets"><a href="../elements/vitesse-rampe.html#telesiege-1">Télésiège</a></td></tr></tbody></table></div></section>
+<section><h2>Pour continuer</h2><div class="next"><a class="btn" href="index.html">← Toutes les fonctions</a><a class="btn" href="../elements/index.html">Les éléments</a></div>
+<p class="small muted">Aide complète dans SIMIT : sélectionne le composant et appuie sur F1.</p></section>
+  </article></div>
+</main>
+
+<footer class="foot"><div class="wrap"><span>© <span data-year></span> Automation Academy</span><a href="../../">Tous les outils</a></div></footer>
+
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Jumeau numérique : Maison intelligente et piscine. Éléments particuliers, explication scientifique et fonctions SIMIT.">
+<meta name="theme-color" content="#111518">
+<title>Maison · Automation Academy</title>
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<script src="../../assets/js/site.js" defer></script>
+</head>
+<body>
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="../../"><span class="brand-mark">AA</span>Automation Academy</a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav">
+      <a href="../../">Tous les outils</a>
+      <a href="../" aria-current="page">Jumeaux numériques</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="crumbs"><a href="../../">Accueil</a> / <a href="../">Jumeaux numériques</a> / Maison</p>
+  <header class="page-head">
+    <p class="kicker">Projet · mandats 1 à 4</p>
+    <h1>Maison intelligente et piscine</h1>
+    <p>Le jumeau numérique pas à pas : la physique de chaque équipement et les fonctions SIMIT pour le modéliser.</p>
+  </header>
+  <div class="stack">
+<section class="card"><h2>L'installation</h2>
+<p>Dans la maison, l&#x27;API commande l&#x27;éclairage, le store du salon et l&#x27;alarme. Dehors, une pompe à démarrage étoile-triangle filtre l&#x27;eau de la piscine et un électrolyseur produit le désinfectant. Un compteur donne une impulsion par tranche d&#x27;énergie, des badges comptent les personnes présentes, et un afficheur montre l&#x27;énergie encore disponible.</p>
+<p class="small muted">Mandats 1 à 4 · 36 entrées et 34 sorties TOR · pas de signal analogique.</p>
+<div class="note"><b>Qui fait quoi ?</b>SIMIT calcule la position du store, la météo, les détecteurs, la pompe, le débit et l&#x27;énergie consommée. L&#x27;API décide : lumières, store, alarme, filtration, chauffe-eau et quota d&#x27;énergie.</div></section>
+<div class="section-title"><h2>Les éléments particuliers</h2></div>
+<p class="muted" style="margin-top:-6px">Touche un élément : tu y trouves l'explication scientifique, les valeurs du projet, les fonctions SIMIT et pourquoi, les essais attendus et ce qu'il faut animer.</p>
+<div class="ecards"><a class="ecard" href="../elements/actionneur-course.html#maison-1"><span class="n">1</span><b>Store du salon</b>
+<span class="rep">-QA4, -QA5, -BG1, -BG2</span><span class="sci">Un moteur à deux sens : 0 % en haut, 100 % en bas, et arrêt où il se trouve sans commande.</span>
+<span class="fl"><span class="fchip calc">INT</span><span class="fchip cmp">Selection</span><span class="fchip log">XOR</span><span class="fchip log">AND</span><span class="fchip tps">Delay</span><span class="fchip log">NOT</span><span class="fchip cmp">Selection_B</span></span></a><a class="ecard" href="../elements/seuil-hysteresis.html#maison-2"><span class="n">2</span><b>Capteurs de la maison et météo</b>
+<span class="rep">-BR1, -BR2, -BS1, -BG3 à -BG5</span><span class="sci">La météo et les ouvrants ne se calculent pas : ce sont des interrupteurs du pupitre de test.</span>
+<span class="fl"><span class="fchip ui">Switch</span><span class="fchip log">NOT</span><span class="fchip tps">Pulse</span><span class="fchip log">OR</span><span class="fchip cmp">Selection_B</span></span></a><a class="ecard" href="../elements/etoile-triangle.html#maison-3"><span class="n">3</span><b>Pompe de filtration</b>
+<span class="rep">-QA1 à -QA3, -FC1, -BS2, -BF1</span><span class="sci">Le débit s&#x27;établit seulement quand la pompe tourne depuis un moment.</span>
+<span class="fl"><span class="fchip tps">Delay</span><span class="fchip log">AND</span><span class="fchip log">OR</span><span class="fchip log">NOT</span><span class="fchip tps">RS_FF</span><span class="fchip cmp">Selection_B</span></span></a><a class="ecard" href="../elements/dialogue-machine.html#maison-4"><span class="n">4</span><b>Électrolyseur</b>
+<span class="rep">-QA6</span><span class="sci">Il produit du gaz : il lui faut du débit pendant la marche et encore un moment après l&#x27;arrêt.</span>
+<span class="fl"><span class="fchip log">AND</span><span class="fchip log">NOT</span><span class="fchip tps">Delay</span><span class="fchip tps">RS_FF</span></span></a><a class="ecard" href="../elements/debitmetre-impulsions.html#maison-5"><span class="n">5</span><b>Compteur d&#x27;énergie</b>
+<span class="rep">-BE1, -QA7</span><span class="sci">L&#x27;énergie est l&#x27;intégrale de la puissance, comme le volume est l&#x27;intégrale du débit.</span>
+<span class="fl"><span class="fchip calc">ADD</span><span class="fchip calc">MUL</span><span class="fchip calc">INT</span><span class="fchip calc">Counter</span><span class="fchip cmp">Compare</span><span class="fchip tps">Pulse</span></span></a><a class="ecard" href="../elements/files-passages.html#maison-6"><span class="n">6</span><b>Badges et personnes présentes</b>
+<span class="rep">-KF1, -KF2</span><span class="sci">Une personne = une impulsion, à l&#x27;entrée ou à la sortie.</span>
+<span class="fl"><span class="fchip ui">Pushbutton</span><span class="fchip tps">Pulse</span><span class="fchip log">OR</span><span class="fchip calc">Counter</span></span></a><a class="ecard" href="../elements/pupitre-7-segments.html#maison-7"><span class="n">7</span><b>Pupitre et énergie restante</b>
+<span class="rep">-SF1 à -SF19, -PG1 à -PG14</span><span class="sci">Les interrupteurs BCD servent à tester l&#x27;afficheur ; ensuite, il montre l&#x27;énergie restante du quota.</span>
+<span class="fl"><span class="fchip ui">Pushbutton</span><span class="fchip ui">Switch</span><span class="fchip ui">Binary display</span><span class="fchip aux">Bit2Int</span><span class="fchip aux">SegmentDisplay</span></span></a></div>
+<section class="card" id="commun"><h2>Parties communes du modèle</h2>
+<div class="tbl-wrap"><table class="tbl cards"><thead><tr><th>Partie</th><th>Rôle</th><th>Fonctions</th></tr></thead><tbody><tr><td><b>Couplage et mode test</b></td><td data-label="Rôle">Lire les sorties de l&#x27;API, écrire ses entrées ; choisir entre l&#x27;API et le pupitre de test.</td><td data-label="Fonctions"><a class="fchip lien" href="../fonctions/input-output.html">Input / Output</a> <a class="fchip lien" href="../fonctions/connector.html">Connector</a> <a class="fchip cmp" href="../fonctions/selection-b.html">Selection_B</a></td></tr><tr><td><b>Journal des événements</b></td><td data-label="Rôle">Chaque événement reste affiché en rouge dans la zone Messages jusqu&#x27;à l&#x27;acquittement du pupitre de test.</td><td data-label="Fonctions"><a class="fchip log" href="../fonctions/and.html">AND</a> <a class="fchip tps" href="../fonctions/rs-ff.html">RS_FF</a> <a class="fchip anim" href="../fonctions/visibility.html">Visibility</a></td></tr><tr><td><b>Scénarios</b></td><td data-label="Rôle">Partir toujours du même état pour comparer deux essais.</td><td data-label="Fonctions"><a class="fchip ui" href="../fonctions/pushbutton.html">Pushbutton</a> <a class="fchip calc" href="../fonctions/int.html">INT</a> <a class="fchip ui" href="../fonctions/snapshots.html">Snapshots</a></td></tr><tr><td><b>Macros</b></td><td data-label="Rôle">Un seul modèle par type d&#x27;équipement, une instance par appareil.</td><td data-label="Fonctions"><a class="fchip lien" href="../fonctions/macro.html">Macro</a></td></tr></tbody></table></div></section>
+<section class="card" id="defauts"><h2>Des défauts pour tester le programme</h2>
+<p>Un modèle utile sait aussi tomber en panne. Le défaut change ce que l'API voit ; la physique, elle, continue.</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Défaut</th><th>Ce qui se passe</th></tr></thead><tbody><tr><td>Fin de course du store bloquée</td><td>l&#x27;API ne sait plus où est le store</td></tr><tr><td>Contact de porte ou de fenêtre bloqué</td><td>un ouvrant ouvert n&#x27;est plus vu</td></tr><tr><td>Pompe en défaut ou désamorcée</td><td>pas de rotation, ou rotation sans débit</td></tr><tr><td>Compteur d&#x27;énergie muet, badge maintenu</td><td>le comptage de l&#x27;API devient faux</td></tr></tbody></table></div>
+<p>Événements à afficher dans la zone Messages : commandes contradictoires, store exposé au vent, électrolyse sans débit, gaz non évacués, court-circuit.</p></section>
+<section class="card" id="scenarios"><h2>Des états de départ</h2>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Scénario</th><th>État de départ</th></tr></thead><tbody><tr><td><b>A</b></td><td>repos</td></tr><tr><td><b>B</b></td><td>nuit, store à mi-course, fenêtre ouverte (mandat 2)</td></tr><tr><td><b>C</b></td><td>repos, pompe prête (mandat 3)</td></tr><tr><td><b>D</b></td><td>mode accéléré, deux personnes présentes (mandat 4)</td></tr></tbody></table></div>
+<p>Courbe utile dans <a class="fchip ui" href="../fonctions/new-trend.html">New trend</a> : position du store, puissance totale et énergie.</p></section>
+<section class="card" id="fonctions"><h2>Les 31 fonctions SIMIT du projet</h2><ul><li>Calcul et bilan : <a class="fchip calc" href="../fonctions/mul.html">MUL</a> <a class="fchip calc" href="../fonctions/int.html">INT</a> <a class="fchip calc" href="../fonctions/add.html">ADD</a> <a class="fchip calc" href="../fonctions/counter.html">Counter</a></li><li>Comparaison et sélection : <a class="fchip cmp" href="../fonctions/selection.html">Selection</a> <a class="fchip cmp" href="../fonctions/selection-b.html">Selection_B</a> <a class="fchip cmp" href="../fonctions/compare.html">Compare</a></li><li>Logique : <a class="fchip log" href="../fonctions/and.html">AND</a> <a class="fchip log" href="../fonctions/or.html">OR</a> <a class="fchip log" href="../fonctions/not.html">NOT</a> <a class="fchip log" href="../fonctions/xor.html">XOR</a></li><li>Temps et mémoire : <a class="fchip tps" href="../fonctions/delay.html">Delay</a> <a class="fchip tps" href="../fonctions/pulse.html">Pulse</a> <a class="fchip tps" href="../fonctions/rs-ff.html">RS_FF</a></li><li>Pupitre et affichage : <a class="fchip ui" href="../fonctions/pushbutton.html">Pushbutton</a> <a class="fchip ui" href="../fonctions/switch.html">Switch</a> <a class="fchip ui" href="../fonctions/binary-display.html">Binary display</a> <a class="fchip ui" href="../fonctions/digital-display.html">Digital display</a> <a class="fchip ui" href="../fonctions/new-trend.html">New trend</a> <a class="fchip ui" href="../fonctions/snapshots.html">Snapshots</a></li><li>Liaisons et couplage : <a class="fchip lien" href="../fonctions/macro.html">Macro</a> <a class="fchip lien" href="../fonctions/connector.html">Connector</a> <a class="fchip lien" href="../fonctions/input-output.html">Input / Output</a> <a class="fchip lien" href="../fonctions/connecteurs-abj.html">A, B, J</a> <a class="fchip lien" href="../fonctions/messages.html">Messages</a></li><li>Animations de la vue : <a class="fchip anim" href="../fonctions/rotation.html">Rotation</a> <a class="fchip anim" href="../fonctions/scaling.html">Scaling</a> <a class="fchip anim" href="../fonctions/visibility.html">Visibility</a> <a class="fchip anim" href="../fonctions/image-change.html">Image change</a></li><li>Bibliothèques complémentaires : <a class="fchip aux" href="../fonctions/segment-display.html">SegmentDisplay</a> <a class="fchip aux" href="../fonctions/bit2int.html">Bit2Int</a></li></ul></section>
+<section class="card"><h2>Pour continuer</h2><div class="next"><a class="btn" href="../index.html#projets">← Tous les projets</a><a class="btn" href="../fonctions/index.html">Fonctions SIMIT</a><a class="btn" href="manege.html">Projet suivant : Manège →</a></div></section>
+  </div>
+</main>
+
+<footer class="foot"><div class="wrap"><span>© <span data-year></span> Automation Academy</span><a href="../../">Tous les outils</a></div></footer>
+</body>
+</html>

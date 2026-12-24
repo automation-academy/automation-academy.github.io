@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Le plateau amène chaque emplacement devant chaque poste. Il faut connaître l&#x27;angle, savoir si on est bien en face, et suivre le contenu.">
+<meta name="theme-color" content="#111518">
+<title>Un plateau tournant : angle, postes et contenu · Automation Academy</title>
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<script src="../../assets/js/site.js" defer></script>
+</head>
+<body>
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="../../"><span class="brand-mark">AA</span>Automation Academy</a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav">
+      <a href="../../">Tous les outils</a>
+      <a href="../" aria-current="page">Jumeaux numériques</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="crumbs"><a href="../../">Accueil</a> / <a href="../">Jumeaux numériques</a> / <a href="index.html">Éléments</a> / Table tournante et carrousel</p>
+  <header class="page-head">
+    <p class="kicker">Élément · Table tournante et carrousel</p>
+    <h1>Un plateau tournant : angle, postes et contenu</h1>
+    <p>Le plateau amène chaque emplacement devant chaque poste. Il faut connaître l&#x27;angle, savoir si on est bien en face, et suivre le contenu.</p>
+  </header>
+  <div class="doc"><aside class="toc"><details open><summary>Sommaire</summary><strong>Sommaire</strong><ol><li><a href="#principe">Le principe</a></li><li><a href="#projet">Dans les projets</a></li><li><a href="#api">Ce que voit l&#x27;API</a></li><li><a href="#fonctions">Fonctions SIMIT</a></li><li><a href="#demarche">Démarche dans SIMIT</a></li><li><a href="#verifier">Vérifier son modèle</a></li><li><a href="#erreurs">Erreurs fréquentes</a></li><li><a href="#animer">L&#x27;animer dans SIMIT</a></li></ol></details></aside><article class="article">
+<section id="principe"><h2>1. Le principe</h2><p>Un plateau à 4 emplacements avance d'un quart de tour à la fois : c'est une <b>indexation</b>. Chaque poste fait son travail pendant l'arrêt.</p>
+<div class="formula">angle = vitesse · temps<br>pas = 360° / nombre d'emplacements<small>Exemple : 4 emplacements, pas de 90°. À 45 °/s, un pas dure 2 s et un tour complet 8 s.</small></div>
+<p>Après 360°, l'angle revient à 0. Le plateau est <b>en face</b> d'un poste seulement dans une petite fenêtre autour de la bonne position (par exemple ±3°). S'il s'arrête à côté, aucun poste ne peut travailler.</p>
+<p>Le plus délicat est le <b>contenu</b> : quand le plateau tourne, la pièce reste dans son emplacement mais change de poste. L'emplacement garde ses informations (pièce présente, étapes faites) ; le poste, lui, regarde l'emplacement qui est devant lui.</p></section>
+<section id="projet"><h2>2. Dans les projets</h2>
+<p>Touche ton projet pour voir ses valeurs, les essais attendus et ce qu'il faut animer. Valeurs pédagogiques : l'enseignant peut les changer.</p><details class="note proj" id="cellule-1"><summary><b>Cellule</b> : Table tournante et nids</summary>
+<p class="rep">-QA1, -FC1, -BG1 à -BG6</p><p>Le nid tourne, le poste reste : c&#x27;est le nid qui garde la mémoire de sa pièce.</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Élément</th><th>Valeur</th></tr></thead><tbody><tr><td>Vitesse</td><td>45 °/s, soit 90° en 2 s</td></tr><tr><td>Fenêtre d&#x27;indexation et d&#x27;origine</td><td>±3°</td></tr><tr><td>Retour de rotation</td><td>0,1 s</td></tr><tr><td>Chargement automatique</td><td>2 s après l&#x27;arrêt, nid vide en P1</td></tr></tbody></table></div>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Essai</th><th>Résultat attendu</th></tr></thead><tbody><tr><td>Un tour complet</td><td>8 s, quatre passages d&#x27;indexation de 0,13 s, un passage d&#x27;origine</td></tr><tr><td>Arrêt 5° après la bonne position</td><td>toutes les présences Piece_P1 à Piece_P4 à 0</td></tr><tr><td>Une pièce posée en P1, trois pas</td><td>elle apparaît en P2, P3, puis P4</td></tr></tbody></table></div>
+<p>Fonctions SIMIT : <a class="fchip calc" href="../fonctions/int.html">INT</a> <a class="fchip calc" href="../fonctions/mul.html">MUL</a> <a class="fchip cmp" href="../fonctions/compare.html">Compare</a> <a class="fchip log" href="../fonctions/and.html">AND</a> <a class="fchip log" href="../fonctions/or.html">OR</a> <a class="fchip log" href="../fonctions/not.html">NOT</a> <a class="fchip tps" href="../fonctions/rs-ff.html">RS_FF</a> <a class="fchip tps" href="../fonctions/delay.html">Delay</a> <a class="fchip cmp" href="../fonctions/selection-b.html">Selection_B</a> <a class="fchip lien" href="../fonctions/macro.html">Macro</a></p>
+<div class="tbl-wrap"><table class="tbl cards"><thead><tr><th>À animer</th><th>Animation</th><th>Signal</th><th>Réglage</th></tr></thead><tbody><tr><td>Table</td><td data-label="Animation"><a class="fchip anim" href="../fonctions/rotation.html">Rotation</a></td><td data-label="Signal">l&#x27;angle (0 à 360°)</td><td data-label="Réglage">Start value 0, End value 360, Rotation angle 360, centre 50 / 50</td></tr><tr><td>Pièces dans les nids</td><td data-label="Animation"><a class="fchip anim" href="../fonctions/visibility.html">Visibility</a></td><td data-label="Signal">« présent » de chaque nid</td><td data-label="Réglage">une image par nid ; la pièce suit le nid sur la table</td></tr></tbody></table></div>
+<p><a href="../projets/cellule.html">← Retour au projet Cellule</a></p></details><details class="note proj" id="distributeur-1"><summary><b>Distributeur</b> : Carrousel et emplacements</summary>
+<p class="rep">-QA1, -FC1, -BG1, -BG2, -BG4, -BG5</p><p>Le contenu tourne avec l&#x27;emplacement : gobelet, doses et eau.</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Élément</th><th>Valeur</th></tr></thead><tbody><tr><td>Vitesse</td><td>5 impulsions par seconde</td></tr><tr><td>Une station</td><td>20 impulsions</td></tr><tr><td>Un tour</td><td>80 impulsions, soit 16 s</td></tr><tr><td>Alignement</td><td>à 1 impulsion près</td></tr></tbody></table></div>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Essai</th><th>Résultat attendu</th></tr></thead><tbody><tr><td>20 s de rotation</td><td>100 impulsions, une origine par tour</td></tr><tr><td>Couper la commande</td><td>arrêt immédiat, position conservée</td></tr></tbody></table></div>
+<p>Fonctions SIMIT : <a class="fchip calc" href="../fonctions/int.html">INT</a> <a class="fchip calc" href="../fonctions/counter.html">Counter</a> <a class="fchip cmp" href="../fonctions/compare.html">Compare</a> <a class="fchip cmp" href="../fonctions/compare-i.html">Compare_I</a> <a class="fchip calc" href="../fonctions/sub.html">SUB</a> <a class="fchip log" href="../fonctions/and.html">AND</a> <a class="fchip tps" href="../fonctions/rs-ff.html">RS_FF</a> <a class="fchip cmp" href="../fonctions/selection-b.html">Selection_B</a> <a class="fchip lien" href="../fonctions/macro.html">Macro</a></p>
+<div class="tbl-wrap"><table class="tbl cards"><thead><tr><th>À animer</th><th>Animation</th><th>Signal</th><th>Réglage</th></tr></thead><tbody><tr><td>Carrousel</td><td data-label="Animation"><a class="fchip anim" href="../fonctions/rotation.html">Rotation</a></td><td data-label="Signal">la position (0 à 80 impulsions)</td><td data-label="Réglage">Start value 0, End value 80, Rotation angle 360, centre 50 / 50</td></tr><tr><td>Gobelets</td><td data-label="Animation"><a class="fchip anim" href="../fonctions/visibility.html">Visibility</a></td><td data-label="Signal">gobelet présent dans l&#x27;emplacement</td><td data-label="Réglage">une image par emplacement</td></tr></tbody></table></div>
+<p><a href="../projets/distributeur.html">← Retour au projet Distributeur</a></p></details></section>
+<section id="api"><h2>3. Ce que voit l'API</h2><p>L'API commande la rotation et reçoit une came « en position » ou des impulsions, plus une origine. Il doit arrêter le plateau au bon moment et ne jamais tourner pendant qu'un outil est dans un emplacement.</p></section>
+<section id="fonctions"><h2>4. Fonctions SIMIT et pourquoi</h2>
+<p>Les fonctions qui modélisent cet élément dans SIMIT. Touche un nom pour ouvrir sa fiche d'aide.</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Fonction</th><th>Pourquoi ici</th></tr></thead><tbody><tr><td><a class="fchip calc" href="../fonctions/int.html">INT</a></td><td>l&#x27;angle ou la position du plateau ; remis à 0 après un tour.</td></tr><tr><td><a class="fchip calc" href="../fonctions/mul.html">MUL</a></td><td>vitesse × rotation.</td></tr><tr><td><a class="fchip cmp" href="../fonctions/compare.html">Compare</a></td><td>la fenêtre autour de chaque position.</td></tr><tr><td><a class="fchip log" href="../fonctions/or.html">OR</a></td><td>être en face d&#x27;un des postes.</td></tr><tr><td><a class="fchip log" href="../fonctions/and.html">AND</a></td><td>pièce présente ET plateau en position ; tourner seulement si le moteur est disponible.</td></tr><tr><td><a class="fchip tps" href="../fonctions/rs-ff.html">RS_FF</a></td><td>le contenu d&#x27;un emplacement, qui tourne avec lui.</td></tr><tr><td><a class="fchip calc" href="../fonctions/counter.html">Counter</a></td><td>le nombre de pas, ou les doses reçues par un emplacement.</td></tr><tr><td><a class="fchip tps" href="../fonctions/delay.html">Delay</a></td><td>chargement automatique un peu après l&#x27;arrêt.</td></tr></tbody></table></div></section>
+<section id="demarche"><h2>5. Démarche dans SIMIT</h2>
+<p>Pas de schéma tout fait : construis le modèle toi-même, étape par étape.</p>
+<ol class="steps"><li>Fais tourner le plateau et ramène l&#x27;angle à 0 après un tour.</li><li>Construis la fenêtre « en position » pour une position, puis pour toutes.</li><li>Fais un tableau : pour chaque position du plateau, quel emplacement est devant quel poste ?</li><li>Mémorise le contenu d&#x27;un emplacement dans une macro.</li><li>Relie les postes aux emplacements avec ton tableau.</li><li>Teste avec une seule pièce : elle doit passer devant tous les postes, dans l&#x27;ordre.</li></ol>
+<h3>Indices</h3>
+<details class="note"><summary><b>Indice 1</b> : La pièce reste au premier poste</summary><p>Le contenu est attaché au poste au lieu de l&#x27;emplacement.</p></details><details class="note"><summary><b>Indice 2</b> : La fenêtre autour de 0° ne marche pas</summary><p>Autour de 0°, il y a deux morceaux : juste après 0 et juste avant 360.</p></details></section>
+<section id="verifier"><h2>6. Vérifier son modèle</h2><p>Ces essais sont généraux. Les valeurs de ton projet sont dans la partie 2.</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Essai</th><th>Résultat attendu</th></tr></thead><tbody><tr><td>Un tour complet</td><td>durée = 360° / vitesse, un passage à chaque poste.</td></tr><tr><td>Arrêt hors de la fenêtre</td><td>aucune pièce détectée aux postes.</td></tr><tr><td>Une pièce posée, trois pas</td><td>elle apparaît aux postes suivants, l&#x27;un après l&#x27;autre.</td></tr></tbody></table></div></section>
+<section id="erreurs"><h2>7. Erreurs fréquentes</h2>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Ce que tu observes</th><th>Cause probable</th></tr></thead><tbody><tr><td>L&#x27;angle dépasse 360°.</td><td>Remise à zéro absente.</td></tr><tr><td>Deux emplacements réagissent au même poste.</td><td>Tableau des correspondances faux.</td></tr><tr><td>La pièce disparaît quand le plateau tourne.</td><td>Présence calculée au lieu d&#x27;être mémorisée.</td></tr></tbody></table></div></section>
+<section id="animer"><h2>8. L'animer dans SIMIT</h2>
+<p>Pour que la vue montre ce qui se passe. Les réglages propres à chaque projet sont dans la partie 2. Les animations se placent dans le diagramme de la vue, jamais dans une macro ; elles lisent les sorties du modèle.</p>
+<div class="tbl-wrap"><table class="tbl cards"><thead><tr><th>Objet</th><th>Animation</th><th>Signal</th><th>Réglage</th></tr></thead><tbody><tr><td>Plateau</td><td data-label="Animation"><a class="fchip anim" href="../fonctions/rotation.html">Rotation</a></td><td data-label="Signal">l&#x27;angle (0 à 360°)</td><td data-label="Réglage">Start value 0, End value 360, Rotation angle 360, centre 50 / 50</td></tr><tr><td>Pièce ou gobelet dans son emplacement</td><td data-label="Animation"><a class="fchip anim" href="../fonctions/visibility.html">Visibility</a></td><td data-label="Signal">« présent » de l&#x27;emplacement</td><td data-label="Réglage">image visible seulement si l&#x27;emplacement est occupé</td></tr><tr><td>En position, origine</td><td data-label="Animation"><a class="fchip ui" href="../fonctions/binary-display.html">Binary display</a></td><td data-label="Signal">les deux détecteurs</td><td data-label="Réglage">ronds, à côté du plateau</td></tr><tr><td>Angle ou position</td><td data-label="Animation"><a class="fchip ui" href="../fonctions/digital-display.html">Digital display</a></td><td data-label="Signal">la position</td><td data-label="Réglage">sans décimale</td></tr></tbody></table></div>
+<div class="note"><b>Ajouter une animation</b>Dessine l'objet avec les <span class="ui">Graphic tools</span> (souvent un <span class="ui">Rectangle</span>, qui peut contenir une image PNG). Sélectionne-le, puis dans ses propriétés : <span class="ui">Animations</span> → <span class="ui">New animation</span> → choisis le type → <span class="ui">OK</span>. Dans <span class="ui">Signal</span>, cherche le signal avec le bouton jumelles ou glisse-le depuis la task card <span class="ui">Signals</span>. Fiches : <a class="fchip anim" href="../fonctions/movement.html">Movement</a> · <a class="fchip anim" href="../fonctions/rotation.html">Rotation</a> · <a class="fchip anim" href="../fonctions/scaling.html">Scaling</a> · <a class="fchip anim" href="../fonctions/visibility.html">Visibility</a> · <a class="fchip anim" href="../fonctions/image-change.html">Image change</a>.</div></section><section><h2>Pour continuer</h2><div class="next"><a class="btn" href="index.html">← Tous les éléments</a><a class="btn" href="../index.html#projets">Les projets</a><a class="btn" href="codeur-impulsions.html">Mesurer un mouvement par impulsions</a></div></section>
+  </article></div>
+</main>
+
+<footer class="foot"><div class="wrap"><span>© <span data-year></span> Automation Academy</span><a href="../../">Tous les outils</a></div></footer>
+</body>
+</html>

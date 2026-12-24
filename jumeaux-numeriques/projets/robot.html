@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Jumeau numérique : Cellule robotisée : portique et trois machines. Éléments particuliers, explication scientifique et fonctions SIMIT.">
+<meta name="theme-color" content="#111518">
+<title>Robot · Automation Academy</title>
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<script src="../../assets/js/site.js" defer></script>
+</head>
+<body>
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="../../"><span class="brand-mark">AA</span>Automation Academy</a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav">
+      <a href="../../">Tous les outils</a>
+      <a href="../" aria-current="page">Jumeaux numériques</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="crumbs"><a href="../../">Accueil</a> / <a href="../">Jumeaux numériques</a> / Robot</p>
+  <header class="page-head">
+    <p class="kicker">Projet · mandats 5 à 7</p>
+    <h1>Cellule robotisée : portique et trois machines</h1>
+    <p>Le jumeau numérique pas à pas : la physique de chaque équipement et les fonctions SIMIT pour le modéliser.</p>
+  </header>
+  <div class="stack">
+<section class="card"><h2>L'installation</h2>
+<p>Un convoyeur amène des pièces brutes. Un robot portique charge et décharge trois machines-outils, puis pose les pièces finies sur une palette. Un compresseur alimente la pince et les étaux en air comprimé. Une barrière protège la zone.</p>
+<p class="small muted">Mandats 5 à 7 · 33 entrées et 23 sorties TOR · 1 entrée et 1 sortie analogiques.</p>
+<div class="note"><b>Qui fait quoi ?</b>SIMIT calcule le robot, les machines, le convoyeur, la palette et la pression. L&#x27;API décide de l&#x27;ordre des programmes, autorise les mouvements et règle la pression.</div></section>
+<div class="section-title"><h2>Les éléments particuliers</h2></div>
+<p class="muted" style="margin-top:-6px">Touche un élément : tu y trouves l'explication scientifique, les valeurs du projet, les fonctions SIMIT et pourquoi, les essais attendus et ce qu'il faut animer.</p>
+<div class="ecards"><a class="ecard" href="../elements/dialogue-machine.html#robot-1"><span class="n">1</span><b>Robot portique</b>
+<span class="rep">-KF1, -BG1</span><span class="sci">L&#x27;API envoie un numéro de programme sur trois bits ; le robot vérifie, travaille et répond.</span>
+<span class="fl"><span class="fchip calc">ADD</span><span class="fchip calc">MUL</span><span class="fchip cmp">Compare_I</span><span class="fchip tps">Pulse</span><span class="fchip tps">RS_FF</span><span class="fchip calc">INT</span><span class="fchip log">AND</span><span class="fchip log">NOT</span></span></a><a class="ecard" href="../elements/dialogue-machine.html#robot-2"><span class="n">2</span><b>Machines-outils 1 à 3</b>
+<span class="rep">-KF2 à -KF4, -FC2 à -FC4</span><span class="sci">La commande numérique refuse un départ dangereux : c&#x27;est sa propre sécurité.</span>
+<span class="fl"><span class="fchip tps">Pulse</span><span class="fchip log">AND</span><span class="fchip calc">INT</span><span class="fchip tps">RS_FF</span><span class="fchip cmp">Selection_B</span><span class="fchip lien">Macro</span></span></a><a class="ecard" href="../elements/actionneur-course.html#robot-3"><span class="n">3</span><b>Portes et étaux</b>
+<span class="rep">-QM1 à -QM6, -BG4 à -BG12</span><span class="sci">La porte a deux fins de course, l&#x27;étau un seul retour.</span>
+<span class="fl"><span class="fchip calc">INT</span><span class="fchip cmp">Selection</span><span class="fchip tps">Delay</span><span class="fchip cmp">Selection_B</span><span class="fchip lien">Macro</span></span></a><a class="ecard" href="../elements/convoyeur-accumulation.html#robot-4"><span class="n">4</span><b>Convoyeur d&#x27;entrée et palette</b>
+<span class="rep">-QA2, -QM7, -BG2, -BG3, -BG13</span><span class="sci">Les bruts attendent en butée ; les pièces finies s&#x27;accumulent sur la palette.</span>
+<span class="fl"><span class="fchip calc">INT</span><span class="fchip tps">Pulse</span><span class="fchip calc">Counter</span><span class="fchip tps">Delay</span><span class="fchip cmp">Compare_I</span><span class="fchip tps">RS_FF</span></span></a><a class="ecard" href="../elements/pression.html#robot-5"><span class="n">5</span><b>Air comprimé</b>
+<span class="rep">-QA1, -FC1, -BT1, -BP1</span><span class="sci">Le compresseur remplit le réservoir, les machines et les fuites le vident.</span>
+<span class="fl"><span class="fchip calc">INT</span><span class="fchip calc">MUL</span><span class="fchip calc">SUB</span><span class="fchip calc">ADD</span><span class="fchip cmp">Selection</span><span class="fchip calc">Raw2Phys</span><span class="fchip calc">Limiter</span><span class="fchip cmp">Compare</span><span class="fchip ui">New trend</span></span></a><a class="ecard" href="../elements/mesure-analogique.html#robot-6"><span class="n">6</span><b>Mesure de pression et vitesse du compresseur</b>
+<span class="rep">-BP2, -QA3</span><span class="sci">5 bar, c&#x27;est la moitié de la plage.</span>
+<span class="fl"><span class="fchip calc">Phys2Raw</span><span class="fchip calc">Raw2Phys</span><span class="fchip calc">Limiter</span><span class="fchip cmp">Selection</span></span></a><a class="ecard" href="../elements/pupitre.html#robot-7"><span class="n">7</span><b>Pupitre de commande</b>
+<span class="rep">-SF1 à -SF6</span><span class="sci">Marche, arrêt, arrêt d&#x27;urgence, départ, acquittement et sélecteur Manuel / Auto.</span>
+<span class="fl"><span class="fchip ui">Pushbutton</span><span class="fchip ui">Switch</span><span class="fchip ui">Step switch</span><span class="fchip cmp">Compare_I</span><span class="fchip ui">Binary display</span><span class="fchip log">NOT</span></span></a></div>
+<section class="card" id="commun"><h2>Parties communes du modèle</h2>
+<div class="tbl-wrap"><table class="tbl cards"><thead><tr><th>Partie</th><th>Rôle</th><th>Fonctions</th></tr></thead><tbody><tr><td><b>Couplage et mode test</b></td><td data-label="Rôle">Lire les sorties de l&#x27;API, écrire ses entrées ; choisir entre l&#x27;API et le pupitre de test.</td><td data-label="Fonctions"><a class="fchip lien" href="../fonctions/input-output.html">Input / Output</a> <a class="fchip lien" href="../fonctions/connector.html">Connector</a> <a class="fchip cmp" href="../fonctions/selection-b.html">Selection_B</a></td></tr><tr><td><b>Journal des événements</b></td><td data-label="Rôle">Chaque événement reste affiché en rouge dans la zone Messages jusqu&#x27;à l&#x27;acquittement du pupitre de test.</td><td data-label="Fonctions"><a class="fchip log" href="../fonctions/and.html">AND</a> <a class="fchip tps" href="../fonctions/rs-ff.html">RS_FF</a> <a class="fchip anim" href="../fonctions/visibility.html">Visibility</a></td></tr><tr><td><b>Scénarios</b></td><td data-label="Rôle">Partir toujours du même état pour comparer deux essais.</td><td data-label="Fonctions"><a class="fchip ui" href="../fonctions/pushbutton.html">Pushbutton</a> <a class="fchip calc" href="../fonctions/int.html">INT</a> <a class="fchip ui" href="../fonctions/snapshots.html">Snapshots</a></td></tr><tr><td><b>Macros</b></td><td data-label="Rôle">Un seul modèle par type d&#x27;équipement, une instance par appareil.</td><td data-label="Fonctions"><a class="fchip lien" href="../fonctions/macro.html">Macro</a></td></tr></tbody></table></div></section>
+<section class="card" id="defauts"><h2>Des défauts pour tester le programme</h2>
+<p>Un modèle utile sait aussi tomber en panne. Le défaut change ce que l'API voit ; la physique, elle, continue.</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Défaut</th><th>Ce qui se passe</th></tr></thead><tbody><tr><td>Compresseur indisponible</td><td>la pression baisse</td></tr><tr><td>Détecteur de butée bloqué</td><td>le robot part sans pièce, ou n&#x27;en voit plus</td></tr><tr><td>Porte bloquée ou fin de course absente</td><td>la machine n&#x27;est jamais prête</td></tr><tr><td>Mesure de pression fausse</td><td>figée, à 0 ou au maximum</td></tr></tbody></table></div>
+<p>Événements à afficher dans la zone Messages : collision, prise à vide, pièce tombée, intrusion robot en mouvement, départ refusé, usinage interrompu, palette surchargée, soupape ouverte.</p></section>
+<section class="card" id="scenarios"><h2>Des états de départ</h2>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Scénario</th><th>État de départ</th></tr></thead><tbody><tr><td><b>A</b></td><td>repos</td></tr><tr><td><b>B</b></td><td>6 bar, un brut dans chaque machine (mandat 5)</td></tr><tr><td><b>C</b></td><td>4 bar, mode modulant (mandat 6)</td></tr><tr><td><b>D</b></td><td>6 bar, mode modulant, convoyeur plein (mandat 7)</td></tr></tbody></table></div>
+<p>Courbe utile dans <a class="fchip ui" href="../fonctions/new-trend.html">New trend</a> : pression, vitesse du compresseur et robot en cycle.</p></section>
+<section class="card" id="fonctions"><h2>Les 35 fonctions SIMIT du projet</h2><ul><li>Calcul et bilan : <a class="fchip calc" href="../fonctions/sub.html">SUB</a> <a class="fchip calc" href="../fonctions/mul.html">MUL</a> <a class="fchip calc" href="../fonctions/int.html">INT</a> <a class="fchip calc" href="../fonctions/add.html">ADD</a> <a class="fchip calc" href="../fonctions/limiter.html">Limiter</a> <a class="fchip calc" href="../fonctions/phys2raw.html">Phys2Raw</a> <a class="fchip calc" href="../fonctions/raw2phys.html">Raw2Phys</a> <a class="fchip calc" href="../fonctions/counter.html">Counter</a></li><li>Comparaison et sélection : <a class="fchip cmp" href="../fonctions/selection.html">Selection</a> <a class="fchip cmp" href="../fonctions/selection-b.html">Selection_B</a> <a class="fchip cmp" href="../fonctions/compare.html">Compare</a> <a class="fchip cmp" href="../fonctions/compare-i.html">Compare_I</a></li><li>Logique : <a class="fchip log" href="../fonctions/and.html">AND</a> <a class="fchip log" href="../fonctions/or.html">OR</a> <a class="fchip log" href="../fonctions/not.html">NOT</a></li><li>Temps et mémoire : <a class="fchip tps" href="../fonctions/delay.html">Delay</a> <a class="fchip tps" href="../fonctions/pulse.html">Pulse</a> <a class="fchip tps" href="../fonctions/rs-ff.html">RS_FF</a></li><li>Pupitre et affichage : <a class="fchip ui" href="../fonctions/pushbutton.html">Pushbutton</a> <a class="fchip ui" href="../fonctions/switch.html">Switch</a> <a class="fchip ui" href="../fonctions/step-switch.html">Step switch</a> <a class="fchip ui" href="../fonctions/binary-display.html">Binary display</a> <a class="fchip ui" href="../fonctions/digital-display.html">Digital display</a> <a class="fchip ui" href="../fonctions/bar-graph-display.html">Bar graph display</a> <a class="fchip ui" href="../fonctions/analog-display.html">Analog display</a> <a class="fchip ui" href="../fonctions/new-trend.html">New trend</a> <a class="fchip ui" href="../fonctions/snapshots.html">Snapshots</a></li><li>Liaisons et couplage : <a class="fchip lien" href="../fonctions/macro.html">Macro</a> <a class="fchip lien" href="../fonctions/connector.html">Connector</a> <a class="fchip lien" href="../fonctions/input-output.html">Input / Output</a> <a class="fchip lien" href="../fonctions/connecteurs-abj.html">A, B, J</a> <a class="fchip lien" href="../fonctions/messages.html">Messages</a></li><li>Animations de la vue : <a class="fchip anim" href="../fonctions/movement.html">Movement</a> <a class="fchip anim" href="../fonctions/visibility.html">Visibility</a> <a class="fchip anim" href="../fonctions/image-change.html">Image change</a></li></ul></section>
+<section class="card"><h2>Pour continuer</h2><div class="next"><a class="btn" href="../index.html#projets">← Tous les projets</a><a class="btn" href="../fonctions/index.html">Fonctions SIMIT</a><a class="btn" href="serre.html">Projet suivant : Serre →</a></div></section>
+  </div>
+</main>
+
+<footer class="foot"><div class="wrap"><span>© <span data-year></span> Automation Academy</span><a href="../../">Tous les outils</a></div></footer>
+</body>
+</html>

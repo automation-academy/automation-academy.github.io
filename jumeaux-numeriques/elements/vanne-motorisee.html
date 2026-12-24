@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="La vanne ne saute pas d&#x27;ouverte à fermée : elle se déplace. Pendant la course, aucun fin de course n&#x27;est actif et le débit change peu à peu.">
+<meta name="theme-color" content="#111518">
+<title>Une vanne motorisée : course, position et débit · Automation Academy</title>
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<script src="../../assets/js/site.js" defer></script>
+</head>
+<body>
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="../../"><span class="brand-mark">AA</span>Automation Academy</a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav">
+      <a href="../../">Tous les outils</a>
+      <a href="../" aria-current="page">Jumeaux numériques</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="crumbs"><a href="../../">Accueil</a> / <a href="../">Jumeaux numériques</a> / <a href="index.html">Éléments</a> / Vanne motorisée ou modulante</p>
+  <header class="page-head">
+    <p class="kicker">Élément · Vanne motorisée ou modulante</p>
+    <h1>Une vanne motorisée : course, position et débit</h1>
+    <p>La vanne ne saute pas d&#x27;ouverte à fermée : elle se déplace. Pendant la course, aucun fin de course n&#x27;est actif et le débit change peu à peu.</p>
+  </header>
+  <div class="doc"><aside class="toc"><details open><summary>Sommaire</summary><strong>Sommaire</strong><ol><li><a href="#principe">Le principe</a></li><li><a href="#projet">Dans les projets</a></li><li><a href="#api">Ce que voit l&#x27;API</a></li><li><a href="#fonctions">Fonctions SIMIT</a></li><li><a href="#demarche">Démarche dans SIMIT</a></li><li><a href="#verifier">Vérifier son modèle</a></li><li><a href="#erreurs">Erreurs fréquentes</a></li><li><a href="#animer">L&#x27;animer dans SIMIT</a></li></ol></details></aside><article class="article">
+<section id="principe"><h2>1. Le principe</h2><p>Un petit moteur ou un actionneur pneumatique tourne la vanne. L'ordre de l'API fixe la <b>cible</b> (ouverte ou fermée) ; la <b>position</b> avance vers cette cible à vitesse constante.</p>
+<div class="formula">position : 0 → 100 % en t<sub>course</sub><br>Q = Q<sub>max</sub> · position / 100<small>Q : débit · Q<sub>max</sub> : débit à pleine ouverture · le débit proportionnel à la position est une simplification du modèle.</small></div>
+<p>Exemple : une vanne de 4 L/s avec une course de 2 s. Après 1 s, elle est à 50 % : il passe 2 L/s. Pendant l'ouverture complète, il passe donc en moyenne 2 L/s pendant 2 s, soit 4 L.</p>
+<p>Deux <b>fins de course</b> disent « ouverte » et « fermée ». Pendant la course, les deux valent 0. Si l'ordre s'inverse à mi-course, la vanne repart de sa position, pas du bout.</p>
+<p>Une vanne <b>modulante</b> peut s'arrêter à n'importe quelle ouverture : sa consigne est un signal analogique (voir <a href="mesure-analogique.html">mesures et consignes analogiques</a>).</p></section>
+<section id="projet"><h2>2. Dans les projets</h2>
+<p>Touche ton projet pour voir ses valeurs, les essais attendus et ce qu'il faut animer. Valeurs pédagogiques : l'enseignant peut les changer.</p><details class="note proj" id="lavage-4"><summary><b>Lavage</b> : Vanne d&#x27;appoint</summary>
+<p class="rep">-QM1, -BG1, -BG2</p><p>L&#x27;eau du réseau complète la cuve ; la vanne met 2 s pour s&#x27;ouvrir.</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Élément</th><th>Valeur</th></tr></thead><tbody><tr><td>Débit à pleine ouverture</td><td>4 L/s</td></tr><tr><td>Course complète</td><td>2 s</td></tr></tbody></table></div>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Essai</th><th>Résultat attendu</th></tr></thead><tbody><tr><td>Ouverture</td><td>Fermee retombe tout de suite, Ouverte arrive après 2 s</td></tr><tr><td>Ordre inversé après 1 s</td><td>retour à la butée fermée 1 s plus tard</td></tr></tbody></table></div>
+<p>Fonctions SIMIT : <a class="fchip calc" href="../fonctions/int.html">INT</a> <a class="fchip cmp" href="../fonctions/selection.html">Selection</a> <a class="fchip calc" href="../fonctions/mul.html">MUL</a> <a class="fchip cmp" href="../fonctions/selection-b.html">Selection_B</a></p>
+<div class="tbl-wrap"><table class="tbl cards"><thead><tr><th>À animer</th><th>Animation</th><th>Signal</th><th>Réglage</th></tr></thead><tbody><tr><td>Vanne</td><td data-label="Animation"><a class="fchip anim" href="../fonctions/image-change.html">Image change</a></td><td data-label="Signal">Y_Appoint_Ouverte</td><td data-label="Réglage">images vanne fermée / ouverte</td></tr><tr><td>Ouverture</td><td data-label="Animation"><a class="fchip ui" href="../fonctions/bar-graph-display.html">Bar graph display</a></td><td data-label="Signal">la position</td><td data-label="Réglage">Start value 0, End value 100</td></tr></tbody></table></div>
+<p><a href="../projets/lavage.html">← Retour au projet Lavage</a></p></details><details class="note proj" id="parking-4"><summary><b>Parking</b> : Vanne de la réserve</summary>
+<p class="rep">-QM1, -BG1, -BG2</p><p>Elle met 2 s pour s&#x27;ouvrir ; le débit suit la position.</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Élément</th><th>Valeur</th></tr></thead><tbody><tr><td>Débit à pleine ouverture</td><td>5 L/s</td></tr><tr><td>Course complète</td><td>2 s</td></tr></tbody></table></div>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Essai</th><th>Résultat attendu</th></tr></thead><tbody><tr><td>Ouvrir</td><td>les deux retours à 0 pendant 2 s, puis Ouverte à 1</td></tr><tr><td>Ordre inversé à mi-course</td><td>la vanne repart de sa position</td></tr></tbody></table></div>
+<p>Fonctions SIMIT : <a class="fchip calc" href="../fonctions/int.html">INT</a> <a class="fchip cmp" href="../fonctions/selection.html">Selection</a> <a class="fchip calc" href="../fonctions/mul.html">MUL</a> <a class="fchip cmp" href="../fonctions/selection-b.html">Selection_B</a></p>
+<div class="tbl-wrap"><table class="tbl cards"><thead><tr><th>À animer</th><th>Animation</th><th>Signal</th><th>Réglage</th></tr></thead><tbody><tr><td>Vanne</td><td data-label="Animation"><a class="fchip anim" href="../fonctions/image-change.html">Image change</a></td><td data-label="Signal">Y_Reserve_Ouverte</td><td data-label="Réglage">images vanne fermée / ouverte</td></tr></tbody></table></div>
+<p><a href="../projets/parking.html">← Retour au projet Parking</a></p></details><details class="note proj" id="pompage-4"><summary><b>Pompage</b> : Vanne de refoulement de P3</summary>
+<p class="rep">-QM1, -BG3, -BG4</p><p>L&#x27;ordre des opérations compte : couper la pompe vanne ouverte provoque un coup de bélier.</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Élément</th><th>Valeur</th></tr></thead><tbody><tr><td>Débit de P3 à pleine ouverture</td><td>40 L/s</td></tr><tr><td>Course</td><td>5 s</td></tr><tr><td>Coup de bélier</td><td>arrêt de la rotation avec plus de 20 % d&#x27;ouverture</td></tr><tr><td>Échauffement</td><td>plus de 30 s de rotation vanne fermée</td></tr></tbody></table></div>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Essai</th><th>Résultat attendu</th></tr></thead><tbody><tr><td>P3 en rotation, vanne à 50 %</td><td>20 L/s</td></tr><tr><td>Arrêter P3 vanne ouverte</td><td>« coup de bélier »</td></tr><tr><td>Tourner 40 s vanne fermée</td><td>« échauffement » après 30 s</td></tr></tbody></table></div>
+<p>Fonctions SIMIT : <a class="fchip calc" href="../fonctions/int.html">INT</a> <a class="fchip cmp" href="../fonctions/selection.html">Selection</a> <a class="fchip calc" href="../fonctions/mul.html">MUL</a> <a class="fchip cmp" href="../fonctions/compare.html">Compare</a> <a class="fchip log" href="../fonctions/and.html">AND</a> <a class="fchip tps" href="../fonctions/delay.html">Delay</a> <a class="fchip cmp" href="../fonctions/selection-b.html">Selection_B</a></p>
+<div class="tbl-wrap"><table class="tbl cards"><thead><tr><th>À animer</th><th>Animation</th><th>Signal</th><th>Réglage</th></tr></thead><tbody><tr><td>Vanne</td><td data-label="Animation"><a class="fchip anim" href="../fonctions/rotation.html">Rotation</a></td><td data-label="Signal">la position (0 à 100 %)</td><td data-label="Réglage">Start value 0, End value 100, Rotation angle 90, centre 50 / 50</td></tr></tbody></table></div>
+<p><a href="../projets/pompage.html">← Retour au projet Pompage</a></p></details><details class="note proj" id="reacteur-1"><summary><b>Réacteur</b> : Vannes de dosage et de vidange</summary>
+<p class="rep">-QM1 à -QM4, -BG1 à -BG8</p><p>Quatre vannes identiques : à la fermeture, il coule encore un peu.</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Élément</th><th>Valeur</th></tr></thead><tbody><tr><td>Débit de A, B et C</td><td>5 L/s à pleine ouverture</td></tr><tr><td>Débit de vidange</td><td>10 L/s</td></tr><tr><td>Course</td><td>2 s</td></tr></tbody></table></div>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Essai</th><th>Résultat attendu</th></tr></thead><tbody><tr><td>Ouvrir puis fermer</td><td>les deux retours à 0 pendant 2 s</td></tr><tr><td>Fermer une vanne grande ouverte</td><td>il s&#x27;écoule encore 5 L pendant la course</td></tr></tbody></table></div>
+<p>Fonctions SIMIT : <a class="fchip calc" href="../fonctions/int.html">INT</a> <a class="fchip cmp" href="../fonctions/selection.html">Selection</a> <a class="fchip calc" href="../fonctions/mul.html">MUL</a> <a class="fchip cmp" href="../fonctions/selection-b.html">Selection_B</a> <a class="fchip lien" href="../fonctions/macro.html">Macro</a></p>
+<div class="tbl-wrap"><table class="tbl cards"><thead><tr><th>À animer</th><th>Animation</th><th>Signal</th><th>Réglage</th></tr></thead><tbody><tr><td>Vannes</td><td data-label="Animation"><a class="fchip anim" href="../fonctions/image-change.html">Image change</a></td><td data-label="Signal">Ouverte de chaque vanne</td><td data-label="Réglage">images vanne fermée / ouverte</td></tr><tr><td>Produit qui coule</td><td data-label="Animation"><a class="fchip anim" href="../fonctions/visibility.html">Visibility</a></td><td data-label="Signal">débit non nul</td><td data-label="Réglage">une couleur par réactif</td></tr></tbody></table></div>
+<p><a href="../projets/reacteur.html">← Retour au projet Réacteur</a></p></details><details class="note proj" id="serre-2"><summary><b>Serre</b> : Vannes des zones</summary>
+<p class="rep">-QM1 à -QM4, -BG1 à -BG4</p><p>Quatre vannes identiques, un seul retour : « complètement ouverte ».</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Élément</th><th>Valeur</th></tr></thead><tbody><tr><td>Course</td><td>2 s</td></tr></tbody></table></div>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Essai</th><th>Résultat attendu</th></tr></thead><tbody><tr><td>Ouvrir</td><td>VanneOuverte à 1 après 2 s</td></tr><tr><td>Vanne bloquée (défaut)</td><td>l&#x27;humidité de la zone ne monte plus</td></tr></tbody></table></div>
+<p>Fonctions SIMIT : <a class="fchip calc" href="../fonctions/int.html">INT</a> <a class="fchip cmp" href="../fonctions/selection.html">Selection</a> <a class="fchip cmp" href="../fonctions/selection-b.html">Selection_B</a> <a class="fchip lien" href="../fonctions/macro.html">Macro</a></p>
+<div class="tbl-wrap"><table class="tbl cards"><thead><tr><th>À animer</th><th>Animation</th><th>Signal</th><th>Réglage</th></tr></thead><tbody><tr><td>Vannes</td><td data-label="Animation"><a class="fchip anim" href="../fonctions/image-change.html">Image change</a></td><td data-label="Signal">VanneOuverte de la zone</td><td data-label="Réglage">images fermée / ouverte</td></tr><tr><td>Eau qui arrose</td><td data-label="Animation"><a class="fchip anim" href="../fonctions/visibility.html">Visibility</a></td><td data-label="Signal">vanne ouverte et pompe en marche</td><td data-label="Réglage">gouttes au-dessus de la zone</td></tr></tbody></table></div>
+<p><a href="../projets/serre.html">← Retour au projet Serre</a></p></details></section>
+<section id="api"><h2>3. Ce que voit l'API</h2><p>L'API donne un ordre (ouvrir) et reçoit deux fins de course (ouverte, fermée). Trois états sont normaux : ouverte, fermée, en course. Les deux fins de course à 1 en même temps, c'est un défaut de détecteur.</p></section>
+<section id="fonctions"><h2>4. Fonctions SIMIT et pourquoi</h2>
+<p>Les fonctions qui modélisent cet élément dans SIMIT. Touche un nom pour ouvrir sa fiche d'aide.</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Fonction</th><th>Pourquoi ici</th></tr></thead><tbody><tr><td><a class="fchip calc" href="../fonctions/int.html">INT</a></td><td>la position de la vanne, entre deux butées : fermée et ouverte. Ses sorties de limite servent de fins de course.</td></tr><tr><td><a class="fchip cmp" href="../fonctions/selection.html">Selection</a></td><td>choisit le sens : la position augmente ou diminue selon l&#x27;ordre.</td></tr><tr><td><a class="fchip calc" href="../fonctions/mul.html">MUL</a></td><td>débit = débit maximal × ouverture.</td></tr><tr><td><a class="fchip cmp" href="../fonctions/selection-b.html">Selection_B</a></td><td>défaut « fin de course absent ou collé ».</td></tr><tr><td><a class="fchip ui" href="../fonctions/bar-graph-display.html">Bar graph display</a></td><td>voir l&#x27;ouverture sur la vue.</td></tr></tbody></table></div></section>
+<section id="demarche"><h2>5. Démarche dans SIMIT</h2>
+<p>Pas de schéma tout fait : construis le modèle toi-même, étape par étape.</p>
+<ol class="steps"><li>Calcule la vitesse de la vanne en % par seconde à partir de sa course.</li><li>Fais avancer la position dans un sens, puis dans l&#x27;autre, selon l&#x27;ordre.</li><li>Arrête la position aux deux bouts et trouve où lire « ouverte » et « fermée ».</li><li>Calcule le débit à partir de la position, pas de l&#x27;ordre.</li><li>Ajoute les défauts : vanne bloquée, fin de course absent.</li></ol>
+<h3>Indices</h3>
+<details class="note"><summary><b>Indice 1</b> : Où trouver les fins de course ?</summary><p>L&#x27;intégrateur a deux sorties qui disent « limite haute atteinte » et « limite basse atteinte ».</p></details><details class="note"><summary><b>Indice 2</b> : Comment bloquer la vanne ?</summary><p>Une vanne bloquée garde sa position. Quelle vitesse faut-il alors donner à l&#x27;intégrateur ?</p></details></section>
+<section id="verifier"><h2>6. Vérifier son modèle</h2><p>Ces essais sont généraux. Les valeurs de ton projet sont dans la partie 2.</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Essai</th><th>Résultat attendu</th></tr></thead><tbody><tr><td>Ordre d&#x27;ouverture</td><td>« fermée » retombe tout de suite, « ouverte » arrive après la durée de la course.</td></tr><tr><td>Ordre inversé à mi-course</td><td>la vanne met le même temps pour revenir que pour être arrivée là.</td></tr><tr><td>Débit à 50 % d&#x27;ouverture</td><td>la moitié du débit maximal.</td></tr></tbody></table></div></section>
+<section id="erreurs"><h2>7. Erreurs fréquentes</h2>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Ce que tu observes</th><th>Cause probable</th></tr></thead><tbody><tr><td>« Ouverte » et « fermée » valent 1 ensemble.</td><td>Fins de course reliés à l&#x27;ordre au lieu de la position.</td></tr><tr><td>Le débit arrive d&#x27;un coup.</td><td>Débit calculé avec l&#x27;ordre.</td></tr><tr><td>La course est trop longue ou trop courte.</td><td>T de l&#x27;INT et vitesse en %/s ne vont pas ensemble.</td></tr></tbody></table></div></section>
+<section id="animer"><h2>8. L'animer dans SIMIT</h2>
+<p>Pour que la vue montre ce qui se passe. Les réglages propres à chaque projet sont dans la partie 2. Les animations se placent dans le diagramme de la vue, jamais dans une macro ; elles lisent les sorties du modèle.</p>
+<div class="tbl-wrap"><table class="tbl cards"><thead><tr><th>Objet</th><th>Animation</th><th>Signal</th><th>Réglage</th></tr></thead><tbody><tr><td>Corps de la vanne</td><td data-label="Animation"><a class="fchip anim" href="../fonctions/image-change.html">Image change</a></td><td data-label="Signal">fin de course « ouverte »</td><td data-label="Réglage">images vanne fermée / ouverte</td></tr><tr><td>Volant ou papillon</td><td data-label="Animation"><a class="fchip anim" href="../fonctions/rotation.html">Rotation</a></td><td data-label="Signal">la position (0 à 100 %)</td><td data-label="Réglage">Start value 0, End value 100, Rotation angle 90, centre 50 / 50</td></tr><tr><td>Ouverture</td><td data-label="Animation"><a class="fchip ui" href="../fonctions/bar-graph-display.html">Bar graph display</a></td><td data-label="Signal">la position</td><td data-label="Réglage">Start value 0, End value 100</td></tr><tr><td>Jet de liquide</td><td data-label="Animation"><a class="fchip anim" href="../fonctions/visibility.html">Visibility</a></td><td data-label="Signal">débit non nul</td><td data-label="Réglage">Rectangle bleu sous la vanne</td></tr></tbody></table></div>
+<div class="note"><b>Ajouter une animation</b>Dessine l'objet avec les <span class="ui">Graphic tools</span> (souvent un <span class="ui">Rectangle</span>, qui peut contenir une image PNG). Sélectionne-le, puis dans ses propriétés : <span class="ui">Animations</span> → <span class="ui">New animation</span> → choisis le type → <span class="ui">OK</span>. Dans <span class="ui">Signal</span>, cherche le signal avec le bouton jumelles ou glisse-le depuis la task card <span class="ui">Signals</span>. Fiches : <a class="fchip anim" href="../fonctions/movement.html">Movement</a> · <a class="fchip anim" href="../fonctions/rotation.html">Rotation</a> · <a class="fchip anim" href="../fonctions/scaling.html">Scaling</a> · <a class="fchip anim" href="../fonctions/visibility.html">Visibility</a> · <a class="fchip anim" href="../fonctions/image-change.html">Image change</a>.</div></section><section><h2>Pour continuer</h2><div class="next"><a class="btn" href="index.html">← Tous les éléments</a><a class="btn" href="../index.html#projets">Les projets</a></div></section>
+  </article></div>
+</main>
+
+<footer class="foot"><div class="wrap"><span>© <span data-year></span> Automation Academy</span><a href="../../">Tous les outils</a></div></footer>
+</body>
+</html>

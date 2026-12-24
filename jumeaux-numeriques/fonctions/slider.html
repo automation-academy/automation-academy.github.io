@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Fonction SIMIT Slider (Curseur) : rôle, entrées, sorties, paramètres, essai et utilisation dans les projets.">
+<meta name="theme-color" content="#111518">
+<title>Slider : Curseur · Automation Academy</title>
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<script src="../../assets/js/site.js" defer></script>
+</head>
+<body>
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="../../"><span class="brand-mark">AA</span>Automation Academy</a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav">
+      <a href="../../">Tous les outils</a>
+      <a href="../" aria-current="page">Jumeaux numériques</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="crumbs"><a href="../../">Accueil</a> / <a href="../">Jumeaux numériques</a> / <a href="index.html">Fonctions SIMIT</a> / Slider</p>
+  <header class="page-head">
+    <p class="kicker">Fonction SIMIT · Pupitre et affichage</p>
+    <h1>Slider : Curseur</h1>
+    <p>Fiche d&#x27;aide pour la programmation dans SIMIT.</p>
+  </header>
+  <div class="doc"><aside class="toc"><details open><summary>Sommaire</summary><strong>Sommaire</strong><ol><li><a href="#role">À quoi sert-elle ?</a></li><li><a href="#tester">La tester seule</a></li><li><a href="#projets">Dans les projets</a></li></ol></details></aside><article class="article">
+<section id="role"><h2>À quoi sert-elle ?</h2><figure class="sym"><img src="../img/simit/slider.png" alt="Symbole Slider dans SIMIT"></figure><p></p><p><strong>Bibliothèque :</strong> Controls → Input</p><p><strong>Rôle :</strong> règle une valeur analogique ou entière avec la souris (cliquer à gauche ou à droite du curseur = un pas).</p><p><strong>Propriétés :</strong> <span class="ui">General</span> → <span class="ui">Default</span> ; <span class="ui">View</span> → <span class="ui">Start value</span> et <span class="ui">End value</span> (échelle), <span class="ui">Increment</span> (pas), <span class="ui">Orientation</span> (<span class="ui">Horizontal</span> / <span class="ui">Vertical</span>), <span class="ui">Show value</span>.</p><p><strong>Exemples :</strong> débit d'arrivée d'eau, température extérieure, vitesse du vent, perturbation.</p></section>
+
+<section id="tester"><h2>La tester seule</h2>
+<p>Avant de l'utiliser dans un modèle, essaie la fonction dans un diagramme vide, avec des interrupteurs et des afficheurs.</p>
+<div class="note ok"><b>Essai</b>Start value 0, End value 40, relié à un Digital display : déplace le curseur, la valeur suit. Règle Increment pour choisir la taille d&#x27;un pas.</div></section>
+<section id="projets"><h2>Dans les projets</h2>
+<div class="tbl-wrap"><table class="tbl cards"><thead><tr><th>Élément</th><th>Rôle</th><th>Projets</th></tr></thead><tbody><tr><td><a href="../elements/cuve-bilan.html">Cuve, bassin ou réservoir</a></td><td data-label="Rôle">régler une valeur pendant l&#x27;essai.</td><td data-label="Projets"><a href="../elements/cuve-bilan.html#parking-1">Parking</a>, <a href="../elements/cuve-bilan.html#pompage-1">Pompage</a>, <a href="../elements/cuve-bilan.html#serre-1">Serre</a>, <a href="../elements/cuve-bilan.html#telesiege-5">Télésiège</a></td></tr><tr><td><a href="../elements/temperature-premier-ordre.html">Température : gain et constante de temps</a></td><td data-label="Rôle">régler une valeur pendant l&#x27;essai.</td><td data-label="Projets"><a href="../elements/temperature-premier-ordre.html#serre-4">Serre</a></td></tr><tr><td><a href="../elements/codeur-impulsions.html">Codeur, came, anémomètre : des impulsions</a></td><td data-label="Rôle">régler une valeur pendant l&#x27;essai.</td><td data-label="Projets"><a href="../elements/codeur-impulsions.html#fontaine-4">Fontaine</a>, <a href="../elements/codeur-impulsions.html#serre-6">Serre</a></td></tr><tr><td><a href="../elements/co-ventilation.html">Concentration de CO et ventilation</a></td><td data-label="Rôle">régler l&#x27;émission au pupitre de test.</td><td data-label="Projets"><a href="../elements/co-ventilation.html#parking-5">Parking</a></td></tr></tbody></table></div></section>
+<section><h2>Pour continuer</h2><div class="next"><a class="btn" href="index.html">← Toutes les fonctions</a><a class="btn" href="../elements/index.html">Les éléments</a></div>
+<p class="small muted">Aide complète dans SIMIT : sélectionne le composant et appuie sur F1.</p></section>
+  </article></div>
+</main>
+
+<footer class="foot"><div class="wrap"><span>© <span data-year></span> Automation Academy</span><a href="../../">Tous les outils</a></div></footer>
+
+</body>
+</html>

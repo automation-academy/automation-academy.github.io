@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Fonction SIMIT ADD (Addition) : rôle, entrées, sorties, paramètres, essai et utilisation dans les projets.">
+<meta name="theme-color" content="#111518">
+<title>ADD : Addition · Automation Academy</title>
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<script src="../../assets/js/site.js" defer></script>
+</head>
+<body>
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="../../"><span class="brand-mark">AA</span>Automation Academy</a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav">
+      <a href="../../">Tous les outils</a>
+      <a href="../" aria-current="page">Jumeaux numériques</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="crumbs"><a href="../../">Accueil</a> / <a href="../">Jumeaux numériques</a> / <a href="index.html">Fonctions SIMIT</a> / ADD</p>
+  <header class="page-head">
+    <p class="kicker">Fonction SIMIT · Calcul et bilan</p>
+    <h1>ADD : Addition</h1>
+    <p>Fiche d&#x27;aide pour la programmation dans SIMIT.</p>
+  </header>
+  <div class="doc"><aside class="toc"><details open><summary>Sommaire</summary><strong>Sommaire</strong><ol><li><a href="#role">À quoi sert-elle ?</a></li><li><a href="#tester">La tester seule</a></li><li><a href="#projets">Dans les projets</a></li></ol></details></aside><article class="article">
+<section id="role"><h2>À quoi sert-elle ?</h2><figure class="sym"><img src="../img/simit/add.png" alt="Symbole ADD dans SIMIT"></figure><p></p><p><strong>Bibliothèque :</strong> STANDARD → AnalogBasic</p><p><strong>Rôle :</strong> y = x1 + x2 + … + xn.</p><p><strong>Entrées :</strong> x1 … xn (analogiques), de 2 à 32. Une entrée non câblée vaut 0.</p><p><strong>Sortie :</strong> y (analogique).</p><p><strong>Exemples :</strong> additionner plusieurs débits qui arrivent dans une cuve. Un ADD sert aussi de composant intermédiaire entre deux connecteurs.</p></section>
+
+<section id="tester"><h2>La tester seule</h2>
+<p>Avant de l'utiliser dans un modèle, essaie la fonction dans un diagramme vide, avec des interrupteurs et des afficheurs.</p>
+<div class="note ok"><b>Essai</b>x1 = 5, x2 = 4 : y = 9. Mets x2 à −4 : y = 1. Une entrée libre ne change rien, car elle vaut 0.</div></section>
+<section id="projets"><h2>Dans les projets</h2>
+<div class="tbl-wrap"><table class="tbl cards"><thead><tr><th>Élément</th><th>Rôle</th><th>Projets</th></tr></thead><tbody><tr><td><a href="../elements/cuve-bilan.html">Cuve, bassin ou réservoir</a></td><td data-label="Rôle">additionner plusieurs apports.</td><td data-label="Projets"><a href="../elements/cuve-bilan.html#lavage-2">Lavage</a>, <a href="../elements/cuve-bilan.html#parking-1">Parking</a>, <a href="../elements/cuve-bilan.html#pompage-1">Pompage</a>, <a href="../elements/cuve-bilan.html#toboggan-2">Toboggan</a>, <a href="../elements/cuve-bilan.html#reacteur-3">Réacteur</a></td></tr><tr><td><a href="../elements/debitmetre-impulsions.html">Débitmètre et compteur à impulsions</a></td><td data-label="Rôle">additionner plusieurs apports.</td><td data-label="Projets"><a href="../elements/debitmetre-impulsions.html#maison-5">Maison</a>, <a href="../elements/debitmetre-impulsions.html#pompage-6">Pompage</a></td></tr><tr><td><a href="../elements/temperature-premier-ordre.html">Température : gain et constante de temps</a></td><td data-label="Rôle">ajouter la température ambiante et les autres apports.</td><td data-label="Projets"><a href="../elements/temperature-premier-ordre.html#cellule-3">Cellule</a>, <a href="../elements/temperature-premier-ordre.html#coaster-5">Coaster</a>, <a href="../elements/temperature-premier-ordre.html#distributeur-5">Distributeur</a>, <a href="../elements/temperature-premier-ordre.html#reacteur-5">Réacteur</a>, <a href="../elements/temperature-premier-ordre.html#serre-4">Serre</a></td></tr><tr><td><a href="../elements/pression.html">Pression : pompe, réservoir, réseau</a></td><td data-label="Rôle">additionner les consommateurs.</td><td data-label="Projets"><a href="../elements/pression.html#fontaine-2">Fontaine</a>, <a href="../elements/pression.html#robot-5">Robot</a>, <a href="../elements/pression.html#serre-3">Serre</a></td></tr><tr><td><a href="../elements/co-ventilation.html">Concentration de CO et ventilation</a></td><td data-label="Rôle">l&#x27;émission de base plus celle des véhicules en mouvement.</td><td data-label="Projets"><a href="../elements/co-ventilation.html#parking-5">Parking</a></td></tr><tr><td><a href="../elements/dialogue-machine.html">Machine autonome : départ, en cycle, terminé</a></td><td data-label="Rôle">additionner plusieurs apports.</td><td data-label="Projets"><a href="../elements/dialogue-machine.html#robot-1">Robot</a></td></tr></tbody></table></div></section>
+<section><h2>Pour continuer</h2><div class="next"><a class="btn" href="index.html">← Toutes les fonctions</a><a class="btn" href="../elements/index.html">Les éléments</a></div>
+<p class="small muted">Aide complète dans SIMIT : sélectionne le composant et appuie sur F1.</p></section>
+  </article></div>
+</main>
+
+<footer class="foot"><div class="wrap"><span>© <span data-year></span> Automation Academy</span><a href="../../">Tous les outils</a></div></footer>
+
+</body>
+</html>

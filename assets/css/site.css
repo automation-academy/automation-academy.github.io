@@ -237,3 +237,11 @@ a.fchip:hover{background:var(--c);color:var(--panel)}
 .tbl.cards td[data-label]::before{content:attr(data-label);display:block;font:500 11px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
 .tbl.cards td:first-child{font-weight:600}
 }
+
+/* Blocs « Dans les projets » des pages d'éléments */
+details.proj{scroll-margin-top:76px;background:var(--panel)}
+details.proj[open]{border-color:var(--accent)}
+details.proj summary{padding:4px 0}
+details.proj summary b:first-child{font-weight:600}
+details.proj .rep{font:500 12px var(--mono);color:var(--muted);margin:6px 0}
+details.proj .tbl-wrap{margin:10px 0}

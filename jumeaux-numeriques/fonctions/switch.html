@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Fonction SIMIT Switch (Interrupteur) : rôle, entrées, sorties, paramètres, essai et utilisation dans la brasserie.">
+<meta name="description" content="Fonction SIMIT Switch (Interrupteur) : rôle, entrées, sorties, paramètres, essai et utilisation dans les projets.">
 <meta name="theme-color" content="#111518">
 <title>Switch : Interrupteur · Automation Academy</title>
 <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
@@ -29,15 +29,15 @@
     <h1>Switch : Interrupteur</h1>
     <p>Fiche d&#x27;aide pour la programmation dans SIMIT.</p>
   </header>
-  <div class="doc"><aside class="toc"><details open><summary>Sommaire</summary><strong>Sommaire</strong><ol><li><a href="#role">À quoi sert-elle ?</a></li><li><a href="#tester">La tester seule</a></li><li><a href="#brasserie">Dans la brasserie</a></li></ol></details></aside><article class="article">
+  <div class="doc"><aside class="toc"><details open><summary>Sommaire</summary><strong>Sommaire</strong><ol><li><a href="#role">À quoi sert-elle ?</a></li><li><a href="#tester">La tester seule</a></li><li><a href="#projets">Dans les projets</a></li></ol></details></aside><article class="article">
 <section id="role"><h2>À quoi sert-elle ?</h2><figure class="sym"><img src="../img/simit/switch.png" alt="Symbole Switch dans SIMIT"></figure><p></p><p><strong>Bibliothèque :</strong> Controls → Input</p><p><strong>Rôle :</strong> donne un signal binaire qui change à chaque clic et reste dans sa position. Un cadre bleu foncé indique l'interrupteur fermé.</p><p><strong>Propriétés :</strong> <span class="ui">Type</span> : contact à fermeture ou à ouverture ; <span class="ui">Default</span> : position <span class="ui">Off</span> ou <span class="ui">On</span> au démarrage de la simulation.</p><p><strong>Exemples :</strong> sélecteur Manuel / Auto, interrupteur de défaut sur le pupitre de test, présence d'un objet.</p></section>
 
 <section id="tester"><h2>La tester seule</h2>
 <p>Avant de l'utiliser dans un modèle, essaie la fonction dans un diagramme vide, avec des interrupteurs et des afficheurs.</p>
 <div class="note ok"><b>Essai</b>Relie-le à un Binary display : un clic allume, un deuxième éteint. Règle Default sur On : le voyant est allumé dès le démarrage.</div></section>
-<section id="brasserie"><h2>Dans la brasserie</h2>
-<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Élément</th><th>Rôle</th></tr></thead><tbody><tr><td><a href="../elements/pupitre-7-segments.html">Pupitre, BCD et afficheur 7 segments</a></td><td>les 8 interrupteurs BCD gardent leur position.</td></tr><tr><td><a href="../elements/pupitre-7-segments.html">Pupitre, BCD et afficheur 7 segments</a></td><td>Boutons et BCD : entrées de l&#x27;API</td></tr><tr><td><a href="../projets/brasserie.html#commun">Parties communes</a></td><td>Pupitre de test : interrupteurs des défauts et du mode test.</td></tr></tbody></table></div></section>
-<section><h2>Pour continuer</h2><div class="next"><a class="btn" href="index.html">← Toutes les fonctions</a><a class="btn" href="../projets/brasserie.html">La brasserie</a></div>
+<section id="projets"><h2>Dans les projets</h2>
+<div class="tbl-wrap"><table class="tbl cards"><thead><tr><th>Élément</th><th>Rôle</th><th>Projets</th></tr></thead><tbody><tr><td><a href="../elements/pupitre-7-segments.html">Pupitre BCD et afficheur 7 segments</a></td><td data-label="Rôle">les 8 interrupteurs BCD gardent leur position.</td><td data-label="Projets"><a href="../projets/brasserie.html">Brasserie</a>, <a href="../elements/pupitre-7-segments.html#lavage-8">Lavage</a>, <a href="../elements/pupitre-7-segments.html#maison-7">Maison</a>, <a href="../elements/pupitre-7-segments.html#manege-6">Manège</a>, <a href="../elements/pupitre-7-segments.html#parking-9">Parking</a>, <a href="../elements/pupitre-7-segments.html#pompage-7">Pompage</a>, <a href="../elements/pupitre-7-segments.html#silo-7">Silo</a>, <a href="../elements/pupitre-7-segments.html#toboggan-5">Toboggan</a></td></tr><tr><td><a href="../elements/seuil-hysteresis.html">Seuils, hystérésis et sécurité</a></td><td data-label="Rôle">météo, porte, fumée ou barrière : interrupteurs du pupitre de test.</td><td data-label="Projets"><a href="../elements/seuil-hysteresis.html#maison-2">Maison</a>, <a href="../elements/seuil-hysteresis.html#manege-4">Manège</a>, <a href="../elements/seuil-hysteresis.html#toboggan-4">Toboggan</a>, <a href="../elements/seuil-hysteresis.html#fontaine-6">Fontaine</a></td></tr><tr><td><a href="../elements/pupitre.html">Pupitre de commande</a></td><td data-label="Rôle">l&#x27;arrêt d&#x27;urgence, qui reste enfoncé, et les interrupteurs du pupitre de test.</td><td data-label="Projets"><a href="../elements/pupitre.html#coaster-7">Coaster</a>, <a href="../elements/pupitre.html#distributeur-7">Distributeur</a>, <a href="../elements/pupitre.html#fontaine-7">Fontaine</a>, <a href="../elements/pupitre.html#robot-7">Robot</a>, <a href="../elements/pupitre.html#serre-8">Serre</a>, <a href="../elements/pupitre.html#telesiege-7">Télésiège</a></td></tr><tr><td>Parties communes</td><td data-label="Rôle">Pupitre de test : interrupteurs des défauts et du mode test.</td><td data-label="Projets"><a href="../index.html#projets">Tous les projets</a></td></tr></tbody></table></div></section>
+<section><h2>Pour continuer</h2><div class="next"><a class="btn" href="index.html">← Toutes les fonctions</a><a class="btn" href="../elements/index.html">Les éléments</a></div>
 <p class="small muted">Aide complète dans SIMIT : sélectionne le composant et appuie sur F1.</p></section>
   </article></div>
 </main>

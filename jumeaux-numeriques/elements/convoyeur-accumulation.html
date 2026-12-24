@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Le convoyeur transporte seulement s&#x27;il tourne. Au bout, les pièces s&#x27;arrêtent, s&#x27;accumulent, puis partent sur une palette ou dans un bac.">
+<meta name="theme-color" content="#111518">
+<title>Convoyeur : avancer, s&#x27;arrêter en butée, s&#x27;accumuler · Automation Academy</title>
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<script src="../../assets/js/site.js" defer></script>
+</head>
+<body>
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="../../"><span class="brand-mark">AA</span>Automation Academy</a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav">
+      <a href="../../">Tous les outils</a>
+      <a href="../" aria-current="page">Jumeaux numériques</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="crumbs"><a href="../../">Accueil</a> / <a href="../">Jumeaux numériques</a> / <a href="index.html">Éléments</a> / Convoyeur, accumulation et palette</p>
+  <header class="page-head">
+    <p class="kicker">Élément · Convoyeur, accumulation et palette</p>
+    <h1>Convoyeur : avancer, s&#x27;arrêter en butée, s&#x27;accumuler</h1>
+    <p>Le convoyeur transporte seulement s&#x27;il tourne. Au bout, les pièces s&#x27;arrêtent, s&#x27;accumulent, puis partent sur une palette ou dans un bac.</p>
+  </header>
+  <div class="doc"><aside class="toc"><details open><summary>Sommaire</summary><strong>Sommaire</strong><ol><li><a href="#principe">Le principe</a></li><li><a href="#projet">Dans les projets</a></li><li><a href="#api">Ce que voit l&#x27;API</a></li><li><a href="#fonctions">Fonctions SIMIT</a></li><li><a href="#demarche">Démarche dans SIMIT</a></li><li><a href="#verifier">Vérifier son modèle</a></li><li><a href="#erreurs">Erreurs fréquentes</a></li><li><a href="#animer">L&#x27;animer dans SIMIT</a></li></ol></details></aside><article class="article">
+<section id="principe"><h2>1. Le principe</h2><p>Une pièce posée sur un convoyeur avance avec lui. Si le convoyeur s'arrête, la pièce s'arrête aussi.</p>
+<div class="formula">t<sub>transit</sub> = longueur / vitesse<small>Exemple : un transit de 6 s. Si le convoyeur s'arrête 4 s au milieu, la pièce arrive après 10 s.</small></div>
+<p>Le convoyeur a un nombre de <b>places</b> limité. Quand il est plein et qu'une nouvelle pièce arrive, elle tombe : c'est le <b>bourrage</b>. Une pièce arrêtée contre une <b>butée</b> attend, et les suivantes s'arrêtent derrière elle.</p>
+<p>La <b>palette</b> ou le <b>bac</b> est un compteur : +1 par pièce déposée, retour à 0 quand on l'évacue. Pendant l'évacuation, il n'y a pas de palette : une pièce qui tombe est perdue.</p></section>
+<section id="projet"><h2>2. Dans les projets</h2>
+<p>Touche ton projet pour voir ses valeurs, les essais attendus et ce qu'il faut animer. Valeurs pédagogiques : l'enseignant peut les changer.</p><details class="note proj" id="silo-6"><summary><b>Silo</b> : Convoyeur d&#x27;accumulation et palette</summary>
+<p class="rep">-QA7, -QM2, -BG2 à -BG5</p><p>Convoyeur arrêté, les sacs s&#x27;accumulent ; en marche, ils partent sur la palette.</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Élément</th><th>Valeur</th></tr></thead><tbody><tr><td>Places</td><td>6 sacs</td></tr><tr><td>Transit</td><td>6 s</td></tr><tr><td>Palette</td><td>10 sacs</td></tr><tr><td>Évacuation</td><td>2 s, nouvelle palette 5 s après</td></tr></tbody></table></div>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Essai</th><th>Résultat attendu</th></tr></thead><tbody><tr><td>7 sacs, convoyeur arrêté</td><td>Accu_Plein au 6e, « bourrage » au 7e</td></tr><tr><td>11 sacs sur une palette</td><td>« palette surchargée »</td></tr><tr><td>Évacuer</td><td>Palette_EnPlace à 0 pendant 7 s</td></tr></tbody></table></div>
+<p>Fonctions SIMIT : <a class="fchip calc" href="../fonctions/int.html">INT</a> <a class="fchip tps" href="../fonctions/rs-ff.html">RS_FF</a> <a class="fchip tps" href="../fonctions/pulse.html">Pulse</a> <a class="fchip calc" href="../fonctions/counter.html">Counter</a> <a class="fchip cmp" href="../fonctions/compare-i.html">Compare_I</a> <a class="fchip log" href="../fonctions/or.html">OR</a> <a class="fchip tps" href="../fonctions/delay.html">Delay</a> <a class="fchip lien" href="../fonctions/macro.html">Macro</a></p>
+<div class="tbl-wrap"><table class="tbl cards"><thead><tr><th>À animer</th><th>Animation</th><th>Signal</th><th>Réglage</th></tr></thead><tbody><tr><td>Sac</td><td data-label="Animation"><a class="fchip anim" href="../fonctions/movement.html">Movement</a></td><td data-label="Signal">le temps de transit du sac</td><td data-label="Réglage">Start value 0, End value 6, Distance X = longueur du convoyeur en pixels</td></tr><tr><td>Sacs sur la palette</td><td data-label="Animation"><a class="fchip anim" href="../fonctions/visibility.html">Visibility</a></td><td data-label="Signal">nombre de sacs ≥ numéro du sac</td><td data-label="Réglage">un Compare_I par sac dessiné</td></tr></tbody></table></div>
+<p><a href="../projets/silo.html">← Retour au projet Silo</a></p></details><details class="note proj" id="cellule-5"><summary><b>Cellule</b> : Bac de réception</summary>
+<p class="rep">-BG19</p><p>Le bac est un compteur : une pièce éjectée ajoute 1, le vidage remet à 0.</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Élément</th><th>Valeur</th></tr></thead><tbody><tr><td>Capacité</td><td>10 pièces</td></tr></tbody></table></div>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Essai</th><th>Résultat attendu</th></tr></thead><tbody><tr><td>Dixième pièce</td><td>Bac_Plein = 1</td></tr><tr><td>Onzième pièce</td><td>perdue et signalée</td></tr></tbody></table></div>
+<p>Fonctions SIMIT : <a class="fchip calc" href="../fonctions/counter.html">Counter</a> <a class="fchip tps" href="../fonctions/pulse.html">Pulse</a> <a class="fchip log" href="../fonctions/or.html">OR</a></p>
+<div class="tbl-wrap"><table class="tbl cards"><thead><tr><th>À animer</th><th>Animation</th><th>Signal</th><th>Réglage</th></tr></thead><tbody><tr><td>Pièces dans le bac</td><td data-label="Animation"><a class="fchip ui" href="../fonctions/digital-display.html">Digital display</a></td><td data-label="Signal">le compteur</td><td data-label="Réglage">Data type Integer</td></tr></tbody></table></div>
+<p><a href="../projets/cellule.html">← Retour au projet Cellule</a></p></details><details class="note proj" id="robot-4"><summary><b>Robot</b> : Convoyeur d&#x27;entrée et palette</summary>
+<p class="rep">-QA2, -QM7, -BG2, -BG3, -BG13</p><p>Les bruts attendent en butée ; les pièces finies s&#x27;accumulent sur la palette.</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Élément</th><th>Valeur</th></tr></thead><tbody><tr><td>Arrivée</td><td>un brut toutes les 2 s, 4 au maximum</td></tr><tr><td>Transit</td><td>3 s jusqu&#x27;à la butée</td></tr><tr><td>Palette</td><td>12 pièces ; évacuation 2 s, nouvelle palette 5 s après</td></tr></tbody></table></div>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Essai</th><th>Résultat attendu</th></tr></thead><tbody><tr><td>Convoyeur en marche 20 s</td><td>4 bruts, butée occupée après 3 s</td></tr><tr><td>Treizième pièce</td><td>« palette surchargée »</td></tr></tbody></table></div>
+<p>Fonctions SIMIT : <a class="fchip calc" href="../fonctions/int.html">INT</a> <a class="fchip tps" href="../fonctions/pulse.html">Pulse</a> <a class="fchip calc" href="../fonctions/counter.html">Counter</a> <a class="fchip tps" href="../fonctions/delay.html">Delay</a> <a class="fchip cmp" href="../fonctions/compare-i.html">Compare_I</a> <a class="fchip tps" href="../fonctions/rs-ff.html">RS_FF</a></p>
+<div class="tbl-wrap"><table class="tbl cards"><thead><tr><th>À animer</th><th>Animation</th><th>Signal</th><th>Réglage</th></tr></thead><tbody><tr><td>Bruts</td><td data-label="Animation"><a class="fchip anim" href="../fonctions/movement.html">Movement</a></td><td data-label="Signal">le temps de transit</td><td data-label="Réglage">Start value 0, End value 3, Distance X = longueur du convoyeur en pixels</td></tr><tr><td>Pièces sur la palette</td><td data-label="Animation"><a class="fchip anim" href="../fonctions/visibility.html">Visibility</a></td><td data-label="Signal">nombre de pièces ≥ numéro de la place</td><td data-label="Réglage">un Compare_I par pièce dessinée</td></tr></tbody></table></div>
+<p><a href="../projets/robot.html">← Retour au projet Robot</a></p></details></section>
+<section id="api"><h2>3. Ce que voit l'API</h2><p>L'API commande le convoyeur et l'évacuation. Il reçoit des détecteurs d'entrée, de sortie, de butée ou « plein ». Il ne sait pas combien de pièces sont réellement sur la bande : il les compte avec les détecteurs.</p></section>
+<section id="fonctions"><h2>4. Fonctions SIMIT et pourquoi</h2>
+<p>Les fonctions qui modélisent cet élément dans SIMIT. Touche un nom pour ouvrir sa fiche d'aide.</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Fonction</th><th>Pourquoi ici</th></tr></thead><tbody><tr><td><a class="fchip calc" href="../fonctions/int.html">INT</a></td><td>temps de transit de chaque pièce ; il n&#x27;avance que si le convoyeur tourne.</td></tr><tr><td><a class="fchip tps" href="../fonctions/rs-ff.html">RS_FF</a></td><td>place occupée par une pièce.</td></tr><tr><td><a class="fchip tps" href="../fonctions/pulse.html">Pulse</a></td><td>passage d&#x27;une pièce devant un détecteur.</td></tr><tr><td><a class="fchip calc" href="../fonctions/counter.html">Counter</a></td><td>pièces sur le convoyeur, sur la palette ou dans le bac.</td></tr><tr><td><a class="fchip cmp" href="../fonctions/compare-i.html">Compare_I</a></td><td>convoyeur plein, palette complète, bac plein.</td></tr><tr><td><a class="fchip log" href="../fonctions/or.html">OR</a></td><td>un détecteur commun est actif si une des pièces est dans sa zone.</td></tr><tr><td><a class="fchip tps" href="../fonctions/delay.html">Delay</a></td><td>temps avant l&#x27;arrivée d&#x27;une nouvelle palette.</td></tr></tbody></table></div></section>
+<section id="demarche"><h2>5. Démarche dans SIMIT</h2>
+<p>Pas de schéma tout fait : construis le modèle toi-même, étape par étape.</p>
+<ol class="steps"><li>Suis une seule pièce du début à la fin et note les temps.</li><li>Arrête le convoyeur au milieu : la pièce doit garder sa position.</li><li>Ajoute les détecteurs, puis plusieurs pièces (une macro par pièce).</li><li>Compte les pièces sur la bande et sur la palette.</li><li>Ajoute l&#x27;évacuation, puis les cas qui se passent mal : plein, pas de palette.</li></ol>
+<h3>Indices</h3>
+<details class="note"><summary><b>Indice 1</b> : La pièce avance alors que le convoyeur est arrêté</summary><p>Un simple retard continue de compter à l&#x27;arrêt. Quel composant garde sa valeur quand son entrée vaut 0 ?</p></details><details class="note"><summary><b>Indice 2</b> : Le compteur ne revient pas à zéro</summary><p>Le compteur a une entrée pour charger une valeur imposée.</p></details></section>
+<section id="verifier"><h2>6. Vérifier son modèle</h2><p>Ces essais sont généraux. Les valeurs de ton projet sont dans la partie 2.</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Essai</th><th>Résultat attendu</th></tr></thead><tbody><tr><td>Convoyeur en marche</td><td>chaque pièce arrive après le temps de transit.</td></tr><tr><td>Convoyeur arrêté, pièces qui arrivent</td><td>accumulation jusqu&#x27;à la capacité, puis bourrage signalé.</td></tr><tr><td>Évacuation de la palette</td><td>le détecteur de palette retombe, puis revient avec une palette vide.</td></tr></tbody></table></div></section>
+<section id="erreurs"><h2>7. Erreurs fréquentes</h2>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Ce que tu observes</th><th>Cause probable</th></tr></thead><tbody><tr><td>Toutes les pièces arrivent ensemble.</td><td>Même intégrateur pour toutes les pièces.</td></tr><tr><td>La palette garde ses pièces après l&#x27;évacuation.</td><td>Compteur pas remis à zéro.</td></tr><tr><td>Une pièce est comptée à l&#x27;entrée mais jamais à la sortie.</td><td>Impulsion trop courte ou pièce perdue non signalée.</td></tr></tbody></table></div></section>
+<section id="animer"><h2>8. L'animer dans SIMIT</h2>
+<p>Pour que la vue montre ce qui se passe. Les réglages propres à chaque projet sont dans la partie 2. Les animations se placent dans le diagramme de la vue, jamais dans une macro ; elles lisent les sorties du modèle.</p>
+<div class="tbl-wrap"><table class="tbl cards"><thead><tr><th>Objet</th><th>Animation</th><th>Signal</th><th>Réglage</th></tr></thead><tbody><tr><td>Pièce sur le convoyeur</td><td data-label="Animation"><a class="fchip anim" href="../fonctions/movement.html">Movement</a></td><td data-label="Signal">le temps de transit de la pièce</td><td data-label="Réglage">Start value 0, End value = temps de transit, Distance X = longueur du convoyeur en pixels</td></tr><tr><td>Pièce présente</td><td data-label="Animation"><a class="fchip anim" href="../fonctions/visibility.html">Visibility</a></td><td data-label="Signal">place occupée</td><td data-label="Réglage">cachée quand la place est vide</td></tr><tr><td>Palette ou bac</td><td data-label="Animation"><a class="fchip anim" href="../fonctions/visibility.html">Visibility</a></td><td data-label="Signal">palette en place</td><td data-label="Réglage">cachée pendant l&#x27;évacuation</td></tr><tr><td>Nombre de pièces</td><td data-label="Animation"><a class="fchip ui" href="../fonctions/digital-display.html">Digital display</a></td><td data-label="Signal">le compteur</td><td data-label="Réglage">Data type Integer</td></tr></tbody></table></div>
+<div class="note"><b>Ajouter une animation</b>Dessine l'objet avec les <span class="ui">Graphic tools</span> (souvent un <span class="ui">Rectangle</span>, qui peut contenir une image PNG). Sélectionne-le, puis dans ses propriétés : <span class="ui">Animations</span> → <span class="ui">New animation</span> → choisis le type → <span class="ui">OK</span>. Dans <span class="ui">Signal</span>, cherche le signal avec le bouton jumelles ou glisse-le depuis la task card <span class="ui">Signals</span>. Fiches : <a class="fchip anim" href="../fonctions/movement.html">Movement</a> · <a class="fchip anim" href="../fonctions/rotation.html">Rotation</a> · <a class="fchip anim" href="../fonctions/scaling.html">Scaling</a> · <a class="fchip anim" href="../fonctions/visibility.html">Visibility</a> · <a class="fchip anim" href="../fonctions/image-change.html">Image change</a>.</div></section><section><h2>Pour continuer</h2><div class="next"><a class="btn" href="index.html">← Tous les éléments</a><a class="btn" href="../index.html#projets">Les projets</a><a class="btn" href="objets-stock.html">Des objets qui passent : trajet et stock</a><a class="btn" href="../simulateur-convoyeur.html">Simulateur : convoyeur avec éjecteur</a></div></section>
+  </article></div>
+</main>
+
+<footer class="foot"><div class="wrap"><span>© <span data-year></span> Automation Academy</span><a href="../../">Tous les outils</a></div></footer>
+</body>
+</html>
