@@ -37,6 +37,19 @@
     });
   }
 
+  /* Un lien vers un bloc dépliable (…#lavage-1) l'ouvre et le place en haut de l'écran. */
+  function ouvrirBloc() {
+    var id = decodeURIComponent(location.hash.slice(1));
+    var d = id && document.getElementById(id);
+    if (d && d.tagName === 'DETAILS') {
+      d.open = true;
+      d.scrollIntoView({ block: 'start', behavior: 'instant' });
+    }
+  }
+  ouvrirBloc();
+  window.addEventListener('load', ouvrirBloc);
+  window.addEventListener('hashchange', ouvrirBloc);
+
   /* Quiz : <div class="q" data-ok="1"> avec des <button> ; data-ok = index de la bonne réponse (0 = première). */
   document.querySelectorAll('.q').forEach(function (q) {
     var ok = parseInt(q.dataset.ok, 10);

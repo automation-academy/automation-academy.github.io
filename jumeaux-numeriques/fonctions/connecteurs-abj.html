@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Fonction SIMIT A, B, J (Connecteurs de composants) : rôle, entrées, sorties, paramètres, essai et utilisation dans la brasserie.">
+<meta name="description" content="Fonction SIMIT A, B, J (Connecteurs de composants) : rôle, entrées, sorties, paramètres, essai et utilisation dans les projets.">
 <meta name="theme-color" content="#111518">
 <title>A, B, J : Connecteurs de composants · Automation Academy</title>
 <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
@@ -29,7 +29,7 @@
     <h1>A, B, J : Connecteurs de composants</h1>
     <p>Fiche d&#x27;aide pour la programmation dans SIMIT.</p>
   </header>
-  <div class="doc"><aside class="toc"><details open><summary>Sommaire</summary><strong>Sommaire</strong><ol><li><a href="#role">À quoi sert-elle ?</a></li><li><a href="#types">A, B, J</a></li><li><a href="#familles">Toutes les sortes</a></li><li><a href="#pourquoi">Pourquoi ?</a></li><li><a href="#tester">La tester seule</a></li><li><a href="#brasserie">Dans la brasserie</a></li></ol></details></aside><article class="article">
+  <div class="doc"><aside class="toc"><details open><summary>Sommaire</summary><strong>Sommaire</strong><ol><li><a href="#role">À quoi sert-elle ?</a></li><li><a href="#types">A, B, J</a></li><li><a href="#familles">Toutes les sortes</a></li><li><a href="#pourquoi">Pourquoi ?</a></li><li><a href="#tester">La tester seule</a></li><li><a href="#projets">Dans les projets</a></li></ol></details></aside><article class="article">
 <section id="role"><h2>À quoi sert-elle ?</h2><figure class="sym"><img src="../img/simit/connecteurs-abj.png" alt="Symbole A, B, J dans SIMIT"></figure><p></p><p><strong>Bibliothèque :</strong> STANDARD (connecteurs de composants)</p><p><strong>Rôle :</strong> transmettent la valeur de leur entrée à leur sortie, sans modification ni retard : A pour un signal analogique, B pour un signal binaire, I pour un entier.</p><p><strong>Utilisation :</strong> les connecteurs d'E/S et les connecteurs globaux ne peuvent pas être reliés directement entre eux : un connecteur de composant sert alors d'intermédiaire. Il permet aussi de distribuer une même valeur (commande, valeur par défaut) à plusieurs entrées.</p></section>
 <section id="types"><h2>Trois sortes de signaux : A, B, J</h2>
 <p>Dans SIMIT, chaque fil transporte un seul type de signal. La lettre du connecteur de composant dit lequel :</p>
@@ -63,9 +63,9 @@
 <section id="tester"><h2>La tester seule</h2>
 <p>Avant de l'utiliser dans un modèle, essaie la fonction dans un diagramme vide, avec des interrupteurs et des afficheurs.</p>
 <div class="note ok"><b>Essai</b>Relie un Switch à un connecteur B, et la sortie du connecteur à un Binary display : le voyant suit l&#x27;interrupteur, sans aucun changement. Essaie de relier le Switch à un connecteur A : SIMIT refuse, les types ne correspondent pas.</div></section>
-<section id="brasserie"><h2>Dans la brasserie</h2>
-<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Élément</th><th>Rôle</th></tr></thead><tbody><tr><td><a href="../elements/pupitre-7-segments.html">Pupitre, BCD et afficheur 7 segments</a></td><td>chaque élément du pupitre de test arrive dans le modèle par un connecteur B (binaire) ou A (valeur saisie).</td></tr><tr><td><a href="../projets/brasserie.html#commun">Parties communes</a></td><td>Couplage et mode test : les 8 interrupteurs de test et « Mode test actif » sont des connecteurs B.</td></tr></tbody></table></div></section>
-<section><h2>Pour continuer</h2><div class="next"><a class="btn" href="index.html">← Toutes les fonctions</a><a class="btn" href="../projets/brasserie.html">La brasserie</a></div>
+<section id="projets"><h2>Dans les projets</h2>
+<div class="tbl-wrap"><table class="tbl cards"><thead><tr><th>Élément</th><th>Rôle</th><th>Projets</th></tr></thead><tbody><tr><td><a href="../elements/pupitre-7-segments.html">Pupitre BCD et afficheur 7 segments</a></td><td data-label="Rôle">chaque élément du pupitre de test arrive dans le modèle par un connecteur B (binaire) ou A (valeur saisie).</td><td data-label="Projets"><a href="../projets/brasserie.html">Brasserie</a></td></tr><tr><td>Parties communes</td><td data-label="Rôle">Couplage et mode test : les 8 interrupteurs de test et « Mode test actif » sont des connecteurs B.</td><td data-label="Projets"><a href="../index.html#projets">Tous les projets</a></td></tr></tbody></table></div></section>
+<section><h2>Pour continuer</h2><div class="next"><a class="btn" href="index.html">← Toutes les fonctions</a><a class="btn" href="../elements/index.html">Les éléments</a></div>
 <p class="small muted">Aide complète dans SIMIT : sélectionne le composant et appuie sur F1.</p></section>
   </article></div>
 </main>

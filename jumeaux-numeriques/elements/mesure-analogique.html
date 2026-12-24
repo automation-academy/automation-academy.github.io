@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Un capteur analogique transforme une température ou une pression en un nombre entier pour l&#x27;API. Une consigne fait le chemin inverse.">
+<meta name="theme-color" content="#111518">
+<title>Mesures et consignes analogiques : de 0 à 27 648 · Automation Academy</title>
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<script src="../../assets/js/site.js" defer></script>
+</head>
+<body>
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="../../"><span class="brand-mark">AA</span>Automation Academy</a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav">
+      <a href="../../">Tous les outils</a>
+      <a href="../" aria-current="page">Jumeaux numériques</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="crumbs"><a href="../../">Accueil</a> / <a href="../">Jumeaux numériques</a> / <a href="index.html">Éléments</a> / Mesure et consigne analogiques</p>
+  <header class="page-head">
+    <p class="kicker">Élément · Mesure et consigne analogiques</p>
+    <h1>Mesures et consignes analogiques : de 0 à 27 648</h1>
+    <p>Un capteur analogique transforme une température ou une pression en un nombre entier pour l&#x27;API. Une consigne fait le chemin inverse.</p>
+  </header>
+  <div class="doc"><aside class="toc"><details open><summary>Sommaire</summary><strong>Sommaire</strong><ol><li><a href="#principe">Le principe</a></li><li><a href="#projet">Dans les projets</a></li><li><a href="#api">Ce que voit l&#x27;API</a></li><li><a href="#fonctions">Fonctions SIMIT</a></li><li><a href="#demarche">Démarche dans SIMIT</a></li><li><a href="#verifier">Vérifier son modèle</a></li><li><a href="#erreurs">Erreurs fréquentes</a></li><li><a href="#animer">L&#x27;animer dans SIMIT</a></li></ol></details></aside><article class="article">
+<section id="principe"><h2>1. Le principe</h2><p>Une entrée analogique de l'API ne reçoit pas des °C ni des bar : elle reçoit un nombre entier, la <b>valeur brute</b>. Avec un signal unipolaire (par exemple 4–20 mA), la plage va de <b>0 à 27 648</b>.</p>
+<div class="formula">brut = (x − x<sub>min</sub>) / (x<sub>max</sub> − x<sub>min</sub>) · 27 648<small>x : grandeur physique · x<sub>min</sub>, x<sub>max</sub> : plage du capteur</small></div>
+<p>Exemple : un capteur 0 à 150 °C. À 75 °C, on est à la moitié de la plage : 0,5 × 27 648 = <b>13 824</b>.</p>
+<p>Dans l'autre sens, une sortie analogique de l'API donne une consigne : 0 à 27 648 pour 0 à 100 % d'ouverture, de puissance ou de vitesse.</p>
+<p>Le modèle fait l'inverse du programme de l'API : SIMIT joue le <b>capteur</b> (grandeur physique → brut) et l'<b>actionneur</b> (brut → grandeur physique).</p></section>
+<section id="projet"><h2>2. Dans les projets</h2>
+<p>Touche ton projet pour voir ses valeurs, les essais attendus et ce qu'il faut animer. Valeurs pédagogiques : l'enseignant peut les changer.</p><details class="note proj" id="cellule-4"><summary><b>Cellule</b> : Mesure et commande du bain</summary>
+<p class="rep">-BT2, -QA3</p><p>La température devient un entier pour l&#x27;API ; la puissance fait le chemin inverse.</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Élément</th><th>Valeur</th></tr></thead><tbody><tr><td>Mesure</td><td>0 à 100 °C = 0 à 27 648</td></tr><tr><td>Commande</td><td>0 à 27 648 = 0 à 100 %</td></tr></tbody></table></div>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Essai</th><th>Résultat attendu</th></tr></thead><tbody><tr><td>0, 50 et 100 °C</td><td>0, 13 824 et 27 648</td></tr><tr><td>Mesure figée (défaut)</td><td>la température change, la valeur brute non</td></tr></tbody></table></div>
+<p>Fonctions SIMIT : <a class="fchip calc" href="../fonctions/phys2raw.html">Phys2Raw</a> <a class="fchip calc" href="../fonctions/raw2phys.html">Raw2Phys</a> <a class="fchip calc" href="../fonctions/limiter.html">Limiter</a> <a class="fchip cmp" href="../fonctions/selection.html">Selection</a></p>
+<div class="tbl-wrap"><table class="tbl cards"><thead><tr><th>À animer</th><th>Animation</th><th>Signal</th><th>Réglage</th></tr></thead><tbody><tr><td>Température et valeur brute</td><td data-label="Animation"><a class="fchip ui" href="../fonctions/digital-display.html">Digital display</a></td><td data-label="Signal">les deux valeurs</td><td data-label="Réglage">l&#x27;une à côté de l&#x27;autre</td></tr></tbody></table></div>
+<p><a href="../projets/cellule.html">← Retour au projet Cellule</a></p></details><details class="note proj" id="coaster-6"><summary><b>Coaster</b> : Mesure de l&#x27;huile et ventilateur</summary>
+<p class="rep">-BT2, -TA1</p><p>Une mesure vers l&#x27;API, une vitesse demandée par l&#x27;API.</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Élément</th><th>Valeur</th></tr></thead><tbody><tr><td>Mesure</td><td>0 à 100 °C = 0 à 27 648</td></tr><tr><td>Commande du ventilateur</td><td>0 à 27 648 = 0 à 100 %</td></tr></tbody></table></div>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Essai</th><th>Résultat attendu</th></tr></thead><tbody><tr><td>20, 50 et 100 °C</td><td>5 530, 13 824 et 27 648</td></tr></tbody></table></div>
+<p>Fonctions SIMIT : <a class="fchip calc" href="../fonctions/phys2raw.html">Phys2Raw</a> <a class="fchip calc" href="../fonctions/raw2phys.html">Raw2Phys</a> <a class="fchip calc" href="../fonctions/limiter.html">Limiter</a> <a class="fchip cmp" href="../fonctions/selection.html">Selection</a></p>
+<div class="tbl-wrap"><table class="tbl cards"><thead><tr><th>À animer</th><th>Animation</th><th>Signal</th><th>Réglage</th></tr></thead><tbody><tr><td>Température et valeur brute</td><td data-label="Animation"><a class="fchip ui" href="../fonctions/digital-display.html">Digital display</a></td><td data-label="Signal">les deux valeurs</td><td data-label="Réglage">l&#x27;une à côté de l&#x27;autre</td></tr></tbody></table></div>
+<p><a href="../projets/coaster.html">← Retour au projet Coaster</a></p></details><details class="note proj" id="distributeur-6"><summary><b>Distributeur</b> : Mesure et commande de la chaudière</summary>
+<p class="rep">-BT2, -QA7</p><p>La plage du capteur va jusqu&#x27;à 150 °C : la moitié de la plage, c&#x27;est 75 °C.</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Élément</th><th>Valeur</th></tr></thead><tbody><tr><td>Mesure</td><td>0 à 150 °C = 0 à 27 648</td></tr><tr><td>Commande</td><td>0 à 27 648 = 0 à 100 %</td></tr></tbody></table></div>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Essai</th><th>Résultat attendu</th></tr></thead><tbody><tr><td>0, 75 et 150 °C</td><td>0, 13 824 et 27 648</td></tr></tbody></table></div>
+<p>Fonctions SIMIT : <a class="fchip calc" href="../fonctions/phys2raw.html">Phys2Raw</a> <a class="fchip calc" href="../fonctions/raw2phys.html">Raw2Phys</a> <a class="fchip calc" href="../fonctions/limiter.html">Limiter</a> <a class="fchip cmp" href="../fonctions/selection.html">Selection</a></p>
+<div class="tbl-wrap"><table class="tbl cards"><thead><tr><th>À animer</th><th>Animation</th><th>Signal</th><th>Réglage</th></tr></thead><tbody><tr><td>Température et valeur brute</td><td data-label="Animation"><a class="fchip ui" href="../fonctions/digital-display.html">Digital display</a></td><td data-label="Signal">les deux valeurs</td><td data-label="Réglage">l&#x27;une à côté de l&#x27;autre</td></tr></tbody></table></div>
+<p><a href="../projets/distributeur.html">← Retour au projet Distributeur</a></p></details><details class="note proj" id="fontaine-3"><summary><b>Fontaine</b> : Mesure de pression et vitesse</summary>
+<p class="rep">-BP1, -QA6</p><p>3 bar, c&#x27;est la moitié de la plage.</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Élément</th><th>Valeur</th></tr></thead><tbody><tr><td>Mesure</td><td>0 à 6 bar = 0 à 27 648</td></tr><tr><td>Commande de la pompe</td><td>0 à 27 648 = 0 à 100 %</td></tr></tbody></table></div>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Essai</th><th>Résultat attendu</th></tr></thead><tbody><tr><td>0, 3 et 6 bar</td><td>0, 13 824 et 27 648</td></tr></tbody></table></div>
+<p>Fonctions SIMIT : <a class="fchip calc" href="../fonctions/phys2raw.html">Phys2Raw</a> <a class="fchip calc" href="../fonctions/raw2phys.html">Raw2Phys</a> <a class="fchip calc" href="../fonctions/limiter.html">Limiter</a> <a class="fchip cmp" href="../fonctions/selection.html">Selection</a></p>
+<div class="tbl-wrap"><table class="tbl cards"><thead><tr><th>À animer</th><th>Animation</th><th>Signal</th><th>Réglage</th></tr></thead><tbody><tr><td>Pression et valeur brute</td><td data-label="Animation"><a class="fchip ui" href="../fonctions/digital-display.html">Digital display</a></td><td data-label="Signal">les deux valeurs</td><td data-label="Réglage">l&#x27;une à côté de l&#x27;autre</td></tr></tbody></table></div>
+<p><a href="../projets/fontaine.html">← Retour au projet Fontaine</a></p></details><details class="note proj" id="reacteur-6"><summary><b>Réacteur</b> : Mesure de température et vanne de vapeur</summary>
+<p class="rep">-BT2, -QN1</p><p>L&#x27;API lit un entier et demande une ouverture.</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Élément</th><th>Valeur</th></tr></thead><tbody><tr><td>Mesure</td><td>0 à 150 °C = 0 à 27 648</td></tr><tr><td>Ouverture de la vapeur</td><td>0 à 27 648 = 0 à 100 %</td></tr></tbody></table></div>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Essai</th><th>Résultat attendu</th></tr></thead><tbody><tr><td>0, 75 et 150 °C</td><td>0, 13 824 et 27 648</td></tr></tbody></table></div>
+<p>Fonctions SIMIT : <a class="fchip calc" href="../fonctions/phys2raw.html">Phys2Raw</a> <a class="fchip calc" href="../fonctions/raw2phys.html">Raw2Phys</a> <a class="fchip calc" href="../fonctions/limiter.html">Limiter</a> <a class="fchip cmp" href="../fonctions/selection.html">Selection</a></p>
+<div class="tbl-wrap"><table class="tbl cards"><thead><tr><th>À animer</th><th>Animation</th><th>Signal</th><th>Réglage</th></tr></thead><tbody><tr><td>Température et valeur brute</td><td data-label="Animation"><a class="fchip ui" href="../fonctions/digital-display.html">Digital display</a></td><td data-label="Signal">les deux valeurs</td><td data-label="Réglage">l&#x27;une à côté de l&#x27;autre</td></tr></tbody></table></div>
+<p><a href="../projets/reacteur.html">← Retour au projet Réacteur</a></p></details><details class="note proj" id="robot-6"><summary><b>Robot</b> : Mesure de pression et vitesse du compresseur</summary>
+<p class="rep">-BP2, -QA3</p><p>5 bar, c&#x27;est la moitié de la plage.</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Élément</th><th>Valeur</th></tr></thead><tbody><tr><td>Mesure</td><td>0 à 10 bar = 0 à 27 648</td></tr><tr><td>Commande</td><td>0 à 27 648 = 0 à 100 %</td></tr></tbody></table></div>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Essai</th><th>Résultat attendu</th></tr></thead><tbody><tr><td>0, 5 et 10 bar</td><td>0, 13 824 et 27 648</td></tr></tbody></table></div>
+<p>Fonctions SIMIT : <a class="fchip calc" href="../fonctions/phys2raw.html">Phys2Raw</a> <a class="fchip calc" href="../fonctions/raw2phys.html">Raw2Phys</a> <a class="fchip calc" href="../fonctions/limiter.html">Limiter</a> <a class="fchip cmp" href="../fonctions/selection.html">Selection</a></p>
+<div class="tbl-wrap"><table class="tbl cards"><thead><tr><th>À animer</th><th>Animation</th><th>Signal</th><th>Réglage</th></tr></thead><tbody><tr><td>Pression et valeur brute</td><td data-label="Animation"><a class="fchip ui" href="../fonctions/digital-display.html">Digital display</a></td><td data-label="Signal">les deux valeurs</td><td data-label="Réglage">l&#x27;une à côté de l&#x27;autre</td></tr></tbody></table></div>
+<p><a href="../projets/robot.html">← Retour au projet Robot</a></p></details><details class="note proj" id="serre-7"><summary><b>Serre</b> : Mesure de température et chauffage</summary>
+<p class="rep">-BT2, -QA5</p><p>25 °C, c&#x27;est la moitié de la plage.</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Élément</th><th>Valeur</th></tr></thead><tbody><tr><td>Mesure</td><td>0 à 50 °C = 0 à 27 648</td></tr><tr><td>Commande</td><td>0 à 27 648 = 0 à 100 %</td></tr></tbody></table></div>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Essai</th><th>Résultat attendu</th></tr></thead><tbody><tr><td>0, 25 et 50 °C</td><td>0, 13 824 et 27 648</td></tr></tbody></table></div>
+<p>Fonctions SIMIT : <a class="fchip calc" href="../fonctions/phys2raw.html">Phys2Raw</a> <a class="fchip calc" href="../fonctions/raw2phys.html">Raw2Phys</a> <a class="fchip calc" href="../fonctions/limiter.html">Limiter</a> <a class="fchip cmp" href="../fonctions/selection.html">Selection</a></p>
+<div class="tbl-wrap"><table class="tbl cards"><thead><tr><th>À animer</th><th>Animation</th><th>Signal</th><th>Réglage</th></tr></thead><tbody><tr><td>Température et valeur brute</td><td data-label="Animation"><a class="fchip ui" href="../fonctions/digital-display.html">Digital display</a></td><td data-label="Signal">les deux valeurs</td><td data-label="Réglage">l&#x27;une à côté de l&#x27;autre</td></tr></tbody></table></div>
+<p><a href="../projets/serre.html">← Retour au projet Serre</a></p></details><details class="note proj" id="telesiege-6"><summary><b>Télésiège</b> : Mesure de niveau et vitesse de la pompe</summary>
+<p class="rep">-BL2, -QA6</p><p>Le niveau en % devient un entier pour l&#x27;API.</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Élément</th><th>Valeur</th></tr></thead><tbody><tr><td>Mesure</td><td>0 à 100 % = 0 à 27 648</td></tr><tr><td>Commande</td><td>0 à 27 648 = 0 à 100 %</td></tr></tbody></table></div>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Essai</th><th>Résultat attendu</th></tr></thead><tbody><tr><td>0, 50 et 100 %</td><td>0, 13 824 et 27 648</td></tr></tbody></table></div>
+<p>Fonctions SIMIT : <a class="fchip calc" href="../fonctions/phys2raw.html">Phys2Raw</a> <a class="fchip calc" href="../fonctions/raw2phys.html">Raw2Phys</a> <a class="fchip calc" href="../fonctions/limiter.html">Limiter</a> <a class="fchip cmp" href="../fonctions/selection.html">Selection</a></p>
+<div class="tbl-wrap"><table class="tbl cards"><thead><tr><th>À animer</th><th>Animation</th><th>Signal</th><th>Réglage</th></tr></thead><tbody><tr><td>Niveau et valeur brute</td><td data-label="Animation"><a class="fchip ui" href="../fonctions/digital-display.html">Digital display</a></td><td data-label="Signal">les deux valeurs</td><td data-label="Réglage">l&#x27;une à côté de l&#x27;autre</td></tr></tbody></table></div>
+<p><a href="../projets/telesiege.html">← Retour au projet Télésiège</a></p></details></section>
+<section id="api"><h2>3. Ce que voit l'API</h2><p>L'API lit un entier dans un mot d'entrée (par exemple <code>%IW64</code>) et écrit un entier dans un mot de sortie (par exemple <code>%QW64</code>). Le programme fait la mise à l'échelle dans les deux sens. Si le câble est coupé ou le capteur en panne, la valeur est fausse : le programme doit s'en méfier.</p></section>
+<section id="fonctions"><h2>4. Fonctions SIMIT et pourquoi</h2>
+<p>Les fonctions qui modélisent cet élément dans SIMIT. Touche un nom pour ouvrir sa fiche d'aide.</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Fonction</th><th>Pourquoi ici</th></tr></thead><tbody><tr><td><a class="fchip calc" href="../fonctions/phys2raw.html">Phys2Raw</a></td><td>le capteur : la grandeur physique devient un entier pour l&#x27;API.</td></tr><tr><td><a class="fchip calc" href="../fonctions/raw2phys.html">Raw2Phys</a></td><td>l&#x27;actionneur : l&#x27;entier de l&#x27;API devient une puissance, une vitesse ou une ouverture.</td></tr><tr><td><a class="fchip calc" href="../fonctions/limiter.html">Limiter</a></td><td>garder la commande dans sa plage, même si l&#x27;API envoie une valeur folle.</td></tr><tr><td><a class="fchip cmp" href="../fonctions/selection.html">Selection</a></td><td>choisir entre le mode TOR et le mode modulant ; défaut « mesure figée, à 0 ou au maximum ».</td></tr><tr><td><a class="fchip ui" href="../fonctions/digital-display.html">Digital display</a></td><td>comparer la valeur physique et la valeur brute pendant l&#x27;essai.</td></tr></tbody></table></div></section>
+<section id="demarche"><h2>5. Démarche dans SIMIT</h2>
+<p>Pas de schéma tout fait : construis le modèle toi-même, étape par étape.</p>
+<ol class="steps"><li>Note la plage physique du capteur et calcule à la main la valeur brute à 0, 50 et 100 %.</li><li>Règle les quatre limites du composant de conversion.</li><li>Vérifie les trois points avant de coupler l&#x27;API.</li><li>Fais la même chose pour la commande, puis borne le résultat.</li><li>Ajoute le défaut de mesure.</li></ol>
+<h3>Indices</h3>
+<details class="note"><summary><b>Indice 1</b> : La mesure vaut −27 648 à zéro</summary><p>Regarde les quatre limites du composant : la limite brute basse n&#x27;est pas à 0 par défaut.</p></details><details class="note"><summary><b>Indice 2</b> : Le modèle va bien, mais l&#x27;API affiche une autre valeur</summary><p>Les deux mises à l&#x27;échelle (SIMIT et programme) doivent utiliser la même plage.</p></details></section>
+<section id="verifier"><h2>6. Vérifier son modèle</h2><p>Ces essais sont généraux. Les valeurs de ton projet sont dans la partie 2.</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Essai</th><th>Résultat attendu</th></tr></thead><tbody><tr><td>Grandeur au minimum de la plage</td><td>0.</td></tr><tr><td>Grandeur au milieu de la plage</td><td>13 824.</td></tr><tr><td>Grandeur au maximum de la plage</td><td>27 648.</td></tr><tr><td>Consigne 13 824</td><td>50 %.</td></tr></tbody></table></div></section>
+<section id="erreurs"><h2>7. Erreurs fréquentes</h2>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Ce que tu observes</th><th>Cause probable</th></tr></thead><tbody><tr><td>Valeur négative quand la grandeur est faible.</td><td>Limite brute basse laissée à −27 648.</td></tr><tr><td>Mesure deux fois trop grande ou trop petite.</td><td>Plages différentes entre SIMIT et le programme.</td></tr><tr><td>La consigne n&#x27;a aucun effet.</td><td>Mode TOR encore actif, ou mauvaise adresse.</td></tr></tbody></table></div></section>
+<section id="animer"><h2>8. L'animer dans SIMIT</h2>
+<p>Pour que la vue montre ce qui se passe. Les réglages propres à chaque projet sont dans la partie 2. Les animations se placent dans le diagramme de la vue, jamais dans une macro ; elles lisent les sorties du modèle.</p>
+<div class="tbl-wrap"><table class="tbl cards"><thead><tr><th>Objet</th><th>Animation</th><th>Signal</th><th>Réglage</th></tr></thead><tbody><tr><td>Valeur physique</td><td data-label="Animation"><a class="fchip ui" href="../fonctions/digital-display.html">Digital display</a></td><td data-label="Signal">la grandeur physique</td><td data-label="Réglage">avec son unité à côté</td></tr><tr><td>Valeur brute</td><td data-label="Animation"><a class="fchip ui" href="../fonctions/digital-display.html">Digital display</a></td><td data-label="Signal">la sortie de la conversion</td><td data-label="Réglage">Data type Integer ; doit aller de 0 à 27 648</td></tr><tr><td>Instrument à aiguille</td><td data-label="Animation"><a class="fchip ui" href="../fonctions/analog-display.html">Analog display</a></td><td data-label="Signal">la grandeur physique</td><td data-label="Réglage">Minimum value et Maximum value = plage du capteur</td></tr></tbody></table></div>
+<div class="note"><b>Ajouter une animation</b>Dessine l'objet avec les <span class="ui">Graphic tools</span> (souvent un <span class="ui">Rectangle</span>, qui peut contenir une image PNG). Sélectionne-le, puis dans ses propriétés : <span class="ui">Animations</span> → <span class="ui">New animation</span> → choisis le type → <span class="ui">OK</span>. Dans <span class="ui">Signal</span>, cherche le signal avec le bouton jumelles ou glisse-le depuis la task card <span class="ui">Signals</span>. Fiches : <a class="fchip anim" href="../fonctions/movement.html">Movement</a> · <a class="fchip anim" href="../fonctions/rotation.html">Rotation</a> · <a class="fchip anim" href="../fonctions/scaling.html">Scaling</a> · <a class="fchip anim" href="../fonctions/visibility.html">Visibility</a> · <a class="fchip anim" href="../fonctions/image-change.html">Image change</a>.</div></section><section><h2>Pour continuer</h2><div class="next"><a class="btn" href="index.html">← Tous les éléments</a><a class="btn" href="../index.html#projets">Les projets</a><a class="btn" href="../mise-a-echelle.html">Mise à l&#x27;échelle analogique : calcul pas à pas</a></div></section>
+  </article></div>
+</main>
+
+<footer class="foot"><div class="wrap"><span>© <span data-year></span> Automation Academy</span><a href="../../">Tous les outils</a></div></footer>
+</body>
+</html>

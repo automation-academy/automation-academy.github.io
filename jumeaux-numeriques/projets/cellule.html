@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Jumeau numérique : Cellule de pliage et de traitement sur table tournante. Éléments particuliers, explication scientifique et fonctions SIMIT.">
+<meta name="theme-color" content="#111518">
+<title>Cellule · Automation Academy</title>
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<script src="../../assets/js/site.js" defer></script>
+</head>
+<body>
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="../../"><span class="brand-mark">AA</span>Automation Academy</a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav">
+      <a href="../../">Tous les outils</a>
+      <a href="../" aria-current="page">Jumeaux numériques</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="crumbs"><a href="../../">Accueil</a> / <a href="../">Jumeaux numériques</a> / Cellule</p>
+  <header class="page-head">
+    <p class="kicker">Projet · mandats 5 à 7</p>
+    <h1>Cellule de pliage et de traitement sur table tournante</h1>
+    <p>Le jumeau numérique pas à pas : la physique de chaque équipement et les fonctions SIMIT pour le modéliser.</p>
+  </header>
+  <div class="stack">
+<section class="card"><h2>L'installation</h2>
+<p>Une table à quatre nids tourne par quarts de tour. Au poste P1, un opérateur pose une pièce plane. En P2, un bridage la tient et trois vérins la plient. En P3, un plongeur la trempe dans un bain chauffé. En P4, un éjecteur la pousse dans un bac.</p>
+<p class="small muted">Mandats 5 à 7 · 31 entrées et 13 sorties TOR · 1 entrée et 1 sortie analogiques.</p>
+<div class="note"><b>Qui fait quoi ?</b>SIMIT calcule l&#x27;angle de la table, les vérins, le contenu des nids, la température du bain et le bac. L&#x27;API décide de la séquence, règle la température et surveille la machine.</div></section>
+<div class="section-title"><h2>Les éléments particuliers</h2></div>
+<p class="muted" style="margin-top:-6px">Touche un élément : tu y trouves l'explication scientifique, les valeurs du projet, les fonctions SIMIT et pourquoi, les essais attendus et ce qu'il faut animer.</p>
+<div class="ecards"><a class="ecard" href="../elements/plateau-tournant.html#cellule-1"><span class="n">1</span><b>Table tournante et nids</b>
+<span class="rep">-QA1, -FC1, -BG1 à -BG6</span><span class="sci">Le nid tourne, le poste reste : c&#x27;est le nid qui garde la mémoire de sa pièce.</span>
+<span class="fl"><span class="fchip calc">INT</span><span class="fchip calc">MUL</span><span class="fchip cmp">Compare</span><span class="fchip log">AND</span><span class="fchip log">OR</span><span class="fchip log">NOT</span><span class="fchip tps">RS_FF</span><span class="fchip tps">Delay</span><span class="fchip cmp">Selection_B</span><span class="fchip lien">Macro</span></span></a><a class="ecard" href="../elements/actionneur-course.html#cellule-2"><span class="n">2</span><b>Bridage, vérins de pliage, plongeur et éjecteur</b>
+<span class="rep">-QM1 à -QM6, -BG7 à -BG18</span><span class="sci">Six vérins monostables, une seule macro : seule la durée de course change.</span>
+<span class="fl"><span class="fchip calc">INT</span><span class="fchip cmp">Selection</span><span class="fchip cmp">Selection_B</span><span class="fchip tps">Pulse</span><span class="fchip log">AND</span><span class="fchip tps">RS_FF</span><span class="fchip lien">Macro</span></span></a><a class="ecard" href="../elements/temperature-premier-ordre.html#cellule-3"><span class="n">3</span><b>Bain de traitement</b>
+<span class="rep">-QA2, -BL1, -BT1, -FC2</span><span class="sci">Plus le bain est chaud, plus il perd de chaleur : il tend vers une valeur finale.</span>
+<span class="fl"><span class="fchip calc">INT</span><span class="fchip calc">ADD</span><span class="fchip calc">SUB</span><span class="fchip calc">MUL</span><span class="fchip calc">DIV</span><span class="fchip cmp">Selection</span><span class="fchip calc">Raw2Phys</span><span class="fchip calc">Limiter</span><span class="fchip tps">RS_FF</span><span class="fchip ui">New trend</span></span></a><a class="ecard" href="../elements/mesure-analogique.html#cellule-4"><span class="n">4</span><b>Mesure et commande du bain</b>
+<span class="rep">-BT2, -QA3</span><span class="sci">La température devient un entier pour l&#x27;API ; la puissance fait le chemin inverse.</span>
+<span class="fl"><span class="fchip calc">Phys2Raw</span><span class="fchip calc">Raw2Phys</span><span class="fchip calc">Limiter</span><span class="fchip cmp">Selection</span></span></a><a class="ecard" href="../elements/convoyeur-accumulation.html#cellule-5"><span class="n">5</span><b>Bac de réception</b>
+<span class="rep">-BG19</span><span class="sci">Le bac est un compteur : une pièce éjectée ajoute 1, le vidage remet à 0.</span>
+<span class="fl"><span class="fchip calc">Counter</span><span class="fchip tps">Pulse</span><span class="fchip log">OR</span></span></a><a class="ecard" href="../elements/pupitre.html#cellule-6"><span class="n">6</span><b>Pupitre de commande</b>
+<span class="rep">-SF1 à -SF6</span><span class="sci">Marche, arrêt, départ, acquittement, avance d&#x27;un pas et sélecteur Manuel / Auto.</span>
+<span class="fl"><span class="fchip ui">Pushbutton</span><span class="fchip ui">Step switch</span><span class="fchip cmp">Compare_I</span><span class="fchip ui">Binary display</span><span class="fchip log">NOT</span></span></a></div>
+<section class="card" id="commun"><h2>Parties communes du modèle</h2>
+<div class="tbl-wrap"><table class="tbl cards"><thead><tr><th>Partie</th><th>Rôle</th><th>Fonctions</th></tr></thead><tbody><tr><td><b>Couplage et mode test</b></td><td data-label="Rôle">Lire les sorties de l&#x27;API, écrire ses entrées ; choisir entre l&#x27;API et le pupitre de test.</td><td data-label="Fonctions"><a class="fchip lien" href="../fonctions/input-output.html">Input / Output</a> <a class="fchip lien" href="../fonctions/connector.html">Connector</a> <a class="fchip cmp" href="../fonctions/selection-b.html">Selection_B</a></td></tr><tr><td><b>Journal des événements</b></td><td data-label="Rôle">Chaque événement reste affiché en rouge dans la zone Messages jusqu&#x27;à l&#x27;acquittement du pupitre de test.</td><td data-label="Fonctions"><a class="fchip log" href="../fonctions/and.html">AND</a> <a class="fchip tps" href="../fonctions/rs-ff.html">RS_FF</a> <a class="fchip anim" href="../fonctions/visibility.html">Visibility</a></td></tr><tr><td><b>Scénarios</b></td><td data-label="Rôle">Partir toujours du même état pour comparer deux essais.</td><td data-label="Fonctions"><a class="fchip ui" href="../fonctions/pushbutton.html">Pushbutton</a> <a class="fchip calc" href="../fonctions/int.html">INT</a> <a class="fchip ui" href="../fonctions/snapshots.html">Snapshots</a></td></tr><tr><td><b>Macros</b></td><td data-label="Rôle">Un seul modèle par type d&#x27;équipement, une instance par appareil.</td><td data-label="Fonctions"><a class="fchip lien" href="../fonctions/macro.html">Macro</a></td></tr></tbody></table></div></section>
+<section class="card" id="defauts"><h2>Des défauts pour tester le programme</h2>
+<p>Un modèle utile sait aussi tomber en panne. Le défaut change ce que l'API voit ; la physique, elle, continue.</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Défaut</th><th>Ce qui se passe</th></tr></thead><tbody><tr><td>Table indisponible</td><td>la table ne tourne plus</td></tr><tr><td>Vérin bloqué, détecteur de vérin absent</td><td>la position ou le retour ne change plus</td></tr><tr><td>Mesure de température fausse</td><td>figée, à 0 ou au maximum</td></tr></tbody></table></div>
+<p>Événements à afficher dans la zone Messages : collision, pli sans bridage, pli à vide, pièce perdue.</p></section>
+<section class="card" id="scenarios"><h2>Des états de départ</h2>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Scénario</th><th>État de départ</th></tr></thead><tbody><tr><td><b>A</b></td><td>repos : table à l&#x27;origine, bain à 20 °C</td></tr><tr><td><b>B</b></td><td>pièce plane en P2, table indexée (mandat 5)</td></tr><tr><td><b>C</b></td><td>bain à 20 °C, mode modulant (mandat 6)</td></tr><tr><td><b>D</b></td><td>table à 135°, bain à 60 °C, chargement automatique (mandat 7)</td></tr></tbody></table></div>
+<p>Courbe utile dans <a class="fchip ui" href="../fonctions/new-trend.html">New trend</a> : température du bain, puissance et thermostat.</p></section>
+<section class="card" id="fonctions"><h2>Les 35 fonctions SIMIT du projet</h2><ul><li>Calcul et bilan : <a class="fchip calc" href="../fonctions/sub.html">SUB</a> <a class="fchip calc" href="../fonctions/mul.html">MUL</a> <a class="fchip calc" href="../fonctions/int.html">INT</a> <a class="fchip calc" href="../fonctions/add.html">ADD</a> <a class="fchip calc" href="../fonctions/div.html">DIV</a> <a class="fchip calc" href="../fonctions/limiter.html">Limiter</a> <a class="fchip calc" href="../fonctions/phys2raw.html">Phys2Raw</a> <a class="fchip calc" href="../fonctions/raw2phys.html">Raw2Phys</a> <a class="fchip calc" href="../fonctions/counter.html">Counter</a></li><li>Comparaison et sélection : <a class="fchip cmp" href="../fonctions/selection.html">Selection</a> <a class="fchip cmp" href="../fonctions/selection-b.html">Selection_B</a> <a class="fchip cmp" href="../fonctions/compare.html">Compare</a> <a class="fchip cmp" href="../fonctions/compare-i.html">Compare_I</a></li><li>Logique : <a class="fchip log" href="../fonctions/and.html">AND</a> <a class="fchip log" href="../fonctions/or.html">OR</a> <a class="fchip log" href="../fonctions/not.html">NOT</a></li><li>Temps et mémoire : <a class="fchip tps" href="../fonctions/delay.html">Delay</a> <a class="fchip tps" href="../fonctions/pulse.html">Pulse</a> <a class="fchip tps" href="../fonctions/rs-ff.html">RS_FF</a></li><li>Pupitre et affichage : <a class="fchip ui" href="../fonctions/pushbutton.html">Pushbutton</a> <a class="fchip ui" href="../fonctions/step-switch.html">Step switch</a> <a class="fchip ui" href="../fonctions/binary-display.html">Binary display</a> <a class="fchip ui" href="../fonctions/digital-display.html">Digital display</a> <a class="fchip ui" href="../fonctions/analog-display.html">Analog display</a> <a class="fchip ui" href="../fonctions/new-trend.html">New trend</a> <a class="fchip ui" href="../fonctions/snapshots.html">Snapshots</a></li><li>Liaisons et couplage : <a class="fchip lien" href="../fonctions/macro.html">Macro</a> <a class="fchip lien" href="../fonctions/connector.html">Connector</a> <a class="fchip lien" href="../fonctions/input-output.html">Input / Output</a> <a class="fchip lien" href="../fonctions/connecteurs-abj.html">A, B, J</a> <a class="fchip lien" href="../fonctions/messages.html">Messages</a></li><li>Animations de la vue : <a class="fchip anim" href="../fonctions/movement.html">Movement</a> <a class="fchip anim" href="../fonctions/rotation.html">Rotation</a> <a class="fchip anim" href="../fonctions/visibility.html">Visibility</a> <a class="fchip anim" href="../fonctions/image-change.html">Image change</a></li></ul></section>
+<section class="card"><h2>Pour continuer</h2><div class="next"><a class="btn" href="../index.html#projets">← Tous les projets</a><a class="btn" href="../fonctions/index.html">Fonctions SIMIT</a><a class="btn" href="coaster.html">Projet suivant : Coaster →</a></div></section>
+  </div>
+</main>
+
+<footer class="foot"><div class="wrap"><span>© <span data-year></span> Automation Academy</span><a href="../../">Tous les outils</a></div></footer>
+</body>
+</html>

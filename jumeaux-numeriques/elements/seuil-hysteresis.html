@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Un capteur tout ou rien compare une grandeur à un seuil. Avec deux seuils au lieu d&#x27;un, il ne clignote pas. En sécurité, le repos vaut 1.">
+<meta name="theme-color" content="#111518">
+<title>Capteurs TOR : seuil, hystérésis et contact à ouverture · Automation Academy</title>
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<script src="../../assets/js/site.js" defer></script>
+</head>
+<body>
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="../../"><span class="brand-mark">AA</span>Automation Academy</a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav">
+      <a href="../../">Tous les outils</a>
+      <a href="../" aria-current="page">Jumeaux numériques</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="crumbs"><a href="../../">Accueil</a> / <a href="../">Jumeaux numériques</a> / <a href="index.html">Éléments</a> / Seuils, hystérésis et sécurité</p>
+  <header class="page-head">
+    <p class="kicker">Élément · Seuils, hystérésis et sécurité</p>
+    <h1>Capteurs TOR : seuil, hystérésis et contact à ouverture</h1>
+    <p>Un capteur tout ou rien compare une grandeur à un seuil. Avec deux seuils au lieu d&#x27;un, il ne clignote pas. En sécurité, le repos vaut 1.</p>
+  </header>
+  <div class="doc"><aside class="toc"><details open><summary>Sommaire</summary><strong>Sommaire</strong><ol><li><a href="#principe">Le principe</a></li><li><a href="#projet">Dans les projets</a></li><li><a href="#api">Ce que voit l&#x27;API</a></li><li><a href="#fonctions">Fonctions SIMIT</a></li><li><a href="#demarche">Démarche dans SIMIT</a></li><li><a href="#verifier">Vérifier son modèle</a></li><li><a href="#erreurs">Erreurs fréquentes</a></li><li><a href="#animer">L&#x27;animer dans SIMIT</a></li></ol></details></aside><article class="article">
+<section id="principe"><h2>1. Le principe</h2><p>Un détecteur TOR répond par oui ou non : « l'eau est-elle au-dessus de moi ? », « fait-il plus de 85 °C ? ».</p>
+<p>Avec un seul seuil, le signal clignote quand la grandeur oscille autour. Avec deux seuils, il garde son état entre les deux : c'est l'<b>hystérésis</b>.</p>
+<div class="formula">S'active à 30 ppm<br>Retombe sous 25 ppm<small>À 27 ppm, le contact garde son dernier état : 1 si on vient d'en haut, 0 si on vient d'en bas.</small></div>
+<p>Un <b>contact de sécurité</b> est à ouverture (NF) : il vaut 1 quand tout va bien et 0 en cas de danger. Si le fil se coupe, l'API voit 0 et réagit comme pour un danger. C'est pour cela que les signaux s'appellent souvent « …_OK ».</p>
+<p>Certaines grandeurs ne se calculent pas : le vent, la pluie ou la nuit. Un simple interrupteur du pupitre de test les remplace.</p></section>
+<section id="projet"><h2>2. Dans les projets</h2>
+<p>Touche ton projet pour voir ses valeurs, les essais attendus et ce qu'il faut animer. Valeurs pédagogiques : l'enseignant peut les changer.</p><details class="note proj" id="maison-2"><summary><b>Maison</b> : Capteurs de la maison et météo</summary>
+<p class="rep">-BR1, -BR2, -BS1, -BG3 à -BG5</p><p>La météo et les ouvrants ne se calculent pas : ce sont des interrupteurs du pupitre de test.</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Élément</th><th>Valeur</th></tr></thead><tbody><tr><td>Porte et fenêtre</td><td>1 = fermée, 0 = ouverte</td></tr><tr><td>Mouvement</td><td>1 pendant 2 s à chaque passage ou badge</td></tr><tr><td>Crépuscule, vent, fumée</td><td>1 = nuit, vent fort, fumée</td></tr></tbody></table></div>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Essai</th><th>Résultat attendu</th></tr></thead><tbody><tr><td>Ouvrir la porte</td><td>Contact_Porte passe à 0</td></tr><tr><td>Un passage dans le hall</td><td>Detecteur_Mouvement à 1 pendant 2 s</td></tr></tbody></table></div>
+<p>Fonctions SIMIT : <a class="fchip ui" href="../fonctions/switch.html">Switch</a> <a class="fchip log" href="../fonctions/not.html">NOT</a> <a class="fchip tps" href="../fonctions/pulse.html">Pulse</a> <a class="fchip log" href="../fonctions/or.html">OR</a> <a class="fchip cmp" href="../fonctions/selection-b.html">Selection_B</a></p>
+<div class="tbl-wrap"><table class="tbl cards"><thead><tr><th>À animer</th><th>Animation</th><th>Signal</th><th>Réglage</th></tr></thead><tbody><tr><td>Porte et fenêtre</td><td data-label="Animation"><a class="fchip anim" href="../fonctions/image-change.html">Image change</a></td><td data-label="Signal">Contact_Porte, Contact_Fenetre</td><td data-label="Réglage">images ouverte / fermée</td></tr><tr><td>Ciel</td><td data-label="Animation"><a class="fchip anim" href="../fonctions/image-change.html">Image change</a></td><td data-label="Signal">Meteo_Crepuscule</td><td data-label="Réglage">images soleil / lune</td></tr></tbody></table></div>
+<p><a href="../projets/maison.html">← Retour au projet Maison</a></p></details><details class="note proj" id="manege-4"><summary><b>Manège</b> : Barres de sécurité et vent</summary>
+<p class="rep">-BG4, -MB2, -BS1</p><p>Le retour des barres est la condition la plus importante : 1 = toutes verrouillées.</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Élément</th><th>Valeur</th></tr></thead><tbody><tr><td>Verrouillage</td><td>0,5 s après la commande</td></tr><tr><td>Déverrouillage</td><td>tout de suite</td></tr></tbody></table></div>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Essai</th><th>Résultat attendu</th></tr></thead><tbody><tr><td>Verrouiller</td><td>Barres_Verrouillees après 0,5 s</td></tr><tr><td>Barre bloquée ouverte (défaut)</td><td>le retour reste à 0</td></tr></tbody></table></div>
+<p>Fonctions SIMIT : <a class="fchip tps" href="../fonctions/delay.html">Delay</a> <a class="fchip log" href="../fonctions/and.html">AND</a> <a class="fchip log" href="../fonctions/not.html">NOT</a> <a class="fchip ui" href="../fonctions/switch.html">Switch</a> <a class="fchip tps" href="../fonctions/rs-ff.html">RS_FF</a> <a class="fchip cmp" href="../fonctions/selection-b.html">Selection_B</a></p>
+<div class="tbl-wrap"><table class="tbl cards"><thead><tr><th>À animer</th><th>Animation</th><th>Signal</th><th>Réglage</th></tr></thead><tbody><tr><td>Barres</td><td data-label="Animation"><a class="fchip anim" href="../fonctions/image-change.html">Image change</a></td><td data-label="Signal">Barres_Verrouillees</td><td data-label="Réglage">images barre ouverte / fermée</td></tr></tbody></table></div>
+<p><a href="../projets/manege.html">← Retour au projet Manège</a></p></details><details class="note proj" id="toboggan-4"><summary><b>Toboggan</b> : Débit et piste mouillée</summary>
+<p class="rep">-BF1</p><p>La piste se mouille lentement et sèche encore plus lentement : deux retards différents.</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Élément</th><th>Valeur</th></tr></thead><tbody><tr><td>Débit</td><td>3 s après la rotation ; retombe 1 s après son arrêt</td></tr><tr><td>Piste mouillée</td><td>après 10 s de débit</td></tr><tr><td>Piste sèche</td><td>60 s après la perte du débit</td></tr></tbody></table></div>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Essai</th><th>Résultat attendu</th></tr></thead><tbody><tr><td>Pompe en marche</td><td>débit après 3 s, piste mouillée 10 s plus tard</td></tr><tr><td>Filtre colmaté (défaut)</td><td>la pompe tourne, Toboggan_DebitOK reste à 0</td></tr><tr><td>Descente sur piste sèche</td><td>arrivée après 20 s, « descente à sec »</td></tr></tbody></table></div>
+<p>Fonctions SIMIT : <a class="fchip tps" href="../fonctions/delay.html">Delay</a> <a class="fchip log" href="../fonctions/or.html">OR</a> <a class="fchip ui" href="../fonctions/switch.html">Switch</a> <a class="fchip cmp" href="../fonctions/selection-b.html">Selection_B</a></p>
+<div class="tbl-wrap"><table class="tbl cards"><thead><tr><th>À animer</th><th>Animation</th><th>Signal</th><th>Réglage</th></tr></thead><tbody><tr><td>Eau sur la piste</td><td data-label="Animation"><a class="fchip anim" href="../fonctions/visibility.html">Visibility</a></td><td data-label="Signal">piste mouillée</td><td data-label="Réglage">tracé bleu sur la piste</td></tr><tr><td>Contrôleur de débit</td><td data-label="Animation"><a class="fchip ui" href="../fonctions/binary-display.html">Binary display</a></td><td data-label="Signal">Toboggan_DebitOK</td><td data-label="Réglage">rond vert</td></tr></tbody></table></div>
+<p><a href="../projets/toboggan.html">← Retour au projet Toboggan</a></p></details><details class="note proj" id="coaster-2"><summary><b>Coaster</b> : Station : portillons et barres</summary>
+<p class="rep">-QM4, -QM5, -BG13, -BG14</p><p>Envoyer un train barres ouvertes doit être impossible : c&#x27;est l&#x27;API qui le garantit, le modèle le signale.</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Élément</th><th>Valeur</th></tr></thead><tbody><tr><td>Portillons</td><td>1 s</td></tr><tr><td>Barres</td><td>0,5 s</td></tr><tr><td>Changement de passagers</td><td>20 s, portillons ouverts et barres déverrouillées</td></tr></tbody></table></div>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Essai</th><th>Résultat attendu</th></tr></thead><tbody><tr><td>Verrouiller les barres</td><td>retour à 1 après 0,5 s</td></tr><tr><td>Envoyer un train portillons ouverts</td><td>« envoi non sécurisé »</td></tr></tbody></table></div>
+<p>Fonctions SIMIT : <a class="fchip tps" href="../fonctions/delay.html">Delay</a> <a class="fchip log" href="../fonctions/and.html">AND</a> <a class="fchip log" href="../fonctions/not.html">NOT</a> <a class="fchip log" href="../fonctions/or.html">OR</a> <a class="fchip cmp" href="../fonctions/selection-b.html">Selection_B</a> <a class="fchip calc" href="../fonctions/counter.html">Counter</a></p>
+<div class="tbl-wrap"><table class="tbl cards"><thead><tr><th>À animer</th><th>Animation</th><th>Signal</th><th>Réglage</th></tr></thead><tbody><tr><td>Barres</td><td data-label="Animation"><a class="fchip anim" href="../fonctions/image-change.html">Image change</a></td><td data-label="Signal">Barres_Verrouillees</td><td data-label="Réglage">images barre ouverte / fermée</td></tr><tr><td>Portillons</td><td data-label="Animation"><a class="fchip anim" href="../fonctions/image-change.html">Image change</a></td><td data-label="Signal">Portillons_Fermes</td><td data-label="Réglage">images ouvert / fermé</td></tr></tbody></table></div>
+<p><a href="../projets/coaster.html">← Retour au projet Coaster</a></p></details><details class="note proj" id="fontaine-6"><summary><b>Fontaine</b> : Vent, nuit et bassin</summary>
+<p class="rep">-BS1, -BR1, -BL1</p><p>La météo est un choix de la personne qui teste : deux interrupteurs suffisent.</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Élément</th><th>Valeur</th></tr></thead><tbody><tr><td>Vent, nuit</td><td>1 = vent fort, 1 = nuit</td></tr><tr><td>Niveau du bassin</td><td>1 = correct</td></tr><tr><td>Public arrosé</td><td>jet 1 ou 4 en marche, ou plus de 2,5 bar, par vent fort</td></tr></tbody></table></div>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Essai</th><th>Résultat attendu</th></tr></thead><tbody><tr><td>Jet 1 en marche par vent fort</td><td>« public arrosé »</td></tr><tr><td>Bassin bas, pompe en marche</td><td>« pompe à sec »</td></tr></tbody></table></div>
+<p>Fonctions SIMIT : <a class="fchip ui" href="../fonctions/switch.html">Switch</a> <a class="fchip log" href="../fonctions/not.html">NOT</a> <a class="fchip log" href="../fonctions/and.html">AND</a> <a class="fchip cmp" href="../fonctions/compare.html">Compare</a> <a class="fchip tps" href="../fonctions/rs-ff.html">RS_FF</a></p>
+<div class="tbl-wrap"><table class="tbl cards"><thead><tr><th>À animer</th><th>Animation</th><th>Signal</th><th>Réglage</th></tr></thead><tbody><tr><td>Ciel et drapeau</td><td data-label="Animation"><a class="fchip anim" href="../fonctions/image-change.html">Image change</a></td><td data-label="Signal">Crepuscule, Vent_Fort</td><td data-label="Réglage">images jour / nuit et sans vent / avec vent</td></tr></tbody></table></div>
+<p><a href="../projets/fontaine.html">← Retour au projet Fontaine</a></p></details></section>
+<section id="api"><h2>3. Ce que voit l'API</h2><p>L'API reçoit un bit. Avant d'écrire le programme, vérifie toujours le sens : 1 = danger, ou 1 = tout va bien ? Un voyant sur la vue aide à le voir.</p></section>
+<section id="fonctions"><h2>4. Fonctions SIMIT et pourquoi</h2>
+<p>Les fonctions qui modélisent cet élément dans SIMIT. Touche un nom pour ouvrir sa fiche d'aide.</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Fonction</th><th>Pourquoi ici</th></tr></thead><tbody><tr><td><a class="fchip cmp" href="../fonctions/compare.html">Compare</a></td><td>un seuil : la grandeur est-elle au-dessus ou au-dessous ?</td></tr><tr><td><a class="fchip tps" href="../fonctions/rs-ff.html">RS_FF</a></td><td>l&#x27;hystérésis : mise à 1 au seuil haut, remise à 0 au seuil bas.</td></tr><tr><td><a class="fchip log" href="../fonctions/not.html">NOT</a></td><td>contact à ouverture : 1 au repos, 0 en cas de danger.</td></tr><tr><td><a class="fchip ui" href="../fonctions/switch.html">Switch</a></td><td>météo, porte, fumée ou barrière : interrupteurs du pupitre de test.</td></tr><tr><td><a class="fchip cmp" href="../fonctions/selection-b.html">Selection_B</a></td><td>défaut « capteur bloqué à 0 ou à 1 ».</td></tr><tr><td><a class="fchip tps" href="../fonctions/pulse.html">Pulse</a></td><td>détection brève, comme un mouvement.</td></tr></tbody></table></div></section>
+<section id="demarche"><h2>5. Démarche dans SIMIT</h2>
+<p>Pas de schéma tout fait : construis le modèle toi-même, étape par étape.</p>
+<ol class="steps"><li>Écris pour chaque signal ce que veut dire 1 et ce que veut dire 0.</li><li>Un seuil ou deux ? Note la valeur qui active et celle qui désactive.</li><li>Construis le seuil simple, puis ajoute la mémoire si le capteur a une hystérésis.</li><li>Inverse les contacts de sécurité.</li><li>Fais monter puis descendre la grandeur lentement et regarde où le signal change.</li></ol>
+<h3>Indices</h3>
+<details class="note"><summary><b>Indice 1</b> : Le signal clignote</summary><p>Il manque le deuxième seuil, ou la mémoire entre les deux.</p></details><details class="note"><summary><b>Indice 2</b> : L&#x27;alarme est active au démarrage</summary><p>Sens du contact : vérifie si le signal vaut 1 ou 0 au repos.</p></details></section>
+<section id="verifier"><h2>6. Vérifier son modèle</h2><p>Ces essais sont généraux. Les valeurs de ton projet sont dans la partie 2.</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Essai</th><th>Résultat attendu</th></tr></thead><tbody><tr><td>Grandeur qui monte lentement</td><td>le signal change au seuil haut.</td></tr><tr><td>Grandeur qui redescend</td><td>le signal ne revient qu&#x27;au seuil bas.</td></tr><tr><td>Défaut « bloqué »</td><td>le signal ne change plus, la grandeur continue.</td></tr></tbody></table></div></section>
+<section id="erreurs"><h2>7. Erreurs fréquentes</h2>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Ce que tu observes</th><th>Cause probable</th></tr></thead><tbody><tr><td>Le signal ne revient jamais.</td><td>Condition de remise à zéro absente ou jamais vraie.</td></tr><tr><td>Tout est inversé dans le programme.</td><td>Signal « OK » traité comme une alarme.</td></tr></tbody></table></div></section>
+<section id="animer"><h2>8. L'animer dans SIMIT</h2>
+<p>Pour que la vue montre ce qui se passe. Les réglages propres à chaque projet sont dans la partie 2. Les animations se placent dans le diagramme de la vue, jamais dans une macro ; elles lisent les sorties du modèle.</p>
+<div class="tbl-wrap"><table class="tbl cards"><thead><tr><th>Objet</th><th>Animation</th><th>Signal</th><th>Réglage</th></tr></thead><tbody><tr><td>État du capteur</td><td data-label="Animation"><a class="fchip ui" href="../fonctions/binary-display.html">Binary display</a></td><td data-label="Signal">le signal envoyé à l&#x27;API</td><td data-label="Réglage">rond ; vert pour « OK », rouge pour une alarme</td></tr><tr><td>Soleil, lune, nuage, vent</td><td data-label="Animation"><a class="fchip anim" href="../fonctions/image-change.html">Image change</a></td><td data-label="Signal">l&#x27;interrupteur du pupitre de test</td><td data-label="Réglage">une image par état</td></tr><tr><td>Message de danger</td><td data-label="Animation"><a class="fchip anim" href="../fonctions/visibility.html">Visibility</a></td><td data-label="Signal">l&#x27;événement mémorisé</td><td data-label="Réglage">Text rouge dans la zone Messages</td></tr></tbody></table></div>
+<div class="note"><b>Ajouter une animation</b>Dessine l'objet avec les <span class="ui">Graphic tools</span> (souvent un <span class="ui">Rectangle</span>, qui peut contenir une image PNG). Sélectionne-le, puis dans ses propriétés : <span class="ui">Animations</span> → <span class="ui">New animation</span> → choisis le type → <span class="ui">OK</span>. Dans <span class="ui">Signal</span>, cherche le signal avec le bouton jumelles ou glisse-le depuis la task card <span class="ui">Signals</span>. Fiches : <a class="fchip anim" href="../fonctions/movement.html">Movement</a> · <a class="fchip anim" href="../fonctions/rotation.html">Rotation</a> · <a class="fchip anim" href="../fonctions/scaling.html">Scaling</a> · <a class="fchip anim" href="../fonctions/visibility.html">Visibility</a> · <a class="fchip anim" href="../fonctions/image-change.html">Image change</a>.</div></section><section><h2>Pour continuer</h2><div class="next"><a class="btn" href="index.html">← Tous les éléments</a><a class="btn" href="../index.html#projets">Les projets</a><a class="btn" href="cuve-bilan.html">Les détecteurs de niveau d&#x27;une cuve</a></div></section>
+  </article></div>
+</main>
+
+<footer class="foot"><div class="wrap"><span>© <span data-year></span> Automation Academy</span><a href="../../">Tous les outils</a></div></footer>
+</body>
+</html>

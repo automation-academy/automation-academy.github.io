@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Les équipements des jumeaux numériques, expliqués une fois pour tous les projets.">
+<meta name="theme-color" content="#111518">
+<title>Éléments · Automation Academy</title>
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<script src="../../assets/js/site.js" defer></script>
+</head>
+<body>
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="../../"><span class="brand-mark">AA</span>Automation Academy</a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav">
+      <a href="../../">Tous les outils</a>
+      <a href="../" aria-current="page">Jumeaux numériques</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="crumbs"><a href="../../">Accueil</a> / <a href="../">Jumeaux numériques</a> / Éléments</p>
+  <header class="page-head">
+    <p class="kicker">Bibliothèque</p>
+    <h1>Les éléments</h1>
+    <p>Une cuve reste une cuve, dans une brasserie ou dans une station de lavage. Chaque page explique le principe une fois, puis donne les valeurs de chaque projet.</p>
+  </header>
+  <div class="stack">
+<div class="ecards"><a class="ecard" href="cuve-bilan.html"><span class="n">1</span><b>Cuve, bassin ou réservoir</b>
+<span class="sci">Ce qui entre moins ce qui sort : le volume ne fait que cumuler cette différence. Les détecteurs de niveau comparent ce volume à un seuil.</span><span class="rep">Brasserie, Lavage, Parking, Pompage, Toboggan, Réacteur, Serre, Télésiège</span></a><a class="ecard" href="chauffage.html"><span class="n">2</span><b>Chauffage et thermostats</b>
+<span class="sci">La température monte avec l&#x27;énergie apportée et baisse avec les pertes et l&#x27;eau froide. Un thermostat compare la température à un seuil.</span><span class="rep">Brasserie</span></a><a class="ecard" href="vanne-tor.html"><span class="n">3</span><b>Vanne tout ou rien</b>
+<span class="sci">Une vanne TOR ne règle pas le débit : elle le laisse passer ou le coupe. Le débit qui passe dépend de la vanne et de la pression.</span><span class="rep">Brasserie</span></a><a class="ecard" href="etoile-triangle.html"><span class="n">4</span><b>Démarrage étoile-triangle</b>
+<span class="sci">On démarre le moteur en étoile pour diviser le courant par trois, puis on passe en triangle. Étoile et triangle ensemble : court-circuit.</span><span class="rep">Brasserie, Lavage, Maison, Manège, Parking, Pompage, Silo, Toboggan</span></a><a class="ecard" href="transfert-masse.html"><span class="n">5</span><b>Silo, trémie et transfert de masse</b>
+<span class="sci">Ce qui sort du big bag arrive dans la trémie, avec un retard de transport. La masse se conserve : c&#x27;est encore un bilan.</span><span class="rep">Brasserie, Silo</span></a><a class="ecard" href="debitmetre-impulsions.html"><span class="n">6</span><b>Débitmètre et compteur à impulsions</b>
+<span class="sci">Le débitmètre envoie une impulsion par quantité fixe de liquide. L&#x27;API compte les impulsions pour connaître le volume.</span><span class="rep">Brasserie, Maison, Pompage, Distributeur, Réacteur</span></a><a class="ecard" href="objets-stock.html"><span class="n">7</span><b>Objets, trajet et stock</b>
+<span class="sci">Pour l&#x27;API, un fût n&#x27;existe que par les détecteurs qu&#x27;il franchit. Un trajet prend du temps ; un stock se compte.</span><span class="rep">Brasserie</span></a><a class="ecard" href="pupitre-7-segments.html"><span class="n">8</span><b>Pupitre BCD et afficheur 7 segments</b>
+<span class="sci">Un bouton donne un signal tant qu&#x27;on appuie, un interrupteur garde sa position. Un chiffre BCD tient sur 4 bits, un chiffre affiché sur 7 segments.</span><span class="rep">Brasserie, Lavage, Maison, Manège, Parking, Pompage, Silo, Toboggan</span></a><a class="ecard" href="pompe-retour.html"><span class="n">9</span><b>Pompe et moteur avec retour de marche</b>
+<span class="sci">Donner l&#x27;ordre ne suffit pas : le contacteur met un instant à coller, et un contact auxiliaire confirme que la pompe tourne vraiment.</span><span class="rep">Lavage, Parking, Pompage, Fontaine</span></a><a class="ecard" href="vanne-motorisee.html"><span class="n">10</span><b>Vanne motorisée ou modulante</b>
+<span class="sci">La vanne ne saute pas d&#x27;ouverte à fermée : elle se déplace. Pendant la course, aucun fin de course n&#x27;est actif et le débit change peu à peu.</span><span class="rep">Lavage, Parking, Pompage, Réacteur, Serre</span></a><a class="ecard" href="actionneur-course.html"><span class="n">11</span><b>Actionneur à course : vérin, porte, barrière, store</b>
+<span class="sci">Vérin, barrière, store, porte ou mât : tous vont d&#x27;un bout à l&#x27;autre à vitesse constante et s&#x27;arrêtent sur une butée.</span><span class="rep">Maison, Manège, Parking, Cellule, Robot, Serre, Télésiège</span></a><a class="ecard" href="files-passages.html"><span class="n">12</span><b>File, passages et comptage</b>
+<span class="sci">Chacun arrive, attend, avance, passe devant un détecteur et s&#x27;en va. L&#x27;API ne voit que les détecteurs : à lui de compter.</span><span class="rep">Lavage, Maison, Manège, Parking, Toboggan, Télésiège</span></a><a class="ecard" href="convoyeur-accumulation.html"><span class="n">13</span><b>Convoyeur, accumulation et palette</b>
+<span class="sci">Le convoyeur transporte seulement s&#x27;il tourne. Au bout, les pièces s&#x27;arrêtent, s&#x27;accumulent, puis partent sur une palette ou dans un bac.</span><span class="rep">Silo, Cellule, Robot</span></a><a class="ecard" href="temperature-premier-ordre.html"><span class="n">14</span><b>Température : gain et constante de temps</b>
+<span class="sci">Plus c&#x27;est chaud, plus ça perd de chaleur. La température monte vite au début, puis ralentit et se stabilise à une valeur finale.</span><span class="rep">Cellule, Coaster, Distributeur, Réacteur, Serre</span></a><a class="ecard" href="mesure-analogique.html"><span class="n">15</span><b>Mesure et consigne analogiques</b>
+<span class="sci">Un capteur analogique transforme une température ou une pression en un nombre entier pour l&#x27;API. Une consigne fait le chemin inverse.</span><span class="rep">Cellule, Coaster, Distributeur, Fontaine, Réacteur, Robot, Serre, Télésiège</span></a><a class="ecard" href="pression.html"><span class="n">16</span><b>Pression : pompe, réservoir, réseau</b>
+<span class="sci">Une pompe ou un compresseur fait monter la pression, les consommateurs la font baisser. Elle met un peu de temps à s&#x27;établir.</span><span class="rep">Fontaine, Robot, Serre</span></a><a class="ecard" href="codeur-impulsions.html"><span class="n">17</span><b>Codeur, came, anémomètre : des impulsions</b>
+<span class="sci">Un détecteur donne une impulsion à chaque pas : dent, came ou tour. Compter les impulsions donne la position, leur rythme donne la vitesse.</span><span class="rep">Coaster, Distributeur, Fontaine, Réacteur, Serre, Télésiège</span></a><a class="ecard" href="co-ventilation.html"><span class="n">18</span><b>Concentration de CO et ventilation</b>
+<span class="sci">Les véhicules émettent du CO, l&#x27;air neuf l&#x27;emporte. Plus il y a de gaz, plus la ventilation en évacue : la concentration se stabilise.</span><span class="rep">Parking</span></a><a class="ecard" href="seuil-hysteresis.html"><span class="n">19</span><b>Seuils, hystérésis et sécurité</b>
+<span class="sci">Un capteur tout ou rien compare une grandeur à un seuil. Avec deux seuils au lieu d&#x27;un, il ne clignote pas. En sécurité, le repos vaut 1.</span><span class="rep">Maison, Manège, Toboggan, Coaster, Fontaine</span></a><a class="ecard" href="dialogue-machine.html"><span class="n">20</span><b>Machine autonome : départ, en cycle, terminé</b>
+<span class="sci">Un robot, une machine-outil ou un portique a sa propre commande. L&#x27;API lui dit « pars » ; la machine répond « en cycle » puis « terminé ».</span><span class="rep">Lavage, Maison, Pompage, Silo, Coaster, Distributeur, Fontaine, Robot</span></a><a class="ecard" href="trains-blocs.html"><span class="n">21</span><b>Trains et blocs</b>
+<span class="sci">Un circuit est découpé en blocs. Règle d&#x27;or : jamais deux trains dans le même bloc. Chaque bloc se termine par un frein.</span><span class="rep">Coaster</span></a><a class="ecard" href="vitesse-rampe.html"><span class="n">22</span><b>Vitesse, rampe et frein</b>
+<span class="sci">Un câble ou un moteur n&#x27;atteint pas sa vitesse d&#x27;un coup : elle monte en rampe. Le freinage est une rampe vers zéro, plus ou moins raide.</span><span class="rep">Télésiège</span></a><a class="ecard" href="plateau-tournant.html"><span class="n">23</span><b>Table tournante et carrousel</b>
+<span class="sci">Le plateau amène chaque emplacement devant chaque poste. Il faut connaître l&#x27;angle, savoir si on est bien en face, et suivre le contenu.</span><span class="rep">Cellule, Distributeur</span></a><a class="ecard" href="pupitre.html"><span class="n">24</span><b>Pupitre de commande</b>
+<span class="sci">Le pupitre est la seule partie du modèle que l&#x27;opérateur touche. Un bouton, un contact à ouverture ou un sélecteur n&#x27;envoient pas le même signal.</span><span class="rep">Cellule, Coaster, Distributeur, Fontaine, Réacteur, Robot, Serre, Télésiège</span></a></div>
+  </div>
+</main>
+
+<footer class="foot"><div class="wrap"><span>© <span data-year></span> Automation Academy</span><a href="../../">Tous les outils</a></div></footer>
+</body>
+</html>

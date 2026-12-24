@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Jumeau numérique : Station de lavage : piste, portique et eau recyclée. Éléments particuliers, explication scientifique et fonctions SIMIT.">
+<meta name="theme-color" content="#111518">
+<title>Lavage · Automation Academy</title>
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<script src="../../assets/js/site.js" defer></script>
+</head>
+<body>
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="../../"><span class="brand-mark">AA</span>Automation Academy</a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav">
+      <a href="../../">Tous les outils</a>
+      <a href="../" aria-current="page">Jumeaux numériques</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="crumbs"><a href="../../">Accueil</a> / <a href="../">Jumeaux numériques</a> / Lavage</p>
+  <header class="page-head">
+    <p class="kicker">Projet · mandats 1 à 4</p>
+    <h1>Station de lavage : piste, portique et eau recyclée</h1>
+    <p>Le jumeau numérique pas à pas : la physique de chaque équipement et les fonctions SIMIT pour le modéliser.</p>
+  </header>
+  <div class="stack">
+<section class="card"><h2>L'installation</h2>
+<p>Des véhicules arrivent, attendent au feu et paient à une borne. Un portique lave le véhicule arrêté en position. L&#x27;eau vient d&#x27;une cuve d&#x27;eau recyclée, par une pompe haute pression à démarrage étoile-triangle. L&#x27;eau sale retourne dans un débourbeur, où les boues se déposent ; une pompe de reprise renvoie l&#x27;eau claire vers la cuve. Une vanne d&#x27;appoint complète avec l&#x27;eau du réseau. Un afficheur indique les doses de produit restantes.</p>
+<p class="small muted">Mandats 1 à 4 · 33 entrées et 33 sorties TOR · pas de signal analogique.</p>
+<div class="note"><b>Qui fait quoi ?</b>SIMIT calcule les volumes, les pressions, la course de la vanne, le trajet des véhicules et le cycle du portique. L&#x27;API décide : pompes, vanne, feux, départ du lavage, comptage des doses et alarmes.</div></section>
+<div class="section-title"><h2>Les éléments particuliers</h2></div>
+<p class="muted" style="margin-top:-6px">Touche un élément : tu y trouves l'explication scientifique, les valeurs du projet, les fonctions SIMIT et pourquoi, les essais attendus et ce qu'il faut animer.</p>
+<div class="ecards"><a class="ecard" href="../elements/cuve-bilan.html#lavage-1"><span class="n">1</span><b>Débourbeur</b>
+<span class="rep">-BL1 à -BL3</span><span class="sci">L&#x27;eau de lavage revient dans le débourbeur avec du retard ; la pompe de reprise la retire.</span>
+<span class="fl"><span class="fchip calc">INT</span><span class="fchip calc">SUB</span><span class="fchip calc">MUL</span><span class="fchip cmp">Compare</span><span class="fchip cmp">Selection_B</span><span class="fchip tps">Delay</span></span></a><a class="ecard" href="../elements/cuve-bilan.html#lavage-2"><span class="n">2</span><b>Cuve d&#x27;eau recyclée</b>
+<span class="rep">-BL4 à -BL6</span><span class="sci">Trois débits se croisent : la reprise et l&#x27;appoint remplissent, le lavage vide.</span>
+<span class="fl"><span class="fchip calc">INT</span><span class="fchip calc">ADD</span><span class="fchip calc">SUB</span><span class="fchip cmp">Compare</span><span class="fchip cmp">Selection_B</span></span></a><a class="ecard" href="../elements/pompe-retour.html#lavage-3"><span class="n">3</span><b>Pompe de reprise</b>
+<span class="rep">-QA1, -FC1</span><span class="sci">Elle transporte l&#x27;eau du débourbeur vers la cuve : le même débit sort d&#x27;un côté et entre de l&#x27;autre.</span>
+<span class="fl"><span class="fchip tps">Delay</span><span class="fchip log">AND</span><span class="fchip log">NOT</span><span class="fchip cmp">Selection</span><span class="fchip cmp">Compare</span><span class="fchip cmp">Selection_B</span></span></a><a class="ecard" href="../elements/vanne-motorisee.html#lavage-4"><span class="n">4</span><b>Vanne d&#x27;appoint</b>
+<span class="rep">-QM1, -BG1, -BG2</span><span class="sci">L&#x27;eau du réseau complète la cuve ; la vanne met 2 s pour s&#x27;ouvrir.</span>
+<span class="fl"><span class="fchip calc">INT</span><span class="fchip cmp">Selection</span><span class="fchip calc">MUL</span><span class="fchip cmp">Selection_B</span></span></a><a class="ecard" href="../elements/etoile-triangle.html#lavage-5"><span class="n">5</span><b>Pompe haute pression</b>
+<span class="rep">-QA2 à -QA4, -FC2, -BS1, -BP1</span><span class="sci">Le moteur démarre en étoile, puis passe en triangle ; la pression n&#x27;existe qu&#x27;en triangle.</span>
+<span class="fl"><span class="fchip tps">Delay</span><span class="fchip log">AND</span><span class="fchip log">OR</span><span class="fchip log">NOT</span><span class="fchip tps">RS_FF</span><span class="fchip cmp">Selection_B</span></span></a><a class="ecard" href="../elements/files-passages.html#lavage-6"><span class="n">6</span><b>Véhicules et file d&#x27;attente</b>
+<span class="rep">-BG3 à -BG5, -KF1, -PF1 à -PF4</span><span class="sci">Chaque véhicule passe par des étapes : en file, en tête, en route, en position, en sortie.</span>
+<span class="fl"><span class="fchip tps">RS_FF</span><span class="fchip calc">INT</span><span class="fchip cmp">Compare</span><span class="fchip tps">Delay</span><span class="fchip tps">Pulse</span><span class="fchip log">AND</span><span class="fchip calc">Counter</span></span></a><a class="ecard" href="../elements/dialogue-machine.html#lavage-7"><span class="n">7</span><b>Portique de lavage</b>
+<span class="rep">-KF2, -QM2</span><span class="sci">Le portique a sa propre commande : l&#x27;API lance le cycle et attend la fin.</span>
+<span class="fl"><span class="fchip tps">Pulse</span><span class="fchip log">AND</span><span class="fchip calc">MUL</span><span class="fchip tps">RS_FF</span></span></a><a class="ecard" href="../elements/pupitre-7-segments.html#lavage-8"><span class="n">8</span><b>Pupitre et doses restantes</b>
+<span class="rep">-SF1 à -SF12, -PG1 à -PG14</span><span class="sci">Les interrupteurs BCD servent à tester l&#x27;afficheur ; ensuite, il montre les doses restantes.</span>
+<span class="fl"><span class="fchip ui">Pushbutton</span><span class="fchip ui">Switch</span><span class="fchip ui">Binary display</span><span class="fchip aux">Bit2Int</span><span class="fchip aux">SegmentDisplay</span></span></a></div>
+<section class="card" id="commun"><h2>Parties communes du modèle</h2>
+<div class="tbl-wrap"><table class="tbl cards"><thead><tr><th>Partie</th><th>Rôle</th><th>Fonctions</th></tr></thead><tbody><tr><td><b>Couplage et mode test</b></td><td data-label="Rôle">Lire les sorties de l&#x27;API, écrire ses entrées ; choisir entre l&#x27;API et le pupitre de test.</td><td data-label="Fonctions"><a class="fchip lien" href="../fonctions/input-output.html">Input / Output</a> <a class="fchip lien" href="../fonctions/connector.html">Connector</a> <a class="fchip cmp" href="../fonctions/selection-b.html">Selection_B</a></td></tr><tr><td><b>Journal des événements</b></td><td data-label="Rôle">Chaque événement reste affiché en rouge dans la zone Messages jusqu&#x27;à l&#x27;acquittement du pupitre de test.</td><td data-label="Fonctions"><a class="fchip log" href="../fonctions/and.html">AND</a> <a class="fchip tps" href="../fonctions/rs-ff.html">RS_FF</a> <a class="fchip anim" href="../fonctions/visibility.html">Visibility</a></td></tr><tr><td><b>Scénarios</b></td><td data-label="Rôle">Partir toujours du même état pour comparer deux essais.</td><td data-label="Fonctions"><a class="fchip ui" href="../fonctions/pushbutton.html">Pushbutton</a> <a class="fchip calc" href="../fonctions/int.html">INT</a> <a class="fchip ui" href="../fonctions/snapshots.html">Snapshots</a></td></tr><tr><td><b>Macros</b></td><td data-label="Rôle">Un seul modèle par type d&#x27;équipement, une instance par appareil.</td><td data-label="Fonctions"><a class="fchip lien" href="../fonctions/macro.html">Macro</a></td></tr></tbody></table></div></section>
+<section class="card" id="defauts"><h2>Des défauts pour tester le programme</h2>
+<p>Un modèle utile sait aussi tomber en panne. Le défaut change ce que l'API voit ; la physique, elle, continue.</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Défaut</th><th>Ce qui se passe</th></tr></thead><tbody><tr><td>Capteur de niveau bloqué</td><td>la cuve ou le débourbeur continue de se remplir, l&#x27;API ne voit plus le seuil</td></tr><tr><td>Pompe de reprise ou pompe HP en défaut</td><td>Disponible = 0, plus de débit</td></tr><tr><td>Retour de contacteur absent ou collé</td><td>l&#x27;étoile-triangle doit réagir</td></tr><tr><td>Conducteur qui passe au rouge, client qui ne paie pas</td><td>la piste doit rester sûre</td></tr></tbody></table></div>
+<p>Événements à afficher dans la zone Messages : débordement, lavage sans eau, véhicule refusé, véhicule non lavé, demande de lavage sans véhicule, court-circuit.</p></section>
+<section class="card" id="scenarios"><h2>Des états de départ</h2>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Scénario</th><th>État de départ</th></tr></thead><tbody><tr><td><b>A</b></td><td>repos : débourbeur 1 000 L, cuve 1 000 L</td></tr><tr><td><b>B</b></td><td>débourbeur 2 450 L, cuve 350 L (mandat 2)</td></tr><tr><td><b>C</b></td><td>cuve 1 500 L (mandat 3)</td></tr><tr><td><b>D</b></td><td>cuve 1 800 L, une arrivée toutes les 15 s (mandat 4)</td></tr></tbody></table></div>
+<p>Courbe utile dans <a class="fchip ui" href="../fonctions/new-trend.html">New trend</a> : volume du débourbeur, volume de la cuve et Pression_OK pendant un lavage.</p></section>
+<section class="card" id="fonctions"><h2>Les 32 fonctions SIMIT du projet</h2><ul><li>Calcul et bilan : <a class="fchip calc" href="../fonctions/sub.html">SUB</a> <a class="fchip calc" href="../fonctions/mul.html">MUL</a> <a class="fchip calc" href="../fonctions/int.html">INT</a> <a class="fchip calc" href="../fonctions/add.html">ADD</a> <a class="fchip calc" href="../fonctions/counter.html">Counter</a></li><li>Comparaison et sélection : <a class="fchip cmp" href="../fonctions/selection.html">Selection</a> <a class="fchip cmp" href="../fonctions/selection-b.html">Selection_B</a> <a class="fchip cmp" href="../fonctions/compare.html">Compare</a></li><li>Logique : <a class="fchip log" href="../fonctions/and.html">AND</a> <a class="fchip log" href="../fonctions/or.html">OR</a> <a class="fchip log" href="../fonctions/not.html">NOT</a></li><li>Temps et mémoire : <a class="fchip tps" href="../fonctions/delay.html">Delay</a> <a class="fchip tps" href="../fonctions/pulse.html">Pulse</a> <a class="fchip tps" href="../fonctions/rs-ff.html">RS_FF</a></li><li>Pupitre et affichage : <a class="fchip ui" href="../fonctions/pushbutton.html">Pushbutton</a> <a class="fchip ui" href="../fonctions/switch.html">Switch</a> <a class="fchip ui" href="../fonctions/binary-display.html">Binary display</a> <a class="fchip ui" href="../fonctions/bar-graph-display.html">Bar graph display</a> <a class="fchip ui" href="../fonctions/new-trend.html">New trend</a> <a class="fchip ui" href="../fonctions/snapshots.html">Snapshots</a></li><li>Liaisons et couplage : <a class="fchip lien" href="../fonctions/macro.html">Macro</a> <a class="fchip lien" href="../fonctions/connector.html">Connector</a> <a class="fchip lien" href="../fonctions/input-output.html">Input / Output</a> <a class="fchip lien" href="../fonctions/connecteurs-abj.html">A, B, J</a> <a class="fchip lien" href="../fonctions/messages.html">Messages</a></li><li>Animations de la vue : <a class="fchip anim" href="../fonctions/movement.html">Movement</a> <a class="fchip anim" href="../fonctions/rotation.html">Rotation</a> <a class="fchip anim" href="../fonctions/scaling.html">Scaling</a> <a class="fchip anim" href="../fonctions/visibility.html">Visibility</a> <a class="fchip anim" href="../fonctions/image-change.html">Image change</a></li><li>Bibliothèques complémentaires : <a class="fchip aux" href="../fonctions/segment-display.html">SegmentDisplay</a> <a class="fchip aux" href="../fonctions/bit2int.html">Bit2Int</a></li></ul></section>
+<section class="card"><h2>Pour continuer</h2><div class="next"><a class="btn" href="../index.html#projets">← Tous les projets</a><a class="btn" href="../fonctions/index.html">Fonctions SIMIT</a><a class="btn" href="maison.html">Projet suivant : Maison →</a></div></section>
+  </div>
+</main>
+
+<footer class="foot"><div class="wrap"><span>© <span data-year></span> Automation Academy</span><a href="../../">Tous les outils</a></div></footer>
+</body>
+</html>

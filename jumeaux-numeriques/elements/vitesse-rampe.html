@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Un câble ou un moteur n&#x27;atteint pas sa vitesse d&#x27;un coup : elle monte en rampe. Le freinage est une rampe vers zéro, plus ou moins raide.">
+<meta name="theme-color" content="#111518">
+<title>Accélérer et freiner : la rampe de vitesse · Automation Academy</title>
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<script src="../../assets/js/site.js" defer></script>
+</head>
+<body>
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="../../"><span class="brand-mark">AA</span>Automation Academy</a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav">
+      <a href="../../">Tous les outils</a>
+      <a href="../" aria-current="page">Jumeaux numériques</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="crumbs"><a href="../../">Accueil</a> / <a href="../">Jumeaux numériques</a> / <a href="index.html">Éléments</a> / Vitesse, rampe et frein</p>
+  <header class="page-head">
+    <p class="kicker">Élément · Vitesse, rampe et frein</p>
+    <h1>Accélérer et freiner : la rampe de vitesse</h1>
+    <p>Un câble ou un moteur n&#x27;atteint pas sa vitesse d&#x27;un coup : elle monte en rampe. Le freinage est une rampe vers zéro, plus ou moins raide.</p>
+  </header>
+  <div class="doc"><aside class="toc"><details open><summary>Sommaire</summary><strong>Sommaire</strong><ol><li><a href="#principe">Le principe</a></li><li><a href="#projet">Dans les projets</a></li><li><a href="#api">Ce que voit l&#x27;API</a></li><li><a href="#fonctions">Fonctions SIMIT</a></li><li><a href="#demarche">Démarche dans SIMIT</a></li><li><a href="#verifier">Vérifier son modèle</a></li><li><a href="#erreurs">Erreurs fréquentes</a></li><li><a href="#animer">L&#x27;animer dans SIMIT</a></li></ol></details></aside><article class="article">
+<section id="principe"><h2>1. Le principe</h2><p>Un variateur fait monter la vitesse peu à peu pour ne pas secouer la charge. L'<b>accélération</b> dit de combien la vitesse change chaque seconde.</p>
+<div class="formula">dv/dt = a<br>t = Δv / a<small>v : vitesse (m/s) · a : accélération (m/s²). Exemple : de 0 à 5 m/s en 10 s, a = 0,5 m/s².</small><small class="mlink">Tu ne connais pas les dérivées ? <a href="../derivee.html">La dérivée</a> · <a href="../integrale.html">L'intégrale</a></small></div>
+<p>Au ralentissement, l'accélération est négative. Un frein mécanique serre plus fort qu'une rampe : à 2 m/s², un câble à 5 m/s s'arrête en 2,5 s.</p>
+<p>La distance parcourue est l'intégrale de la vitesse. Pendant un freinage régulier de 5 m/s à 0 en 2,5 s, la vitesse moyenne vaut 2,5 m/s : le câble avance encore de 6,25 m.</p>
+<p>Un <b>frein à manque de courant</b> se serre quand on coupe l'alimentation. Il faut donc le desserrer avant de démarrer.</p></section>
+<section id="projet"><h2>2. Dans les projets</h2>
+<p>Touche ton projet pour voir ses valeurs, les essais attendus et ce qu'il faut animer. Valeurs pédagogiques : l'enseignant peut les changer.</p><details class="note proj" id="telesiege-1"><summary><b>Télésiège</b> : Câble, entraînement et frein</summary>
+<p class="rep">-QA1, -QL1, -FC1, -BG1</p><p>La vitesse monte en rampe ; le frein gagne toujours sur le moteur.</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Élément</th><th>Valeur</th></tr></thead><tbody><tr><td>Vitesse normale</td><td>5 m/s</td></tr><tr><td>Accélération, ralentissement</td><td>10 s, 5 s</td></tr><tr><td>Frein serré</td><td>décélération de 2 m/s²</td></tr><tr><td>Frein</td><td>desserré après 1 s, serré après 0,2 s</td></tr></tbody></table></div>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Essai</th><th>Résultat attendu</th></tr></thead><tbody><tr><td>Démarrer frein desserré</td><td>5 m/s après 10 s</td></tr><tr><td>Serrer le frein à 5 m/s</td><td>arrêt en 2,5 s</td></tr><tr><td>Démarrer frein serré</td><td>« marche frein serré »</td></tr></tbody></table></div>
+<p>Fonctions SIMIT : <a class="fchip calc" href="../fonctions/int.html">INT</a> <a class="fchip cmp" href="../fonctions/selection.html">Selection</a> <a class="fchip calc" href="../fonctions/limiter.html">Limiter</a> <a class="fchip tps" href="../fonctions/delay.html">Delay</a> <a class="fchip cmp" href="../fonctions/compare.html">Compare</a> <a class="fchip log" href="../fonctions/and.html">AND</a> <a class="fchip cmp" href="../fonctions/selection-b.html">Selection_B</a> <a class="fchip ui" href="../fonctions/new-trend.html">New trend</a></p>
+<div class="tbl-wrap"><table class="tbl cards"><thead><tr><th>À animer</th><th>Animation</th><th>Signal</th><th>Réglage</th></tr></thead><tbody><tr><td>Vitesse</td><td data-label="Animation"><a class="fchip ui" href="../fonctions/analog-display.html">Analog display</a></td><td data-label="Signal">la vitesse du câble</td><td data-label="Réglage">Minimum value 0, Maximum value 5</td></tr><tr><td>Frein</td><td data-label="Animation"><a class="fchip anim" href="../fonctions/image-change.html">Image change</a></td><td data-label="Signal">Frein_Desserre</td><td data-label="Réglage">images serré / desserré</td></tr></tbody></table></div>
+<p><a href="../projets/telesiege.html">← Retour au projet Télésiège</a></p></details></section>
+<section id="api"><h2>3. Ce que voit l'API</h2><p>L'API donne un ordre de marche et un ordre au frein. Il reçoit « en marche », « frein desserré » et les impulsions des roues. Il ne voit pas la vitesse : il la calcule à partir des impulsions.</p></section>
+<section id="fonctions"><h2>4. Fonctions SIMIT et pourquoi</h2>
+<p>Les fonctions qui modélisent cet élément dans SIMIT. Touche un nom pour ouvrir sa fiche d'aide.</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Fonction</th><th>Pourquoi ici</th></tr></thead><tbody><tr><td><a class="fchip calc" href="../fonctions/int.html">INT</a></td><td>la vitesse, entre 0 et la vitesse normale ; et la distance, qui cumule la vitesse.</td></tr><tr><td><a class="fchip cmp" href="../fonctions/selection.html">Selection</a></td><td>choisir l&#x27;accélération : monter, ralentir ou freiner.</td></tr><tr><td><a class="fchip cmp" href="../fonctions/compare.html">Compare</a></td><td>vitesse atteinte, câble à l&#x27;arrêt.</td></tr><tr><td><a class="fchip tps" href="../fonctions/delay.html">Delay</a></td><td>temps de desserrage et de serrage du frein.</td></tr><tr><td><a class="fchip log" href="../fonctions/and.html">AND</a></td><td>frein serré et entraînement en marche : événement.</td></tr><tr><td><a class="fchip ui" href="../fonctions/new-trend.html">New trend</a></td><td>voir la rampe et mesurer sa durée.</td></tr></tbody></table></div></section>
+<section id="demarche"><h2>5. Démarche dans SIMIT</h2>
+<p>Pas de schéma tout fait : construis le modèle toi-même, étape par étape.</p>
+<ol class="steps"><li>Calcule les trois accélérations : démarrage, ralentissement, frein.</li><li>Écris quelle accélération s&#x27;applique dans chaque situation, et laquelle gagne.</li><li>Accumule l&#x27;accélération : tu obtiens la vitesse, bornée entre 0 et le maximum.</li><li>Ajoute le frein et son retour.</li><li>Accumule la vitesse : tu obtiens la distance pour les impulsions.</li></ol>
+<h3>Indices</h3>
+<details class="note"><summary><b>Indice 1</b> : La vitesse devient négative au freinage</summary><p>Un frein arrête, il ne fait pas reculer. Regarde la limite basse.</p></details><details class="note"><summary><b>Indice 2</b> : Le câble avance frein serré</summary><p>Le frein doit gagner sur l&#x27;ordre de marche.</p></details></section>
+<section id="verifier"><h2>6. Vérifier son modèle</h2><p>Ces essais sont généraux. Les valeurs de ton projet sont dans la partie 2.</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Essai</th><th>Résultat attendu</th></tr></thead><tbody><tr><td>Ordre de marche, frein desserré</td><td>la vitesse monte en ligne droite jusqu&#x27;au maximum.</td></tr><tr><td>Ordre coupé</td><td>ralentissement régulier jusqu&#x27;à 0.</td></tr><tr><td>Frein serré à pleine vitesse</td><td>arrêt plus court qu&#x27;avec la rampe seule.</td></tr></tbody></table></div></section>
+<section id="erreurs"><h2>7. Erreurs fréquentes</h2>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Ce que tu observes</th><th>Cause probable</th></tr></thead><tbody><tr><td>La vitesse saute à 5 m/s.</td><td>Vitesse reliée directement à l&#x27;ordre.</td></tr><tr><td>La rampe dure 10 fois trop longtemps.</td><td>T de l&#x27;INT et accélération réglés tous les deux.</td></tr></tbody></table></div></section>
+<section id="animer"><h2>8. L'animer dans SIMIT</h2>
+<p>Pour que la vue montre ce qui se passe. Les réglages propres à chaque projet sont dans la partie 2. Les animations se placent dans le diagramme de la vue, jamais dans une macro ; elles lisent les sorties du modèle.</p>
+<div class="tbl-wrap"><table class="tbl cards"><thead><tr><th>Objet</th><th>Animation</th><th>Signal</th><th>Réglage</th></tr></thead><tbody><tr><td>Vitesse</td><td data-label="Animation"><a class="fchip ui" href="../fonctions/analog-display.html">Analog display</a></td><td data-label="Signal">la vitesse</td><td data-label="Réglage">Minimum value 0, Maximum value = vitesse normale</td></tr><tr><td>Roue</td><td data-label="Animation"><a class="fchip anim" href="../fonctions/rotation.html">Rotation</a></td><td data-label="Signal">l&#x27;angle de la roue (INT, remis à 0 à 360)</td><td data-label="Réglage">Start value 0, End value 360, Rotation angle 360, centre 50 / 50</td></tr><tr><td>Siège ou charge</td><td data-label="Animation"><a class="fchip anim" href="../fonctions/movement.html">Movement</a></td><td data-label="Signal">la distance dans l&#x27;intervalle entre deux sièges</td><td data-label="Réglage">Distance X = écart entre deux sièges en pixels</td></tr><tr><td>Frein</td><td data-label="Animation"><a class="fchip anim" href="../fonctions/image-change.html">Image change</a></td><td data-label="Signal">frein desserré</td><td data-label="Réglage">images frein serré / desserré</td></tr></tbody></table></div>
+<div class="note"><b>Ajouter une animation</b>Dessine l'objet avec les <span class="ui">Graphic tools</span> (souvent un <span class="ui">Rectangle</span>, qui peut contenir une image PNG). Sélectionne-le, puis dans ses propriétés : <span class="ui">Animations</span> → <span class="ui">New animation</span> → choisis le type → <span class="ui">OK</span>. Dans <span class="ui">Signal</span>, cherche le signal avec le bouton jumelles ou glisse-le depuis la task card <span class="ui">Signals</span>. Fiches : <a class="fchip anim" href="../fonctions/movement.html">Movement</a> · <a class="fchip anim" href="../fonctions/rotation.html">Rotation</a> · <a class="fchip anim" href="../fonctions/scaling.html">Scaling</a> · <a class="fchip anim" href="../fonctions/visibility.html">Visibility</a> · <a class="fchip anim" href="../fonctions/image-change.html">Image change</a>.</div></section><section><h2>Pour continuer</h2><div class="next"><a class="btn" href="index.html">← Tous les éléments</a><a class="btn" href="../index.html#projets">Les projets</a><a class="btn" href="codeur-impulsions.html">Mesurer un mouvement par impulsions</a></div></section>
+  </article></div>
+</main>
+
+<footer class="foot"><div class="wrap"><span>© <span data-year></span> Automation Academy</span><a href="../../">Tous les outils</a></div></footer>
+</body>
+</html>

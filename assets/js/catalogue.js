@@ -57,6 +57,23 @@ window.AA_THEMES = [
       '<rect x="220" y="96" width="30" height="44" rx="5" fill="var(--panel)" stroke="var(--ink)" stroke-width="3"/><rect x="262" y="96" width="30" height="44" rx="5" fill="var(--accent)" stroke="var(--ink)" stroke-width="3"/>' +
       '<path d="M210 148H300" stroke="var(--ink)" stroke-width="3"/>' +
       '<text x="75" y="40" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="11" fill="var(--ink2)">-BL1…3</text><text x="256" y="84" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="11" fill="var(--ink2)">20 L</text>'),
+    /* projets */
+    lavage: S('<path d="M130 150V40H240V150" fill="none" stroke="var(--ink)" stroke-width="3"/><rect x="157" y="112" width="56" height="18" rx="4" fill="var(--accent)" stroke="var(--ink)" stroke-width="3"/><circle cx="170" cy="134" r="7" fill="var(--panel)" stroke="var(--ink)" stroke-width="3"/><circle cx="200" cy="134" r="7" fill="var(--panel)" stroke="var(--ink)" stroke-width="3"/><rect x="40" y="112" width="56" height="18" rx="4" fill="var(--panel)" stroke="var(--ink)" stroke-width="3"/><circle cx="53" cy="134" r="7" fill="var(--panel)" stroke="var(--ink)" stroke-width="3"/><circle cx="83" cy="134" r="7" fill="var(--panel)" stroke="var(--ink)" stroke-width="3"/><path d="M160 52v28M185 52v28M210 52v28" stroke="var(--accent)" stroke-width="4" stroke-dasharray="6 6"/><path d="M20 148H300" fill="none" stroke="var(--ink)" stroke-width="3"/>'),
+    maison: S('<path d="M50 90L120 40L190 90M65 82V148H175V82" fill="none" stroke="var(--ink)" stroke-width="3"/><rect x="95" y="95" width="50" height="53" rx="4" fill="var(--accent)" stroke="var(--ink)" stroke-width="3"/><rect x="210" y="125" width="85" height="23" fill="var(--accent)" opacity=".75"/><path d="M210 115V148H295V115" fill="none" stroke="var(--ink)" stroke-width="3"/><path d="M20 148H300" fill="none" stroke="var(--ink)" stroke-width="3"/>'),
+    manege: S('<path d="M160 150V50M80 62H240M80 62V100M120 62V100M200 62V100M240 62V100" fill="none" stroke="var(--ink)" stroke-width="3"/><rect x="69" y="100" width="22" height="18" rx="4" fill="var(--accent)" stroke="var(--ink)" stroke-width="3"/><rect x="109" y="100" width="22" height="18" rx="4" fill="var(--panel)" stroke="var(--ink)" stroke-width="3"/><rect x="189" y="100" width="22" height="18" rx="4" fill="var(--accent)" stroke="var(--ink)" stroke-width="3"/><rect x="229" y="100" width="22" height="18" rx="4" fill="var(--accent)" stroke="var(--ink)" stroke-width="3"/><path d="M100 150H220" fill="none" stroke="var(--ink)" stroke-width="3"/>'),
+    parking: S('<rect x="60" y="50" width="60" height="60" rx="8" fill="var(--accent)" stroke="var(--ink)" stroke-width="3"/><text x="90" y="94" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-weight="700" font-size="40" fill="var(--accent-ink)">P</text><path d="M150 148V100L255 72" fill="none" stroke="var(--ink)" stroke-width="3"/><rect x="210" y="118" width="56" height="18" rx="4" fill="var(--panel)" stroke="var(--ink)" stroke-width="3"/><circle cx="223" cy="140" r="7" fill="var(--panel)" stroke="var(--ink)" stroke-width="3"/><circle cx="253" cy="140" r="7" fill="var(--panel)" stroke="var(--ink)" stroke-width="3"/><path d="M20 148H300" fill="none" stroke="var(--ink)" stroke-width="3"/>'),
+    pompage: S('<rect x="50" y="95" width="120" height="53" fill="var(--accent)" opacity=".75"/><path d="M50 60V148H170V60" fill="none" stroke="var(--ink)" stroke-width="3"/><circle cx="110" cy="125" r="14" fill="var(--panel)" stroke="var(--ink)" stroke-width="3"/><text x="110" y="130" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="12" fill="var(--ink)">P1</text><path d="M110 111V40H285" fill="none" stroke="var(--ink)" stroke-width="3"/><path d="M215 30l14 10-14 10zM243 30l-14 10 14 10z" fill="var(--panel)" stroke="var(--ink)" stroke-width="2"/>'),
+    silo: S('<path d="M60 30V100L85 130H105L130 100V30" fill="none" stroke="var(--ink)" stroke-width="3"/><path d="M62 60V100L86 128H104L128 100V60Z" fill="var(--accent)" opacity=".75"/><rect x="180" y="118" width="34" height="26" rx="4" fill="var(--accent)" stroke="var(--ink)" stroke-width="3"/><rect x="230" y="118" width="34" height="26" rx="4" fill="var(--panel)" stroke="var(--ink)" stroke-width="3"/><path d="M95 130V148H300" fill="none" stroke="var(--ink)" stroke-width="3"/>'),
+    toboggan: S('<path d="M60 150V45H100C160 45 130 100 190 110S230 128 250 128" fill="none" stroke="var(--ink)" stroke-width="3"/><rect x="225" y="134" width="75" height="16" fill="var(--accent)" opacity=".75"/><path d="M225 128V150H300V128" fill="none" stroke="var(--ink)" stroke-width="3"/><circle cx="82" cy="32" r="10" fill="var(--panel)" stroke="var(--ink)" stroke-width="3"/>'),
+    cellule: S('<circle cx="160" cy="92" r="58" fill="var(--panel)" stroke="var(--ink)" stroke-width="3"/><circle cx="160" cy="52" r="13" fill="var(--panel)" stroke="var(--ink)" stroke-width="3"/><text x="160" y="57" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="12" fill="var(--ink)">1</text><circle cx="200" cy="92" r="13" fill="var(--panel)" stroke="var(--ink)" stroke-width="3"/><text x="200" y="97" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="12" fill="var(--ink)">2</text><circle cx="160" cy="132" r="13" fill="var(--panel)" stroke="var(--ink)" stroke-width="3"/><text x="160" y="137" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="12" fill="var(--ink)">3</text><circle cx="120" cy="92" r="13" fill="var(--panel)" stroke="var(--ink)" stroke-width="3"/><text x="120" y="97" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="12" fill="var(--ink)">4</text>'),
+    coaster: S('<path d="M20 145C70 145 70 40 115 40S150 145 195 145S225 80 300 80" fill="none" stroke="var(--ink)" stroke-width="4"/><rect x="35" y="116" width="44" height="18" rx="4" fill="var(--accent)" stroke="var(--ink)" stroke-width="3"/><rect x="245" y="58" width="44" height="18" rx="4" fill="var(--panel)" stroke="var(--ink)" stroke-width="3"/>'),
+    distributeur: S('<rect x="95" y="30" width="130" height="120" rx="8" fill="var(--panel)" stroke="var(--ink)" stroke-width="3"/><path d="M130 60V78M160 60V78M190 60V78" fill="none" stroke="var(--ink)" stroke-width="3"/><rect x="143" y="98" width="34" height="36" rx="4" fill="var(--accent)" stroke="var(--ink)" stroke-width="3"/>'),
+    fontaine: S('<path d="M160 130V35M100 130V85M130 130V70M190 130V70M220 130V85" stroke="var(--accent)" stroke-width="9" stroke-linecap="round"/><path d="M50 128C70 158 250 158 270 128Z" fill="none" stroke="var(--ink)" stroke-width="3"/>'),
+    reacteur: S('<rect x="100" y="85" width="120" height="60" fill="var(--accent)" opacity=".75"/><path d="M100 45V145H220V45" fill="none" stroke="var(--ink)" stroke-width="3"/><path d="M160 25V115M135 115H185M60 60H100M220 130H275" fill="none" stroke="var(--ink)" stroke-width="3"/><text x="272" y="60" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="12" fill="var(--ink2)">°C</text>'),
+    robot: S('<path d="M30 40H290M140 40V78M128 78H152M130 78V90M150 78V90" fill="none" stroke="var(--ink)" stroke-width="3"/><rect x="40" y="108" width="54" height="40" rx="4" fill="var(--panel)" stroke="var(--ink)" stroke-width="3"/><rect x="110" y="108" width="54" height="40" rx="4" fill="var(--accent)" stroke="var(--ink)" stroke-width="3"/><rect x="180" y="108" width="54" height="40" rx="4" fill="var(--panel)" stroke="var(--ink)" stroke-width="3"/><rect x="250" y="128" width="40" height="20" rx="4" fill="var(--panel)" stroke="var(--ink)" stroke-width="3"/>'),
+    serre: S('<path d="M60 148V85L160 35L260 85V148Z" fill="none" stroke="var(--ink)" stroke-width="3"/><path d="M100 146V118M100 130q-14-2-14-14 14 0 14 14M100 126q14-2 14-14-14 0-14 14" stroke="var(--accent)" stroke-width="3" fill="none"/><path d="M140 146V118M140 130q-14-2-14-14 14 0 14 14M140 126q14-2 14-14-14 0-14 14" stroke="var(--accent)" stroke-width="3" fill="none"/><path d="M180 146V118M180 130q-14-2-14-14 14 0 14 14M180 126q14-2 14-14-14 0-14 14" stroke="var(--accent)" stroke-width="3" fill="none"/><path d="M220 146V118M220 130q-14-2-14-14 14 0 14 14M220 126q14-2 14-14-14 0-14 14" stroke="var(--accent)" stroke-width="3" fill="none"/>'),
+    telesiege: S('<path d="M20 105L300 35M95 86V112M200 60V86" fill="none" stroke="var(--ink)" stroke-width="3"/><rect x="75" y="112" width="40" height="20" rx="4" fill="var(--accent)" stroke="var(--ink)" stroke-width="3"/><rect x="180" y="86" width="40" height="20" rx="4" fill="var(--panel)" stroke="var(--ink)" stroke-width="3"/><path d="M20 150L110 135L300 90V150Z" fill="var(--line)"/>'),
+    /* fin projets */
     derivee: S(
       '<path d="M40 150H290M40 150V25" stroke="var(--ink)" stroke-width="2"/>' +
       '<path d="M40 150L120 70H200L280 110" fill="none" stroke="var(--accent)" stroke-width="3"/>' +
@@ -105,6 +122,98 @@ window.AA_THEMES = [
       url: 'jumeaux-numeriques/projets/brasserie.html', type: 'aide', theme: 'jumeaux',
       motsCles: 'brasserie mandat cuve eau chaude thermostat étoile triangle moulin malt trémie débitmètre impulsions fût chambre froide 7 segments bcd simit', thumb: thumbs.brasserie
     },
+    /* projets */
+    {
+      titre: 'Projet : la station de lavage',
+      resume: 'Débourbeur, cuve d\u2019eau recyclée, pompe de reprise, vanne d\u2019appoint, pompe haute pression, véhicules et file d\u2019attente, portique de lavage.',
+      url: 'jumeaux-numeriques/projets/lavage.html', type: 'aide', theme: 'jumeaux',
+      motsCles: 'lavage station de lavage  piste portique et eau recyclée mandat débourbeur cuve d\u2019eau recyclée pompe de reprise vanne d\u2019appoint pompe haute pression véhicules et file d\u2019attente portique de lavage pupitre et doses restantes simit', thumb: thumbs.lavage
+    },
+    {
+      titre: 'Projet : la maison',
+      resume: 'Store du salon, capteurs de la maison et météo, pompe de filtration, électrolyseur, compteur d\u2019énergie, badges et personnes présentes.',
+      url: 'jumeaux-numeriques/projets/maison.html', type: 'aide', theme: 'jumeaux',
+      motsCles: 'maison maison intelligente et piscine mandat store du salon capteurs de la maison et météo pompe de filtration électrolyseur compteur d\u2019énergie badges et personnes présentes pupitre et énergie restante simit', thumb: thumbs.maison
+    },
+    {
+      titre: 'Projet : le manège',
+      resume: 'Portillon, mât télescopique, passagers et tourniquets, barres de sécurité et vent, rotation du manège.',
+      url: 'jumeaux-numeriques/projets/manege.html', type: 'aide', theme: 'jumeaux',
+      motsCles: 'manège manège « chaises volantes » mandat portillon mât télescopique passagers et tourniquets barres de sécurité et vent rotation du manège pupitre et places libres simit', thumb: thumbs.manege
+    },
+    {
+      titre: 'Projet : le parking',
+      resume: 'Bâche de relevage, pompes de relevage P1 et P2, réserve d\u2019eau de lavage, vanne de la réserve, concentration de CO, ventilateur, barrières d\u2019entrée et de sortie, véhicules, boucles et bornes.',
+      url: 'jumeaux-numeriques/projets/parking.html', type: 'aide', theme: 'jumeaux',
+      motsCles: 'parking parking couvert  accès ventilation et relevage des eaux mandat bâche de relevage pompes de relevage p1 et p2 réserve d\u2019eau de lavage vanne de la réserve concentration de co ventilateur barrières d\u2019entrée et de sortie véhicules boucles et bornes pupitre et panneau des places libres simit', thumb: thumbs.parking
+    },
+    {
+      titre: 'Projet : la station de pompage',
+      resume: 'Bassin de pompage, pompes de service P1 et P2, pompe d\u2019orage P3, vanne de refoulement de P3, dégrilleur et râteau, débitmètre de refoulement.',
+      url: 'jumeaux-numeriques/projets/pompage.html', type: 'aide', theme: 'jumeaux',
+      motsCles: 'pompage station de pompage des eaux usées mandat bassin de pompage pompes de service p1 et p2 pompe d\u2019orage p3 vanne de refoulement de p3 dégrilleur et râteau débitmètre de refoulement pupitre et volume pompé simit', thumb: thumbs.pompage
+    },
+    {
+      titre: 'Projet : le silo',
+      resume: 'Fosse de réception et trappe, élévateur à godets, silo, vis et trémie d\u2019ensachage, ensacheuse, convoyeur d\u2019accumulation et palette.',
+      url: 'jumeaux-numeriques/projets/silo.html', type: 'aide', theme: 'jumeaux',
+      motsCles: 'silo silo à granulés et ensachage mandat fosse de réception et trappe élévateur à godets silo vis et trémie d\u2019ensachage ensacheuse convoyeur d\u2019accumulation et palette pupitre et palettes restantes simit', thumb: thumbs.silo
+    },
+    {
+      titre: 'Projet : le toboggan',
+      resume: 'Baigneurs : file, tour et descente, bassin de réception, pompe de la piste, débit et piste mouillée.',
+      url: 'jumeaux-numeriques/projets/toboggan.html', type: 'aide', theme: 'jumeaux',
+      motsCles: 'toboggan toboggan aquatique mandat baigneurs  file tour et descente bassin de réception pompe de la piste débit et piste mouillée pupitre et descentes restantes simit', thumb: thumbs.toboggan
+    },
+    {
+      titre: 'Projet : la cellule',
+      resume: 'Table tournante et nids, bridage, vérins de pliage, plongeur et éjecteur, bain de traitement, bac de réception.',
+      url: 'jumeaux-numeriques/projets/cellule.html', type: 'aide', theme: 'jumeaux',
+      motsCles: 'cellule cellule de pliage et de traitement sur table tournante mandat table tournante et nids bridage vérins de pliage plongeur et éjecteur bain de traitement mesure et commande du bain bac de réception pupitre de commande simit', thumb: thumbs.cellule
+    },
+    {
+      titre: 'Projet : le coaster',
+      resume: 'Trains, blocs et freins, station : portillons et barres, lanceur hydraulique, radar de vitesse, huile du lanceur.',
+      url: 'jumeaux-numeriques/projets/coaster.html', type: 'aide', theme: 'jumeaux',
+      motsCles: 'coaster montagnes russes à lanceur hydraulique mandat trains blocs et freins station  portillons et barres lanceur hydraulique radar de vitesse huile du lanceur mesure de l\u2019huile et ventilateur pupitre de commande simit', thumb: thumbs.coaster
+    },
+    {
+      titre: 'Projet : le distributeur',
+      resume: 'Carrousel et emplacements, gobelets et retrait, doseurs de poudre, eau chaude et débitmètre, chaudière.',
+      url: 'jumeaux-numeriques/projets/distributeur.html', type: 'aide', theme: 'jumeaux',
+      motsCles: 'distributeur distributeur de boissons à carrousel mandat carrousel et emplacements gobelets et retrait doseurs de poudre eau chaude et débitmètre chaudière mesure et commande de la chaudière pupitre et monnayeur simit', thumb: thumbs.distributeur
+    },
+    {
+      titre: 'Projet : la fontaine',
+      resume: 'Petits jets, grand jet central, tempo de la musique, lecteur de musique, vent, nuit et bassin.',
+      url: 'jumeaux-numeriques/projets/fontaine.html', type: 'aide', theme: 'jumeaux',
+      motsCles: 'fontaine fontaine musicale mandat petits jets grand jet central mesure de pression et vitesse tempo de la musique lecteur de musique vent nuit et bassin pupitre de commande simit', thumb: thumbs.fontaine
+    },
+    {
+      titre: 'Projet : le réacteur',
+      resume: 'Vannes de dosage et de vidange, débitmètres A, B et C, cuve du réacteur, agitateur, température et réaction.',
+      url: 'jumeaux-numeriques/projets/reacteur.html', type: 'aide', theme: 'jumeaux',
+      motsCles: 'réacteur réacteur discontinu mandat vannes de dosage et de vidange débitmètres a b et c cuve du réacteur agitateur température et réaction mesure de température et vanne de vapeur pupitre de commande simit', thumb: thumbs.reacteur
+    },
+    {
+      titre: 'Projet : la cellule robotisée',
+      resume: 'Robot portique, machines-outils 1 à 3, portes et étaux, convoyeur d\u2019entrée et palette, air comprimé.',
+      url: 'jumeaux-numeriques/projets/robot.html', type: 'aide', theme: 'jumeaux',
+      motsCles: 'robot cellule robotisée  portique et trois machines mandat robot portique machines-outils 1 à 3 portes et étaux convoyeur d\u2019entrée et palette air comprimé mesure de pression et vitesse du compresseur pupitre de commande simit', thumb: thumbs.robot
+    },
+    {
+      titre: 'Projet : la serre',
+      resume: 'Humidité des quatre zones, vannes des zones, pompe et pression d\u2019arrosage, climat de la serre, ouvrant de toiture, position de l\u2019ouvrant et anémomètre.',
+      url: 'jumeaux-numeriques/projets/serre.html', type: 'aide', theme: 'jumeaux',
+      motsCles: 'serre serre horticole automatisée mandat humidité des quatre zones vannes des zones pompe et pression d\u2019arrosage climat de la serre ouvrant de toiture position de l\u2019ouvrant et anémomètre mesure de température et chauffage pupitre de commande et météo simit', thumb: thumbs.serre
+    },
+    {
+      titre: 'Projet : le télésiège',
+      resume: 'Câble, entraînement et frein, roues, glissement et sièges, portillons d\u2019embarquement, skieurs, bassin de neige de culture.',
+      url: 'jumeaux-numeriques/projets/telesiege.html', type: 'aide', theme: 'jumeaux',
+      motsCles: 'télésiège télésiège et bassin de neige de culture mandat câble entraînement et frein roues glissement et sièges portillons d\u2019embarquement skieurs bassin de neige de culture mesure de niveau et vitesse de la pompe pupitre de commande simit', thumb: thumbs.telesiege
+    },
+    /* fin projets */
     {
       titre: 'Fonctions SIMIT',
       resume: 'Une fiche par fonction : rôle, entrées et sorties, paramètres, un essai simple et où elle sert dans les projets.',

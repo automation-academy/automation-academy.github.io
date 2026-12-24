@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Les véhicules émettent du CO, l&#x27;air neuf l&#x27;emporte. Plus il y a de gaz, plus la ventilation en évacue : la concentration se stabilise.">
+<meta name="theme-color" content="#111518">
+<title>Un gaz dans l&#x27;air : émission et ventilation · Automation Academy</title>
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<script src="../../assets/js/site.js" defer></script>
+</head>
+<body>
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="../../"><span class="brand-mark">AA</span>Automation Academy</a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav">
+      <a href="../../">Tous les outils</a>
+      <a href="../" aria-current="page">Jumeaux numériques</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="crumbs"><a href="../../">Accueil</a> / <a href="../">Jumeaux numériques</a> / <a href="index.html">Éléments</a> / Concentration de CO et ventilation</p>
+  <header class="page-head">
+    <p class="kicker">Élément · Concentration de CO et ventilation</p>
+    <h1>Un gaz dans l&#x27;air : émission et ventilation</h1>
+    <p>Les véhicules émettent du CO, l&#x27;air neuf l&#x27;emporte. Plus il y a de gaz, plus la ventilation en évacue : la concentration se stabilise.</p>
+  </header>
+  <div class="doc"><aside class="toc"><details open><summary>Sommaire</summary><strong>Sommaire</strong><ol><li><a href="#principe">Le principe</a></li><li><a href="#projet">Dans les projets</a></li><li><a href="#api">Ce que voit l&#x27;API</a></li><li><a href="#fonctions">Fonctions SIMIT</a></li><li><a href="#demarche">Démarche dans SIMIT</a></li><li><a href="#verifier">Vérifier son modèle</a></li><li><a href="#erreurs">Erreurs fréquentes</a></li><li><a href="#animer">L&#x27;animer dans SIMIT</a></li></ol></details></aside><article class="article">
+<section id="principe"><h2>1. Le principe</h2><p>Le monoxyde de carbone (CO) est un gaz toxique, sans odeur, produit par les moteurs. On mesure sa concentration en <b>ppm</b> (parties par million).</p>
+<p>Deux effets s'opposent : l'émission des véhicules et le renouvellement de l'air. Une même quantité d'air évacue plus de gaz quand l'air en contient beaucoup.</p>
+<div class="formula">dc/dt = E − k · c<br>c<sub>finale</sub> = E / k<small>c : concentration (ppm) · E : émission (ppm/s) · k : renouvellement de l'air (1/s)</small><small class="mlink">Tu ne connais pas les dérivées ? <a href="../derivee.html">La dérivée</a> · <a href="../integrale.html">L'intégrale</a></small></div>
+<p>Exemple : E = 1 ppm/s. Sans ventilation, k = 0,01 : la concentration tend vers 1 / 0,01 = <b>100 ppm</b>. Avec le ventilateur, k = 0,08 : elle tend vers <b>12,5 ppm</b>.</p>
+<p>C'est la même forme d'équation qu'une <a href="temperature-premier-ordre.html">température du premier ordre</a> : l'écart à la valeur finale fixe la vitesse, et la constante de temps vaut 1 / k.</p></section>
+<section id="projet"><h2>2. Dans les projets</h2>
+<p>Touche ton projet pour voir ses valeurs, les essais attendus et ce qu'il faut animer. Valeurs pédagogiques : l'enseignant peut les changer.</p><details class="note proj" id="parking-5"><summary><b>Parking</b> : Concentration de CO</summary>
+<p class="rep">-BQ1, -BQ2</p><p>Les véhicules émettent, l&#x27;air neuf emporte : la concentration tend vers un équilibre.</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Élément</th><th>Valeur</th></tr></thead><tbody><tr><td>Émission</td><td>0 à 2 ppm/s, plus 0,5 ppm/s par véhicule en mouvement</td></tr><tr><td>Renouvellement de l&#x27;air</td><td>0,01 par seconde ; 0,08 avec ventilation</td></tr><tr><td>Seuil 1</td><td>30 ppm, retombe sous 25 ppm</td></tr><tr><td>Seuil 2</td><td>60 ppm, retombe sous 55 ppm</td></tr></tbody></table></div>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Essai</th><th>Résultat attendu</th></tr></thead><tbody><tr><td>1 ppm/s sans ventilation</td><td>tend vers 100 ppm</td></tr><tr><td>1 ppm/s avec ventilation</td><td>tend vers 12,5 ppm</td></tr></tbody></table></div>
+<p>Fonctions SIMIT : <a class="fchip calc" href="../fonctions/int.html">INT</a> <a class="fchip calc" href="../fonctions/mul.html">MUL</a> <a class="fchip calc" href="../fonctions/sub.html">SUB</a> <a class="fchip calc" href="../fonctions/add.html">ADD</a> <a class="fchip cmp" href="../fonctions/selection.html">Selection</a> <a class="fchip cmp" href="../fonctions/compare.html">Compare</a> <a class="fchip tps" href="../fonctions/rs-ff.html">RS_FF</a> <a class="fchip ui" href="../fonctions/slider.html">Slider</a></p>
+<div class="tbl-wrap"><table class="tbl cards"><thead><tr><th>À animer</th><th>Animation</th><th>Signal</th><th>Réglage</th></tr></thead><tbody><tr><td>Concentration</td><td data-label="Animation"><a class="fchip ui" href="../fonctions/digital-display.html">Digital display</a></td><td data-label="Signal">la concentration</td><td data-label="Réglage">sans décimale, ppm</td></tr><tr><td>Nuage de gaz</td><td data-label="Animation"><a class="fchip anim" href="../fonctions/visibility.html">Visibility</a></td><td data-label="Signal">CO_Seuil1</td><td data-label="Réglage">image semi-transparente</td></tr></tbody></table></div>
+<p><a href="../projets/parking.html">← Retour au projet Parking</a></p></details></section>
+<section id="api"><h2>3. Ce que voit l'API</h2><p>L'API ne reçoit pas la concentration : il reçoit deux contacts, seuil 1 et seuil 2. Chaque contact a une <a href="seuil-hysteresis.html">hystérésis</a>. L'API décide quand ventiler et combien de temps.</p></section>
+<section id="fonctions"><h2>4. Fonctions SIMIT et pourquoi</h2>
+<p>Les fonctions qui modélisent cet élément dans SIMIT. Touche un nom pour ouvrir sa fiche d'aide.</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Fonction</th><th>Pourquoi ici</th></tr></thead><tbody><tr><td><a class="fchip calc" href="../fonctions/int.html">INT</a></td><td>la concentration, entre 0 et une limite haute.</td></tr><tr><td><a class="fchip calc" href="../fonctions/mul.html">MUL</a></td><td>le gaz évacué : renouvellement × concentration.</td></tr><tr><td><a class="fchip calc" href="../fonctions/sub.html">SUB</a></td><td>émission moins évacuation.</td></tr><tr><td><a class="fchip calc" href="../fonctions/add.html">ADD</a></td><td>l&#x27;émission de base plus celle des véhicules en mouvement.</td></tr><tr><td><a class="fchip cmp" href="../fonctions/selection.html">Selection</a></td><td>deux valeurs de renouvellement : ventilateur à l&#x27;arrêt ou en rotation.</td></tr><tr><td><a class="fchip cmp" href="../fonctions/compare.html">Compare</a></td><td>la concentration comparée à un seuil.</td></tr><tr><td><a class="fchip tps" href="../fonctions/rs-ff.html">RS_FF</a></td><td>le contact garde son état entre le seuil haut et le seuil bas.</td></tr><tr><td><a class="fchip ui" href="../fonctions/slider.html">Slider</a></td><td>régler l&#x27;émission au pupitre de test.</td></tr></tbody></table></div></section>
+<section id="demarche"><h2>5. Démarche dans SIMIT</h2>
+<p>Pas de schéma tout fait : construis le modèle toi-même, étape par étape.</p>
+<ol class="steps"><li>Calcule la concentration finale avec et sans ventilation.</li><li>Commence par l&#x27;émission seule : la concentration monte en ligne droite.</li><li>Ajoute l&#x27;évacuation, qui dépend de la concentration.</li><li>Fais changer le renouvellement avec la rotation réelle du ventilateur, pas avec l&#x27;ordre.</li><li>Ajoute les deux seuils avec leur hystérésis.</li></ol>
+<h3>Indices</h3>
+<details class="note"><summary><b>Indice 1</b> : La concentration ne se stabilise pas</summary><p>L&#x27;évacuation doit utiliser la sortie de l&#x27;intégrateur.</p></details><details class="note"><summary><b>Indice 2</b> : Pourquoi la rotation et pas l&#x27;ordre ?</summary><p>Un ventilateur en défaut ne renouvelle rien, même s&#x27;il est commandé.</p></details></section>
+<section id="verifier"><h2>6. Vérifier son modèle</h2><p>Ces essais sont généraux. Les valeurs de ton projet sont dans la partie 2.</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Essai</th><th>Résultat attendu</th></tr></thead><tbody><tr><td>E = 1 ppm/s, sans ventilation</td><td>30 ppm après environ 36 s, 60 ppm après environ 92 s.</td></tr><tr><td>Ventilateur en rotation</td><td>la concentration redescend vers 12,5 ppm.</td></tr><tr><td>Émission à 0</td><td>la concentration tend vers 0.</td></tr></tbody></table></div></section>
+<section id="erreurs"><h2>7. Erreurs fréquentes</h2>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Ce que tu observes</th><th>Cause probable</th></tr></thead><tbody><tr><td>La ventilation n&#x27;a aucun effet.</td><td>Renouvellement relié à l&#x27;ordre d&#x27;un contacteur au lieu de la rotation.</td></tr><tr><td>Les alarmes clignotent.</td><td>Hystérésis oubliée.</td></tr><tr><td>Concentration bloquée à 100.</td><td>Limite haute de l&#x27;INT laissée par défaut.</td></tr></tbody></table></div></section>
+<section id="animer"><h2>8. L'animer dans SIMIT</h2>
+<p>Pour que la vue montre ce qui se passe. Les réglages propres à chaque projet sont dans la partie 2. Les animations se placent dans le diagramme de la vue, jamais dans une macro ; elles lisent les sorties du modèle.</p>
+<div class="tbl-wrap"><table class="tbl cards"><thead><tr><th>Objet</th><th>Animation</th><th>Signal</th><th>Réglage</th></tr></thead><tbody><tr><td>Concentration</td><td data-label="Animation"><a class="fchip ui" href="../fonctions/digital-display.html">Digital display</a></td><td data-label="Signal">la concentration</td><td data-label="Réglage">sans décimale, ppm</td></tr><tr><td>Nuage de gaz</td><td data-label="Animation"><a class="fchip anim" href="../fonctions/visibility.html">Visibility</a></td><td data-label="Signal">seuil 1 atteint</td><td data-label="Réglage">image semi-transparente au-dessus des véhicules</td></tr><tr><td>Ventilateur</td><td data-label="Animation"><a class="fchip anim" href="../fonctions/rotation.html">Rotation</a></td><td data-label="Signal">un angle qui augmente pendant la rotation</td><td data-label="Réglage">Start value 0, End value 360, Rotation angle 360, centre 50 / 50</td></tr><tr><td>Courbe</td><td data-label="Animation"><a class="fchip ui" href="../fonctions/new-trend.html">New trend</a></td><td data-label="Signal">concentration, seuils, rotation</td><td data-label="Réglage">pour voir la montée, la descente et l&#x27;hystérésis</td></tr></tbody></table></div>
+<div class="note"><b>Ajouter une animation</b>Dessine l'objet avec les <span class="ui">Graphic tools</span> (souvent un <span class="ui">Rectangle</span>, qui peut contenir une image PNG). Sélectionne-le, puis dans ses propriétés : <span class="ui">Animations</span> → <span class="ui">New animation</span> → choisis le type → <span class="ui">OK</span>. Dans <span class="ui">Signal</span>, cherche le signal avec le bouton jumelles ou glisse-le depuis la task card <span class="ui">Signals</span>. Fiches : <a class="fchip anim" href="../fonctions/movement.html">Movement</a> · <a class="fchip anim" href="../fonctions/rotation.html">Rotation</a> · <a class="fchip anim" href="../fonctions/scaling.html">Scaling</a> · <a class="fchip anim" href="../fonctions/visibility.html">Visibility</a> · <a class="fchip anim" href="../fonctions/image-change.html">Image change</a>.</div></section><section><h2>Pour continuer</h2><div class="next"><a class="btn" href="index.html">← Tous les éléments</a><a class="btn" href="../index.html#projets">Les projets</a><a class="btn" href="etoile-triangle.html">Le démarrage étoile-triangle</a></div></section>
+  </article></div>
+</main>
+
+<footer class="foot"><div class="wrap"><span>© <span data-year></span> Automation Academy</span><a href="../../">Tous les outils</a></div></footer>
+</body>
+</html>
