@@ -57,6 +57,24 @@
   window.addEventListener('load', ouvrirBloc);
   window.addEventListener('hashchange', ouvrirBloc);
 
+  /* Exemples en CONT, LOG et SCL : un onglet choisi vaut pour toute la page. Sans script, tout reste visible. */
+  function langage(l) {
+    document.querySelectorAll('.langs [data-l]').forEach(function (e) {
+      if (e.tagName === 'BUTTON') e.setAttribute('aria-pressed', String(e.dataset.l === l));
+      else e.hidden = e.dataset.l !== l;
+    });
+  }
+  if (document.querySelector('.langs')) {
+    langage('CONT');
+    document.addEventListener('click', function (ev) {
+      var b = ev.target.closest('.langs button[data-l]');
+      if (!b) return;
+      var y = b.getBoundingClientRect().top;
+      langage(b.dataset.l);
+      window.scrollBy({ top: b.getBoundingClientRect().top - y, behavior: 'instant' });
+    });
+  }
+
   /* Quiz : <div class="q" data-ok="1"> avec des <button> ; data-ok = index de la bonne réponse (0 = première). */
   document.querySelectorAll('.q').forEach(function (q) {
     var ok = parseInt(q.dataset.ok, 10);
