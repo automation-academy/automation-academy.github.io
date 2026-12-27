@@ -82,6 +82,12 @@ window.AA_THEMES = [
     'hmi': S('<rect x="60" y="22" width="200" height="136" rx="8" fill="var(--panel)" stroke="var(--ink)" stroke-width="3"/><rect x="60" y="22" width="200" height="24" rx="8" fill="var(--ink)"/><circle cx="92" cy="72" r="10" fill="var(--ok)"/><circle cx="92" cy="104" r="10" fill="var(--muted)"/><path d="M112 72H150M112 104H150" stroke="var(--ink2)" stroke-width="4"/><path d="M170 112L190 88L208 98L240 66" fill="none" stroke="var(--accent)" stroke-width="4"/><rect x="74" y="130" width="50" height="18" rx="4" fill="var(--accent)" stroke="var(--ink)" stroke-width="3"/><rect x="135" y="130" width="50" height="18" rx="4" fill="var(--panel)" stroke="var(--ink)" stroke-width="3"/><rect x="196" y="130" width="50" height="18" rx="4" fill="var(--panel)" stroke="var(--ink)" stroke-width="3"/>'),
     'organiser-programme': S('<rect x="120" y="22" width="80" height="36" rx="5" fill="var(--accent)" stroke="var(--ink)" stroke-width="3"/><text x="160" y="45" font-family="IBM Plex Mono,monospace" font-size="13" text-anchor="middle" fill="var(--accent-ink)">OB1</text><path d="M160 58V80M70 104V80H250V104M160 80V104" fill="none" stroke="var(--ink)" stroke-width="3"/><rect x="34" y="104" width="72" height="36" rx="5" fill="var(--panel)" stroke="var(--ink)" stroke-width="3"/><text x="70" y="127" font-family="IBM Plex Mono,monospace" font-size="13" text-anchor="middle" fill="var(--ink)">FB</text><rect x="124" y="104" width="72" height="36" rx="5" fill="var(--panel)" stroke="var(--ink)" stroke-width="3"/><text x="160" y="127" font-family="IBM Plex Mono,monospace" font-size="13" text-anchor="middle" fill="var(--ink)">FC</text><rect x="214" y="104" width="72" height="36" rx="5" fill="var(--panel)" stroke="var(--ink)" stroke-width="3"/><text x="250" y="127" font-family="IBM Plex Mono,monospace" font-size="13" text-anchor="middle" fill="var(--ink)">DB</text>'),
     'grafcet-programme': S('<path d="M100 54V126M88 90H112M136 36H160M136 144H160" stroke="var(--ink)" stroke-width="3"/><rect x="64" y="18" width="72" height="36" fill="var(--panel)" stroke="var(--ink)" stroke-width="3"/><rect x="70" y="24" width="60" height="24" fill="none" stroke="var(--ink)" stroke-width="2"/><rect x="64" y="126" width="72" height="36" fill="var(--accent)" stroke="var(--ink)" stroke-width="3"/><rect x="160" y="126" width="96" height="36" fill="var(--panel)" stroke="var(--ink)" stroke-width="3"/><text x="100" y="41" font-family="IBM Plex Mono,monospace" font-size="13" text-anchor="middle" fill="var(--ink)">0</text><text x="100" y="149" font-family="IBM Plex Mono,monospace" font-size="13" text-anchor="middle" fill="var(--accent-ink)">1</text><text x="208" y="149" font-family="IBM Plex Mono,monospace" font-size="13" text-anchor="middle" fill="var(--ink)">Avancer</text>'),
+    'demarrer-projet': S('<rect x="52" y="40" width="62" height="100" rx="5" fill="var(--accent)" stroke="var(--ink)" stroke-width="3"/><text x="83" y="96" font-family="IBM Plex Mono,monospace" font-size="13" text-anchor="middle" fill="var(--accent-ink)">CPU</text><rect x="122" y="40" width="44" height="100" rx="5" fill="var(--panel)" stroke="var(--ink)" stroke-width="3"/><text x="144" y="96" font-family="IBM Plex Mono,monospace" font-size="13" text-anchor="middle" fill="var(--ink)">DI</text><rect x="172" y="40" width="44" height="100" rx="5" fill="var(--panel)" stroke="var(--ink)" stroke-width="3"/><text x="194" y="96" font-family="IBM Plex Mono,monospace" font-size="13" text-anchor="middle" fill="var(--ink)">DQ</text><rect x="222" y="40" width="44" height="100" rx="5" fill="var(--panel)" stroke="var(--ink)" stroke-width="3"/><text x="244" y="96" font-family="IBM Plex Mono,monospace" font-size="13" text-anchor="middle" fill="var(--ink)">AI</text>'),
+    'types-de-donnees': S('<rect x="32" y="62" width="58" height="56" rx="5" fill="var(--panel)" stroke="var(--ink)" stroke-width="3"/><text x="61" y="95" font-family="IBM Plex Mono,monospace" font-size="13" text-anchor="middle" fill="var(--ink)">Bool</text><rect x="98" y="62" width="58" height="56" rx="5" fill="var(--accent)" stroke="var(--ink)" stroke-width="3"/><text x="127" y="95" font-family="IBM Plex Mono,monospace" font-size="13" text-anchor="middle" fill="var(--accent-ink)">Int</text><rect x="164" y="62" width="58" height="56" rx="5" fill="var(--panel)" stroke="var(--ink)" stroke-width="3"/><text x="193" y="95" font-family="IBM Plex Mono,monospace" font-size="13" text-anchor="middle" fill="var(--ink)">Real</text><rect x="230" y="62" width="58" height="56" rx="5" fill="var(--panel)" stroke="var(--ink)" stroke-width="3"/><text x="259" y="95" font-family="IBM Plex Mono,monospace" font-size="13" text-anchor="middle" fill="var(--ink)">Time</text>'),
+    'cycle-api': S('<path d="M160 36A54 54 0 1 1 106 90" fill="none" stroke="var(--accent)" stroke-width="7"/><path d="M92 92L106 70L122 92Z" fill="var(--accent)"/><text x="160" y="95" font-family="IBM Plex Mono,monospace" font-size="13" text-anchor="middle" fill="var(--ink)">CYCLE</text>'),
+    'blocs-types': S('<rect x="110" y="34" width="100" height="112" rx="5" fill="var(--panel)" stroke="var(--ink)" stroke-width="3"/><rect x="110" y="34" width="100" height="28" rx="5" fill="var(--accent)" stroke="var(--ink)" stroke-width="3"/><text x="160" y="53" font-family="IBM Plex Mono,monospace" font-size="13" text-anchor="middle" fill="var(--accent-ink)">FB</text><path d="M66 82H110M66 104H110M66 126H110M210 82H254M210 104H254" stroke="var(--ink)" stroke-width="3"/>'),
+    'trouver-une-erreur': S('<path d="M50 90H120M200 90H270" stroke="var(--ok)" stroke-width="5"/><path d="M200 90H270" stroke="var(--panel)" stroke-width="7" stroke-dasharray="8 8"/><circle cx="154" cy="84" r="34" fill="var(--panel)" stroke="var(--ink)" stroke-width="3"/><path d="M179 109L208 138" stroke="var(--ink)" stroke-width="9" stroke-linecap="round"/><path d="M140 70V98M168 70V98" stroke="var(--ko)" stroke-width="5"/>'),
+    'trouve-l-erreur': S('<rect x="70" y="28" width="180" height="124" rx="8" fill="var(--panel)" stroke="var(--ink)" stroke-width="3"/><path d="M90 56H190M90 80H220M90 128H180" stroke="var(--ink2)" stroke-width="5"/><path d="M90 104H160" stroke="var(--ko)" stroke-width="5"/><text x="205" y="112" font-family="IBM Plex Mono,monospace" font-size="34" font-weight="600" text-anchor="middle" fill="var(--ko)">?</text>'),
     'gemma': S('<path d="M136 52H184M220 74V92H136" fill="none" stroke="var(--ink)" stroke-width="3"/><rect x="64" y="34" width="72" height="36" rx="5" fill="var(--panel)" stroke="var(--ink)" stroke-width="3"/><text x="100" y="57" font-family="IBM Plex Mono,monospace" font-size="13" text-anchor="middle" fill="var(--ink)">A1</text><rect x="64" y="78" width="72" height="36" rx="5" fill="var(--panel)" stroke="var(--ink)" stroke-width="3"/><text x="100" y="101" font-family="IBM Plex Mono,monospace" font-size="13" text-anchor="middle" fill="var(--ink)">A2</text><rect x="184" y="34" width="72" height="36" rx="5" fill="var(--accent)" stroke="var(--ink)" stroke-width="3"/><text x="220" y="57" font-family="IBM Plex Mono,monospace" font-size="13" text-anchor="middle" fill="var(--accent-ink)">F1</text><rect x="64" y="126" width="192" height="30" rx="5" fill="var(--panel)" stroke="var(--ko)" stroke-width="3"/><text x="160" y="146" font-family="IBM Plex Mono,monospace" font-size="13" text-anchor="middle" fill="var(--ko)">D1</text>'),
     'temporisations-compteurs': S('<path d="M80 30V140M120 30V140M160 30V140M200 30V140M240 30V140" stroke="var(--line)" stroke-width="2"/><path d="M50 70H80V40H220V70H280" fill="none" stroke="var(--accent)" stroke-width="4"/><path d="M50 138H160V108H220V138H280" fill="none" stroke="var(--ok)" stroke-width="4"/><text x="34" y="62" font-family="IBM Plex Mono,monospace" font-size="13" text-anchor="middle" fill="var(--ink)">IN</text><text x="34" y="130" font-family="IBM Plex Mono,monospace" font-size="13" text-anchor="middle" fill="var(--ink)">Q</text>'),
     'packml': S('<path d="M140 58H178M216 76V104M178 122H140M104 104V76" stroke="var(--ink)" stroke-width="3"/><rect x="64" y="40" width="76" height="36" rx="10" fill="var(--panel)" stroke="var(--ink)" stroke-width="3"/><text x="102" y="63" font-family="IBM Plex Mono,monospace" font-size="13" text-anchor="middle" fill="var(--ink)">Idle</text><rect x="178" y="40" width="76" height="36" rx="10" fill="var(--accent)" stroke="var(--ink)" stroke-width="3"/><text x="216" y="63" font-family="IBM Plex Mono,monospace" font-size="13" text-anchor="middle" fill="var(--accent-ink)">Execute</text><rect x="64" y="104" width="76" height="36" rx="10" fill="var(--panel)" stroke="var(--ink)" stroke-width="3"/><text x="102" y="127" font-family="IBM Plex Mono,monospace" font-size="13" text-anchor="middle" fill="var(--ink)">Stopped</text><rect x="178" y="104" width="76" height="36" rx="10" fill="var(--panel)" stroke="var(--ink)" stroke-width="3"/><text x="216" y="127" font-family="IBM Plex Mono,monospace" font-size="13" text-anchor="middle" fill="var(--ink)">Held</text>'),
@@ -278,10 +284,28 @@ window.AA_THEMES = [
       motsCles: 'hmi wincc unified pupitre tia portal compiler compile simulation runtime plcsim webrh mot de passe encrypted transfer essais protocole', thumb: thumbs['simuler-tester']
     },
     {
+      titre: 'API : démarrer un projet',
+      resume: 'Créer le projet, choisir la CPU, remplir la table de variables et simuler sans automate, avec un module d\u2019entrées à explorer.',
+      url: 'programmation-api/demarrer-projet.html', type: 'aide', theme: 'api',
+      motsCles: 'api automate tia portal step 7 nouveau projet créer cpu matériel configuration firmware référence module adresse table de variables tag mnémonique nom nommer plcsim simuler simulation charger', thumb: thumbs['demarrer-projet']
+    },
+    {
       titre: 'API : organiser un programme',
       resume: 'OB, FC, FB et DB : à quoi sert chaque bloc, et une méthode en 5 étapes pour passer de la machine au programme.',
       url: 'programmation-api/organiser-programme.html', type: 'aide', theme: 'api',
       motsCles: 'api automate tia portal step 7 ob fc fb db instance bloc organisation structure structurer main ob1 interface multi-instance réutiliser cont log scl', thumb: thumbs['organiser-programme']
+    },
+    {
+      titre: 'API : types de données',
+      resume: 'Bool, Int, Real, Time, structures et UDT : choisir la bonne boîte, avec un Int à manipuler bit par bit.',
+      url: 'programmation-api/types-de-donnees.html', type: 'aide', theme: 'api',
+      motsCles: 'api automate tia portal step 7 type de données bool int dint real time struct structure udt conversion convert round trunc débordement division entier pourcentage', thumb: thumbs['types-de-donnees']
+    },
+    {
+      titre: 'API : le cycle de l\u2019API au ralenti',
+      resume: 'Avance pas à pas : lecture des entrées, programme, écriture des sorties. On voit enfin pourquoi une double affectation ne marche pas.',
+      url: 'programmation-api/cycle-api.html', type: 'aide', theme: 'api',
+      motsCles: 'api automate tia portal step 7 cycle api scrutation scan mémoire image entrées sorties double affectation ob1 temps de cycle ob80 watchdog', thumb: thumbs['cycle-api']
     },
     {
       titre: 'API : du GRAFCET au programme',
@@ -300,6 +324,24 @@ window.AA_THEMES = [
       resume: 'Simulateur TON, TOF, TP, CTU, CTD, CTUD, R_TRIG et F_TRIG : appuie, regarde le chronogramme, puis lis le code en CONT, LOG et SCL.',
       url: 'programmation-api/temporisations-compteurs.html', type: 'outil', theme: 'api',
       motsCles: 'api automate tia portal step 7 ton tof tp ctu ctd ctud r_trig f_trig temporisation timer compteur counter front montant descendant retard impulsion chronogramme simulateur', thumb: thumbs['temporisations-compteurs']
+    },
+    {
+      titre: 'API : fiches de blocs types',
+      resume: 'Moteur, vanne, vérin, alarme : les entrées, les sorties, le comportement attendu et les tests, avec un banc d\u2019essai pour comparer.',
+      url: 'programmation-api/blocs-types.html', type: 'aide', theme: 'api',
+      motsCles: 'api automate tia portal step 7 bloc type fb moteur vanne vérin alarme interface test essai banc défaut acquittement surveillance', thumb: thumbs['blocs-types']
+    },
+    {
+      titre: 'API : trouver une erreur',
+      resume: 'Une méthode et quatre outils de TIA Portal : visualisation en ligne, table de visualisation, références croisées et tampon de diagnostic.',
+      url: 'programmation-api/trouver-une-erreur.html', type: 'aide', theme: 'api',
+      motsCles: 'api automate tia portal step 7 erreur panne dépannage diagnostic visualisation en ligne online monitoring table watch références croisées cross-references tampon buffer stop forçage', thumb: thumbs['trouver-une-erreur']
+    },
+    {
+      titre: 'API : trouve l\u2019erreur',
+      resume: 'Sept petits programmes, sept défauts cachés. Lis ce qui se passe, regarde le code en CONT, LOG ou SCL et trouve la cause.',
+      url: 'programmation-api/trouve-l-erreur.html', type: 'outil', theme: 'api',
+      motsCles: 'api automate tia portal step 7 erreur exercice jeu défaut caché bug double affectation front instance bascule sr rs division', thumb: thumbs['trouve-l-erreur']
     },
     {
       titre: 'API : PackML : les états d\u2019une machine',

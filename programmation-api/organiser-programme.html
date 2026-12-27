@@ -27,7 +27,7 @@
 <main class="wrap">
   <p class="crumbs"><a href="../">Accueil</a> / <a href="./">Programmation API</a> / Organiser un programme</p>
   <header class="page-head">
-    <p class="kicker">Programmation API 1/4 · environ 15 minutes</p>
+    <p class="kicker">Programmation API 2/10 · environ 15 minutes</p>
     <h1>Organiser un programme</h1>
     <p>On ne commence pas par les blocs. On commence par la machine : si tu l'as bien découpée, les blocs se trouvent presque tout seuls.</p>
   </header>
@@ -75,7 +75,7 @@ END_IF;
 <ol class="steps"><li>Dans l'arbre du projet, sous <span class="ui">Program blocks</span>, double-clique <span class="ui">Add new block</span>.</li><li>Choisis <span class="ui">Function block</span> ou <span class="ui">Function</span>, le nom, puis le langage : <span class="ui">LAD</span> (CONT), <span class="ui">FBD</span> (LOG) ou <span class="ui">SCL</span>.</li><li>Remplis d'abord l'<b>interface</b> en haut du bloc : <span class="ui">Input</span>, <span class="ui">Output</span>, <span class="ui">Static</span> pour ce qu'il faut retenir, <span class="ui">Temp</span> pour un calcul du moment.</li><li>Écris le programme du bloc.</li><li>Ouvre l'OB1 et tire le bloc dans un réseau. Pour un FB, TIA Portal demande un DB d'instance (<span class="ui">Single instance</span>) : donne-lui un nom clair, par exemple <code>InstPompe1</code>.</li></ol></section>
 <section class="hmi" id="quiz"><h2>9. FC, FB ou DB ?</h2>
 <div class="quiz"><div class="q" data-ok="0" data-yes="Juste : un calcul, rien à retenir." data-no="Non : le bloc doit-il se souvenir de quelque chose ?"><p>Convertir une température de °C en °F.</p><div class="opts"><button>FC</button><button>FB</button><button>DB global</button></div><p class="fb" aria-live="polite"></p></div><div class="q" data-ok="1" data-yes="Juste : la temporisation doit garder son temps d'un cycle à l'autre." data-no="Non : pense à la temporisation, elle a besoin d'une mémoire."><p>Commander un vérin et signaler s'il met trop de temps à sortir.</p><div class="opts"><button>FC</button><button>FB</button><button>DB global</button></div><p class="fb" aria-live="polite"></p></div><div class="q" data-ok="2" data-yes="Juste : ce sont des données partagées, pas un programme." data-no="Non : ici, il n'y a rien à exécuter."><p>Garder les consignes que l'opérateur règle au pupitre.</p><div class="opts"><button>FC</button><button>FB</button><button>DB global</button></div><p class="fb" aria-live="polite"></p></div><div class="q" data-ok="1" data-yes="Juste : un spécialiste, cinq carnets." data-no="Non : avec une seule instance, les vannes partageraient la même mémoire."><p>Cinq vannes identiques. Que faut-il ?</p><div class="opts"><button>5 FB et 5 DB d'instance</button><button>1 FB et 5 instances</button><button>1 FB et 1 instance</button></div><p class="fb" aria-live="polite"></p></div></div><div class="note"><b>Exercice</b>Pars d'un programme où tout est écrit dans l'OB1 pour une pompe. Ajoute une deuxième pompe en copiant les réseaux, puis refais-le avec un FB. Compte le nombre de noms que tu as dû changer dans chaque cas.</div></section>
-<div class="next"><a class="btn primary" href="grafcet-programme.html">Suite : Du GRAFCET au programme →</a><a class="btn" href="./">← Toute la programmation API</a></div>
+<div class="next"><a class="btn primary" href="types-de-donnees.html">Suite : Types de données →</a><a class="btn" href="./">← Toute la programmation API</a></div>
   </article></div>
 </main>
 

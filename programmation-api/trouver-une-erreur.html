@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Une méthode et quatre outils de TIA Portal : visualisation en ligne, table de visualisation, références croisées et tampon de diagnostic.">
+<meta name="theme-color" content="#111518">
+<title>Trouver une erreur · Automation Academy</title>
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script src="../assets/js/site.js" defer></script>
+</head>
+<body>
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="../"><span class="brand-mark">AA</span>Automation Academy</a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav">
+      <a href="../">Accueil</a>
+      <a href="../jumeaux-numeriques/">Jumeaux numériques</a>
+      <a href="../programmation-api/" aria-current="page">Programmation API</a>
+      <a href="../programmation-hmi/">Programmation HMI</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="crumbs"><a href="../">Accueil</a> / <a href="./">Programmation API</a> / Trouver une erreur</p>
+  <header class="page-head">
+    <p class="kicker">Programmation API 9/10 · environ 20 minutes</p>
+    <h1>Trouver une erreur</h1>
+    <p>Un programme qui ne marche pas, c'est normal. Chercher au hasard, c'est long. Avec une méthode, tu trouves la plupart des erreurs en quelques minutes.</p>
+  </header>
+  <div class="doc"><aside class="toc"><details open><summary>Sommaire</summary><strong>Sommaire</strong><ol><li><a href="#methode">La méthode</a></li><li><a href="#remonter">Essaie : remonter la piste</a></li><li><a href="#outils">Quel outil pour quelle question ?</a></li><li><a href="#ligne">La visualisation en ligne</a></li><li><a href="#table">La table de visualisation</a></li><li><a href="#croisees">Les références croisées</a></li><li><a href="#tampon">Le tampon de diagnostic</a></li><li><a href="#avant">Avant de chercher plus loin</a></li><li><a href="#quiz">Teste-toi</a></li></ol></details></aside><article class="article">
+<section class="hmi" id="methode"><h2>1. La méthode</h2>
+<p class="lead-box">On ne demande pas « qu'est-ce que je pourrais changer ? » mais « <b>où est-ce que ça s'arrête ?</b> »</p><ol class="steps"><li><b>Décris le problème en une phrase</b> : ce que tu as fait, ce que tu attendais, ce que tu vois.</li><li><b>L'automate est-il en RUN ?</b> S'il est en STOP, va au tampon de diagnostic.</li><li><b>L'entrée arrive-t-elle ?</b> Appuie sur le capteur et regarde sa variable.</li><li><b>La sortie est-elle commandée ?</b> Si oui, le programme est bon : cherche le câblage ou l'actionneur.</li><li><b>Sinon, remonte depuis la sortie</b> jusqu'à la première condition fausse.</li><li><b>Change une seule chose à la fois</b>, puis refais le test.</li></ol></section>
+<section class="hmi" id="remonter"><h2>2. Essaie : remonter la piste</h2>
+<p>La pompe ne démarre pas. Voici le réseau en ligne. Le trait vert continu montre ce qui passe, le trait bleu en tirets montre ce qui est coupé. Touche une variable pour changer sa valeur, jusqu'à ce que la pompe tourne.</p>
+<div class="demo"><svg id="lig" viewBox="0 0 340 214" role="img" aria-label="Réseau en ligne : quatre conditions et la pompe" font-family="IBM Plex Mono,monospace" font-size="13" text-anchor="middle"></svg><p id="lmsg" class="note" aria-live="polite"></p><button class="btn" id="lnew" type="button">Nouvelle panne</button></div></section>
+<section class="hmi" id="outils"><h2>3. Quel outil pour quelle question ?</h2>
+<div class="tbl-wrap"><table class="tbl cards"><thead><tr><th>Ma question</th><th>L'outil</th></tr></thead><tbody><tr><td>Pourquoi cette sortie reste-t-elle à 0 ?</td><td data-label="L'outil"><b>Visualisation en ligne</b> du réseau</td></tr><tr><td>Que valent ces dix variables, toutes ensemble ?</td><td data-label="L'outil"><b>Table de visualisation</b></td></tr><tr><td>Qui d'autre écrit cette variable ?</td><td data-label="L'outil"><b>Références croisées</b></td></tr><tr><td>Pourquoi l'automate est-il passé en STOP ?</td><td data-label="L'outil"><b>Tampon de diagnostic</b></td></tr></tbody></table></div></section>
+<section class="hmi" id="ligne"><h2>4. La visualisation en ligne</h2>
+<ol class="steps"><li>Ouvre le bloc, puis clique <span class="ui">Monitoring on/off</span> dans sa barre d'outils (les lunettes).</li><li>En CONT et en LOG, suis la couleur depuis la gauche : la piste s'arrête au premier élément faux.</li><li>En SCL, les valeurs s'affichent dans un tableau à droite, ligne par ligne. Les lignes grises ne sont pas exécutées.</li></ol><div class="note"><b>Un FB utilisé plusieurs fois</b>Vérifie de quelle instance tu regardes les valeurs. Sinon, tu cherches la panne de la pompe 1 dans les données de la pompe 2.</div></section>
+<section class="hmi" id="table"><h2>5. La table de visualisation</h2>
+<ol class="steps"><li>Dans l'arbre du projet, sous <span class="ui">Watch and force tables</span>, double-clique <span class="ui">Add new watch table</span>.</li><li>Écris les noms des variables à surveiller, une par ligne.</li><li>Clique <span class="ui">Monitor all</span> (les lunettes) : les valeurs actuelles s'affichent.</li><li>Pour un essai, écris une valeur dans la colonne de modification et applique-la. Si le programme écrit la même variable à chaque cycle, ta valeur disparaît aussitôt.</li></ol><div class="note"><b>Attention, la machine bouge vraiment</b>Modifier une variable peut faire démarrer un moteur. Sur une vraie machine, demande d'abord l'accord du formateur et vérifie que personne n'est dans la zone. N'utilise pas la table de forçage : une valeur forcée reste active même quand tu fermes la table.</div></section>
+<section class="hmi" id="croisees"><h2>6. Les références croisées</h2>
+<ol class="steps"><li>Clique sur la variable, puis ouvre l'onglet <span class="ui">Info</span> › <span class="ui">Cross-references</span> en bas de l'écran.</li><li>Pour la liste complète : menu <span class="ui">Tools</span> › <span class="ui">Cross-references</span>, ou la touche F11 sur l'objet choisi.</li><li>Regarde chaque endroit : la variable y est-elle lue ou <b>écrite</b> ?</li></ol><div class="tbl-wrap"><table class="tbl cards"><thead><tr><th>Ce que tu trouves</th><th>Ce que ça veut dire</th></tr></thead><tbody><tr><td>Une sortie écrite à deux endroits</td><td data-label="Ce que ça veut dire">Double affectation : seul le dernier compte.</td></tr><tr><td>Une variable lue, mais jamais écrite</td><td data-label="Ce que ça veut dire">Elle garde sa valeur de départ, souvent 0.</td></tr><tr><td>Une variable jamais utilisée</td><td data-label="Ce que ça veut dire">Un oubli, ou un reste à effacer.</td></tr></tbody></table></div><p>La double affectation se voit très bien dans <a href="cycle-api.html#essai">le cycle au ralenti</a>.</p></section>
+<section class="hmi" id="tampon"><h2>7. Le tampon de diagnostic</h2>
+<p>C'est le journal de bord de l'automate. Il note les erreurs et chaque passage en RUN ou en STOP, avec l'heure.</p><ol class="steps"><li>Ouvre <span class="ui">Online &amp; diagnostics</span> de l'automate, puis <span class="ui">Diagnostics</span> › <span class="ui">Diagnostics buffer</span>.</li><li>L'évènement le plus récent est <b>en haut</b>.</li><li>Cherche le passage en STOP, puis lis les lignes écrites <b>juste avant</b> : la cause est là.</li><li>Choisis une ligne : le texte en dessous explique l'erreur.</li></ol><div class="note"><b>Pas seulement pour le STOP</b>Un module débranché ou une erreur de programme y apparaît aussi, même si l'automate continue de tourner.</div></section>
+<section class="hmi" id="avant"><h2>8. Avant de chercher plus loin</h2>
+<div class="tbl-wrap"><table class="tbl cards"><thead><tr><th>Vérifie</th><th>Pourquoi</th></tr></thead><tbody><tr><td>Le programme est compilé sans erreur.</td><td data-label="Pourquoi">Le premier message rouge est souvent la cause des suivants.</td></tr><tr><td>Le programme est chargé.</td><td data-label="Pourquoi">Une correction qui reste sur le PC ne change rien dans l'automate.</td></tr><tr><td>C'est le bon automate.</td><td data-label="Pourquoi">Avec plusieurs appareils sur le réseau, on se trompe vite.</td></tr><tr><td>Le bloc est appelé.</td><td data-label="Pourquoi">Un bloc que personne n'appelle n'est jamais exécuté.</td></tr></tbody></table></div></section>
+<section class="hmi" id="quiz"><h2>9. Teste-toi</h2>
+<div class="quiz"><div class="q" data-ok="1" data-yes="Juste : le programme a fait son travail." data-no="Non : la sortie est déjà commandée."><p>La sortie de la pompe vaut 1 dans l'automate, mais la pompe ne tourne pas. Où chercher ?</p><div class="opts"><button>Dans le programme</button><button>Dans le câblage, le contacteur ou la pompe</button><button>Dans le tampon, toujours</button></div><p class="fb" aria-live="polite"></p></div><div class="q" data-ok="1" data-yes="Juste : cherche où avec les références croisées." data-no="Non : qui d'autre peut écrire ce bit ?"><p>Tu mets un bit à 1 dans la table, il revient tout de suite à 0. Pourquoi ?</p><div class="opts"><button>La table est cassée</button><button>Le programme l'écrit à chaque cycle</button><button>L'automate est en STOP</button></div><p class="fb" aria-live="polite"></p></div><div class="q" data-ok="1" data-yes="Juste : la cause est notée avant l'arrêt." data-no="Non : le plus récent est en haut."><p>L'automate est en STOP. Que lis-tu en premier ?</p><div class="opts"><button>La dernière ligne du tampon, tout en bas</button><button>Les lignes notées juste avant le STOP</button><button>Tous les réseaux du programme</button></div><p class="fb" aria-live="polite"></p></div></div><div class="next"><a class="btn primary" href="trouve-l-erreur.html">À toi : « Trouve l'erreur » →</a></div></section>
+<div class="next"><a class="btn primary" href="trouve-l-erreur.html">Suite : Trouve l&#x27;erreur →</a><a class="btn" href="./">← Toute la programmation API</a></div>
+  </article></div>
+</main>
+
+<footer class="foot"><div class="wrap"><span>© <span data-year></span> Automation Academy</span><a href="../">Accueil</a></div></footer>
+<script>
+(function(){var d=function(i){return document.getElementById(i);},N=[['Ix_Marche',0,'Le bouton Marche n\u2019est pas appuyé, ou son signal n\u2019arrive pas.'],['Ix_NiveauOk',0,'Le capteur de niveau est à 0 : cuve vide, capteur mal réglé ou fil coupé ?'],['Mx_Defaut',1,'Ce contact est inversé : le défaut est à 1, donc il coupe. Cherche la cause du défaut.'],['Mx_ModeAuto',0,'La machine n\u2019est pas en automatique.']],v=[1,0,0,1];
+function bon(i){return N[i][1]?!v[i]:!!v[i];}
+function x(i){return i%2*150+24;}function y(i){return i<2?52:150;}
+function l(p,on){return '<path d="'+p+'" fill="none" stroke="'+(on?'var(--ok)':'var(--accent)')+'" stroke-width="'+(on?4:2)+'"'+(on?'':' stroke-dasharray="6 5"')+'/>';}
+function a(){var s='<path d="M10 20V84M10 118V182" stroke="var(--ink)" stroke-width="4"/>',f=true,i,st=-1;
+for(i=0;i<4;i++){var X=x(i),Y=y(i),o=f&&bon(i),c=bon(i)?'var(--ok)':'var(--accent)';if(i===2)s+=l('M10 '+Y+'H24',f);if(i===0)s+=l('M10 '+Y+'H24',true);
+s+=l('M'+X+' '+Y+'H'+(X+48),f)+'<path d="M'+(X+48)+' '+(Y-13)+'V'+(Y+13)+'M'+(X+66)+' '+(Y-13)+'V'+(Y+13)+(N[i][1]?'M'+(X+46)+' '+(Y+13)+'L'+(X+68)+' '+(Y-13):'')+'" stroke="'+c+'" stroke-width="3"/>'+l('M'+(X+66)+' '+Y+'H'+(X+(i%2?100:150)),o);
+s+='<g class="lv" data-i="'+i+'" tabindex="0" role="button" aria-label="'+N[i][0]+' = '+v[i]+'"><rect x="'+(X-2)+'" y="'+(Y-46)+'" width="118" height="78" fill="transparent"/><text x="'+(X+57)+'" y="'+(Y-22)+'" fill="var(--ink)">'+N[i][0]+'</text><text x="'+(X+57)+'" y="'+(Y+29)+'" fill="'+c+'" font-weight="600">'+v[i]+'</text></g>';if(!o&&st<0)st=i;f=o;}
+s+='<text x="306" y="56" fill="var(--ink2)">suite ↓</text>'+l('M274 150H284',f)+'<path d="M294 138Q280 150 294 162M308 138Q322 150 308 162" fill="none" stroke="'+(f?'var(--ok)':'var(--accent)')+'" stroke-width="3"/><text x="301" y="128" fill="var(--ink)">Pompe</text><text x="301" y="179" fill="'+(f?'var(--ok)':'var(--accent)')+'" font-weight="600">'+(f?1:0)+'</text>';
+d('lig').innerHTML=s;d('lmsg').innerHTML=f?'<b>La pompe tourne</b>Toutes les conditions sont remplies.':'<b>La piste s\u2019arrête à '+N[st][0]+'</b>'+N[st][2];}
+function ch(e){var g=e.target.closest('.lv');if(!g)return;var i=+g.dataset.i;v[i]^=1;a();var z=d('lig').querySelector('[data-i="'+i+'"]');if(e.type==='keydown')z.focus();}
+d('lig').addEventListener('click',ch);d('lig').addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();ch(e);}});
+var P=[[1,1,1,1],[0,1,0,0],[1,0,1,1],[1,1,0,0],[1,0,0,1]],k=0;d('lnew').onclick=function(){v=P[k].slice();k=(k+1)%P.length;a();};a();})();
+</script>
+</body>
+</html>
