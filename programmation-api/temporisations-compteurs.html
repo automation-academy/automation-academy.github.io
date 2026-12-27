@@ -27,7 +27,7 @@
 <main class="wrap">
   <p class="crumbs"><a href="../">Accueil</a> / <a href="./">Programmation API</a> / Temporisations, compteurs et fronts</p>
   <header class="page-head">
-    <p class="kicker">Programmation API 4/4 · environ 15 minutes</p>
+    <p class="kicker">Programmation API 6/9 · environ 15 minutes</p>
     <h1>Temporisations, compteurs et fronts</h1>
     <p>Ces fonctions se comprennent mieux avec le doigt qu'avec un texte. Choisis-en une, appuie sur l'entrée et regarde ce que fait la sortie.</p>
   </header>
@@ -73,7 +73,7 @@ END_IF;</pre></div></div></div><p>Dans un FB, déclare la fonction dans la parti
 <div class="tbl-wrap"><table class="tbl cards"><thead><tr><th>Ce que tu observes</th><th>Cause probable</th></tr></thead><tbody><tr><td>La temporisation ne démarre pas.</td><td data-label="Cause probable">Son appel est dans une condition ou une branche qui n'est pas exécutée à chaque cycle.</td></tr><tr><td>Deux temporisations se gênent.</td><td data-label="Cause probable">Elles utilisent la même instance. Il en faut une par temporisation.</td></tr><tr><td>Le compteur ne redescend jamais à 0.</td><td data-label="Cause probable">L'entrée R n'est reliée à rien.</td></tr><tr><td>Un appui compte 50 fois.</td><td data-label="Cause probable">L'addition se fait à chaque cycle. Ajoute un front montant : essaie R_TRIG dans le simulateur.</td></tr><tr><td>Le compteur CTU a déjà son front.</td><td data-label="Cause probable">C'est normal : CU réagit au passage de 0 à 1. Pas besoin de R_TRIG devant.</td></tr></tbody></table></div></section>
 <section class="hmi" id="suite"><h2>6. Et ensuite ?</h2>
 <p>Les temporisations servent partout dans un cycle : pour attendre et pour surveiller. Regarde comment les placer dans <a href="grafcet-programme.html#programme">Du GRAFCET au programme</a>.</p></section>
-<div class="next"><a class="btn primary" href="packml.html">Pour aller plus loin : PackML : les états d&#x27;une machine →</a><a class="btn" href="./">← Toute la programmation API</a></div>
+<div class="next"><a class="btn primary" href="blocs-types.html">Suite : Fiches de blocs types →</a><a class="btn" href="./">← Toute la programmation API</a></div>
   </article></div>
 </main>
 

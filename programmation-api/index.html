@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Aides et simulateurs pour programmer un automate dans TIA Portal : organisation, GRAFCET, GEMMA, temporisations, mise à l&#x27;échelle.">
+<meta name="description" content="Aides et simulateurs pour programmer un automate dans TIA Portal : organisation, types de données, cycle, GRAFCET, GEMMA, temporisations, blocs types, recherche d&#x27;erreurs.">
 <meta name="theme-color" content="#111518">
 <title>Programmation API · Automation Academy</title>
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
@@ -32,12 +32,23 @@
     <p>Écrire le programme de l'automate dans TIA Portal, de la machine jusqu'au code. Les exemples existent en CONT, en LOG et en SCL.</p>
   </header>
   <div class="stack">
-<div class="section-title" style="margin-top:8px"><h2>Pas à pas</h2></div>
+<div class="section-title" style="margin-top:8px"><h2>Comprendre</h2></div>
   <div class="ecards">
     <a class="ecard" href="organiser-programme.html"><span class="n">1</span><b>Organiser un programme</b><span class="rep">Aide · 15 minutes</span><span class="sci">OB, FC, FB et DB : à quoi sert chaque bloc, et une méthode en 5 étapes pour passer de la machine au programme.</span></a>
-    <a class="ecard" href="grafcet-programme.html"><span class="n">2</span><b>Du GRAFCET au programme</b><span class="rep">Aide · 20 minutes</span><span class="sci">Traduire un cycle étape par étape en CONT, LOG et SCL, avec un chariot à faire rouler et une panne à trouver.</span></a>
-    <a class="ecard" href="gemma.html"><span class="n">3</span><b>GEMMA : les modes de marche</b><span class="rep">Aide · 20 minutes</span><span class="sci">Marche, arrêt, manuel, arrêt d&#x27;urgence, redémarrage : choisir les modes d&#x27;une machine, les essayer sur un schéma et les programmer.</span></a>
-    <a class="ecard" href="temporisations-compteurs.html"><span class="n">4</span><b>Temporisations, compteurs et fronts</b><span class="rep">Simulateur · 15 minutes</span><span class="sci">Simulateur TON, TOF, TP, CTU, CTD, CTUD, R_TRIG et F_TRIG : appuie, regarde le chronogramme, puis lis le code en CONT, LOG et SCL.</span></a>
+    <a class="ecard" href="types-de-donnees.html"><span class="n">2</span><b>Types de données</b><span class="rep">Aide · 15 minutes</span><span class="sci">Bool, Int, Real, Time, structures et UDT : choisir la bonne boîte, avec un Int à manipuler bit par bit.</span></a>
+    <a class="ecard" href="cycle-api.html"><span class="n">3</span><b>Le cycle de l&#x27;API au ralenti</b><span class="rep">Aide · 15 minutes</span><span class="sci">Avance pas à pas : lecture des entrées, programme, écriture des sorties. On voit enfin pourquoi une double affectation ne marche pas.</span></a>
+  </div>
+<div class="section-title"><h2>Programmer</h2></div>
+  <div class="ecards">
+    <a class="ecard" href="grafcet-programme.html"><span class="n">4</span><b>Du GRAFCET au programme</b><span class="rep">Aide · 20 minutes</span><span class="sci">Traduire un cycle étape par étape en CONT, LOG et SCL, avec un chariot à faire rouler et une panne à trouver.</span></a>
+    <a class="ecard" href="gemma.html"><span class="n">5</span><b>GEMMA : les modes de marche</b><span class="rep">Aide · 20 minutes</span><span class="sci">Marche, arrêt, manuel, arrêt d&#x27;urgence, redémarrage : choisir les modes d&#x27;une machine, les essayer sur un schéma et les programmer.</span></a>
+    <a class="ecard" href="temporisations-compteurs.html"><span class="n">6</span><b>Temporisations, compteurs et fronts</b><span class="rep">Simulateur · 15 minutes</span><span class="sci">Simulateur TON, TOF, TP, CTU, CTD, CTUD, R_TRIG et F_TRIG : appuie, regarde le chronogramme, puis lis le code en CONT, LOG et SCL.</span></a>
+    <a class="ecard" href="blocs-types.html"><span class="n">7</span><b>Fiches de blocs types</b><span class="rep">Aide · 25 minutes</span><span class="sci">Moteur, vanne, vérin, alarme : les entrées, les sorties, le comportement attendu et les tests, avec un banc d&#x27;essai pour comparer.</span></a>
+  </div>
+<div class="section-title"><h2>Dépanner</h2></div>
+  <div class="ecards">
+    <a class="ecard" href="trouver-une-erreur.html"><span class="n">8</span><b>Trouver une erreur</b><span class="rep">Aide · 20 minutes</span><span class="sci">Une méthode et quatre outils de TIA Portal : visualisation en ligne, table de visualisation, références croisées et tampon de diagnostic.</span></a>
+    <a class="ecard" href="trouve-l-erreur.html"><span class="n">9</span><b>Trouve l&#x27;erreur</b><span class="rep">Simulateur · 15 minutes</span><span class="sci">Sept petits programmes, sept défauts cachés. Lis ce qui se passe, regarde le code en CONT, LOG ou SCL et trouve la cause.</span></a>
   </div>
 <div class="section-title"><h2>Outil</h2></div>
   <div class="ecards">
@@ -45,9 +56,9 @@
   </div>
 <div class="section-title"><h2>Pour aller plus loin</h2></div>
   <div class="ecards">
-    <a class="ecard" href="packml.html"><span class="n">5</span><b>PackML : les états d&#x27;une machine</b><span class="rep">Aide · 15 minutes</span><span class="sci">Le standard des lignes d&#x27;emballage, simplifié à 5 états, avec un simulateur où seules les commandes permises sont actives.</span></a>
+    <a class="ecard" href="packml.html"><span class="n">10</span><b>PackML : les états d&#x27;une machine</b><span class="rep">Aide · 15 minutes</span><span class="sci">Le standard des lignes d&#x27;emballage, simplifié à 5 états, avec un simulateur où seules les commandes permises sont actives.</span></a>
   </div>
-<section class="card" id="je-cherche"><h2>Je cherche comment…</h2><div class="next"><a class="btn" href="organiser-programme.html#image">Choisir entre FC et FB</a><a class="btn" href="organiser-programme.html#ordre">Ranger les appels dans l&#x27;OB1</a><a class="btn" href="grafcet-programme.html#regles">Programmer une étape</a><a class="btn" href="grafcet-programme.html#surveiller">Surveiller un mouvement</a><a class="btn" href="gemma.html#programme">Gérer marche, arrêt et manuel</a><a class="btn" href="temporisations-compteurs.html#choisir">Attendre 3 secondes</a><a class="btn" href="temporisations-compteurs.html?r_trig#simulateur">Compter une fois par appui</a><a class="btn" href="mise-a-echelle.html">Convertir une valeur analogique</a></div></section>
+<section class="card" id="je-cherche"><h2>Je cherche comment…</h2><div class="next"><a class="btn" href="organiser-programme.html#image">Choisir entre FC et FB</a><a class="btn" href="organiser-programme.html#ordre">Ranger les appels dans l&#x27;OB1</a><a class="btn" href="grafcet-programme.html#regles">Programmer une étape</a><a class="btn" href="grafcet-programme.html#surveiller">Surveiller un mouvement</a><a class="btn" href="gemma.html#programme">Gérer marche, arrêt et manuel</a><a class="btn" href="temporisations-compteurs.html#choisir">Attendre 3 secondes</a><a class="btn" href="types-de-donnees.html#boites">Choisir le type d&#x27;une variable</a><a class="btn" href="blocs-types.html#verin">Programmer un vérin</a><a class="btn" href="trouver-une-erreur.html#remonter">Comprendre pourquoi une sortie reste à 0</a><a class="btn" href="trouver-une-erreur.html#tampon">Savoir pourquoi l&#x27;API est en STOP</a><a class="btn" href="temporisations-compteurs.html?r_trig#simulateur">Compter une fois par appui</a><a class="btn" href="mise-a-echelle.html">Convertir une valeur analogique</a></div></section>
 <div class="section-title"><h2>Dans les autres rubriques</h2></div>
   <div class="ecards">
     <a class="ecard" href="../jumeaux-numeriques/simulateur-convoyeur.html#h-graf"><span class="n">B</span><b>Un cycle automatique</b><span class="sci">Le programme d&#x27;un convoyeur avec éjecteur : étapes, temps de surveillance et défaut.</span></a>

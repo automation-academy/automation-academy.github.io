@@ -305,3 +305,21 @@ details.proj .tbl-wrap{margin:10px 0}
 .gm.on text{fill:var(--accent-ink)}
 .gf{fill:none;stroke:var(--ink);stroke-width:1.8}
 .gf.on{stroke:var(--accent);stroke-width:4;marker-end:url(#fa)}
+
+/* Programmation API, deuxième série : bits, cycle au ralenti, banc d'essai */
+.bits{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;max-width:560px}
+.bits button{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:6px;padding:8px 0;min-height:48px;cursor:pointer;font:600 18px/1.1 var(--mono)}
+.bits small{display:block;font:500 9px var(--mono);color:var(--muted);letter-spacing:-.08em;margin-top:3px}
+.bits button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.bits button[aria-pressed="true"] small{color:inherit}
+.gros{font:600 34px/1.1 var(--cond);font-variant-numeric:tabular-nums}
+.cyc{list-style:none;margin:0;padding:0;display:grid;gap:6px;max-width:520px}
+.cyc li{border:1px solid var(--line);border-left:5px solid var(--line);border-radius:6px;padding:9px 12px;font:500 14px var(--mono)}
+.cyc li.on{border-color:var(--accent);background:var(--accent-soft)}
+.demo .kpi b.lon{color:var(--ok)}
+.outs{display:flex;flex-wrap:wrap;gap:8px}
+.out{border:1px solid var(--line);border-radius:6px;padding:8px 12px;font:500 14px var(--mono);color:var(--muted)}
+.out.on{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.out.on.ko{background:var(--ko-soft);border-color:var(--ko);color:var(--ko)}
+.lv{cursor:pointer}
+.hmi .langs+.quiz,.hmi .quiz+.next{margin-top:14px}
