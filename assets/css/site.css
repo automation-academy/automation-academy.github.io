@@ -242,6 +242,7 @@ a.fchip:hover{background:var(--c);color:var(--panel)}
 .shot{margin:0 0 12px}.shot img{display:block;max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
 .fchip.aux{--c:#8a6a00}
 @media (prefers-color-scheme:dark){.fchip.aux{--c:#e0c050}}
+table.cards{display:table}
 @media (max-width:700px){
 .tbl.cards thead{display:none}
 .tbl.cards,.tbl.cards tbody,.tbl.cards tr,.tbl.cards td{display:block;width:100%}
@@ -275,3 +276,32 @@ details.proj .tbl-wrap{margin:10px 0}
 .hmi .formula{white-space:normal}
 .hmi .steps+.note,.hmi .tbl-wrap+.note,.hmi .demo+.note,.hmi .steps+.tbl-wrap,.hmi figure+.formula{margin-top:14px}
 .entrees .tcard .body{align-content:start}
+
+/* Programmation API : onglets CONT / LOG / SCL, schémas actifs */
+.langs{border:1px solid var(--line);border-radius:10px;padding:12px;margin:14px 0;display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
+.langs .res-t{font:500 12px var(--mono);color:var(--muted);margin:10px 0 4px}
+.langs .res{overflow-x:auto;padding-bottom:4px}
+.langs .res svg{display:block;max-width:100%;height:auto}
+.hmi .quiz+.note,.hmi .langs+.note{margin-top:14px}
+.hmi .langs pre{margin:0;white-space:pre;overflow-wrap:normal}
+.demo .seg{overflow:hidden}
+.demo p.note b:first-child{text-transform:none;letter-spacing:0;font:600 15px var(--sans);color:var(--ink)}
+.demo .btn.urg:not(:disabled){border-color:var(--ko);color:var(--ko)}
+.demo .btn.urg[aria-pressed="true"]{background:var(--ko);color:var(--panel)}
+.demo .btn.app{outline:3px solid var(--accent);outline-offset:2px}
+.pc{cursor:pointer}
+.pc rect{fill:var(--panel);stroke:var(--accent);stroke-width:2}
+.pc text{fill:var(--ink)}
+.pc.on rect{fill:var(--accent)}
+.pc.on text{fill:var(--accent-ink)}
+.et rect{fill:var(--panel);stroke:var(--ink);stroke-width:2}
+.et.on>rect:first-child{fill:var(--accent)}
+.et.on>rect:first-child~text[text-anchor=middle]{fill:var(--accent-ink)}
+.cap{fill:var(--grid);stroke:var(--ink)}
+.cap text{stroke:none}
+.cap.on circle{fill:var(--ok)}
+.gm rect{fill:var(--panel);stroke:var(--ink);stroke-width:1.6}
+.gm.on rect{fill:var(--accent)}
+.gm.on text{fill:var(--accent-ink)}
+.gf{fill:none;stroke:var(--ink);stroke-width:1.8}
+.gf.on{stroke:var(--accent);stroke-width:4;marker-end:url(#fa)}
