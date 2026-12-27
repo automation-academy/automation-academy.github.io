@@ -18,7 +18,7 @@ jumeaux-numeriques/
   explications/index.html          Dossier des explications ; ses pages sont restées à leur ancienne adresse :
   comprendre.html, simulateur-convoyeur.html, cuve-comprendre.html, simulateur-cuve.html, derivee.html, integrale.html
   mise-a-echelle.html              Renvoi vers programmation-api/
-programmation-api/                 Organisation, types, cycle, GRAFCET, GEMMA, temporisations, blocs types, dépannage, PackML, mise à l'échelle (exemples en CONT, LOG et SCL)
+programmation-api/                 Démarrer un projet, organisation, types, cycle, GRAFCET, GEMMA, temporisations, blocs types, dépannage, PackML, mise à l'échelle (exemples en CONT, LOG et SCL)
 programmation-hmi/                 Aide WinCC Unified en sept pages, sans citer de projet
 ```
 
